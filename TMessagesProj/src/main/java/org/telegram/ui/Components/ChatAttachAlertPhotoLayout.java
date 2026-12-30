@@ -3018,43 +3018,36 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
                             flashModeButton[a].setTranslationY(0.0f);
                         }
                     }
-                } else {
-                    setCameraFlashModeIcon(flashModeButton[0], cameraView.getCameraSession().getCurrentFlashMode());
-                    for (int a = 0; a < 2; a++) {
-                        flashModeButton[a].setVisibility(a == 0 ? View.VISIBLE : View.INVISIBLE);
-                        flashModeButton[a].setAlpha(a == 0 && cameraOpened ? 1.0f : 0.0f);
-                        flashModeButton[a].setTranslationY(0.0f);
-                    }
-                }
-                switchCameraButton.setImageResource(cameraView.isFrontface() ? R.drawable.camera_revert1 : R.drawable.camera_revert2);
-                switchCameraButton.setVisibility(cameraView.hasFrontFaceCamera() ? View.VISIBLE : View.INVISIBLE);
-                if (!cameraOpened) {
-                    cameraInitAnimation = new AnimatorSet();
-                    cameraInitAnimation.playTogether(
-                            ObjectAnimator.ofFloat(cameraView, View.ALPHA, 0.0f, 1.0f)
+                    switchCameraButton.setImageResource(cameraView.isFrontface() ? R.drawable.camera_revert1 : R.drawable.camera_revert2);
+                    switchCameraButton.setVisibility(cameraView.hasFrontFaceCamera() ? View.VISIBLE : View.INVISIBLE);
+                    if (!cameraOpened) {
+                        cameraInitAnimation = new AnimatorSet();
+                        cameraInitAnimation.playTogether(
+                                ObjectAnimator.ofFloat(cameraView, View.ALPHA, 0.0f, 1.0f)
                         );
-                    cameraInitAnimation.setDuration(180);
-                    cameraInitAnimation.addListener(new AnimatorListenerAdapter() {
-                        @Override
-                        public void onAnimationEnd(Animator animation) {
-                            if (animation.equals(cameraInitAnimation)) {
-                                canSaveCameraPreview = true;
-                                cameraInitAnimation = null;
+                        cameraInitAnimation.setDuration(180);
+                        cameraInitAnimation.addListener(new AnimatorListenerAdapter() {
+                            @Override
+                            public void onAnimationEnd(Animator animation) {
+                                if (animation.equals(cameraInitAnimation)) {
+                                    canSaveCameraPreview = true;
+                                    cameraInitAnimation = null;
 
+                                }
                             }
-                        }
 
-                        @Override
-                        public void onAnimationCancel(Animator animation) {
-                            cameraInitAnimation = null;
-                        }
-                    });
-                    cameraInitAnimation.start();
-                } else {
-                    canSaveCameraPreview = true;
-                }
-                if (afterCameraInitRunnable != null) {
-                    afterCameraInitRunnable.run();
+                            @Override
+                            public void onAnimationCancel(Animator animation) {
+                                cameraInitAnimation = null;
+                            }
+                        });
+                        cameraInitAnimation.start();
+                    } else {
+                        canSaveCameraPreview = true;
+                    }
+                    if (afterCameraInitRunnable != null) {
+                        afterCameraInitRunnable.run();
+                    }
                 }
             });
 
