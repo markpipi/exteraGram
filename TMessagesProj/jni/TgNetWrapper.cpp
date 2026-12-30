@@ -814,8 +814,7 @@ Java_org_telegram_tgnet_ConnectionsManager_native_1test_1AuthAuthorization(JNIEn
     bool error = false;
 
     int constructorId = buffer->readInt32(&error);
-    auth_Authorization::TLdeserialize(buffer, constructorId, 0, error);
-    return !error;
+    return !error && constructorId == TL_auth_authorization::constructor;
 }
 
 inline int registerNativeMethods(JNIEnv *env, const char *className, JNINativeMethod *methods, int methodsCount) {

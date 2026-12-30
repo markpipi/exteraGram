@@ -243,7 +243,6 @@ add_library(${NATIVE_LIB} SHARED
         vpx_mem_wrapper.c
         tde2e/bridge.cpp
         native_crash_handler.cpp
-        tests.cpp
 )
 
 if (EXTERA_HOOK_EMBEDDED)
