@@ -32,8 +32,8 @@ jobs:
       - name: Create API_KEYS
         run: |
           cat <<'EOF' > API_KEYS
-          APP_ID=4
-          APP_HASH="014b35b6184100b085b0d0572f9b5103"
+          APP_ID=24626445
+          APP_HASH="22a1be46ed12bfc53660ff37cd84cb0b"
           MAPS_V2_API=""
           EOF
 
