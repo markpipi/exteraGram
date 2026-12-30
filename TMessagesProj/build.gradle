@@ -183,7 +183,7 @@ android {
         debug {
             debuggable false
             jniDebuggable false
-            signingConfig signingConfigs.release
+            signingConfig file("config/exteraGram.jks").exists() ? signingConfigs.release : signingConfigs.debug
             minifyEnabled false
             shrinkResources false
             multiDexEnabled true
