@@ -7640,6 +7640,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
 
     public void onCameraStateChanged() {
         updateCameraButtonVisibility();
+    }
 
     /**
      * Pinned once the sheet's edge (above the item by the half state's band and the caption above) reaches the header.
@@ -8117,10 +8118,6 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
             buttonsRecyclerViewWrapper.setAlpha(1.0f);
             buttonsRecyclerViewWrapper.setTranslationY(0);
         }
-        if (currentAttachLayout != layoutToSet) {
-            if (actionBar.isSearchFieldVisible()) {
-                actionBar.closeSearchField();
-
         if (currentAttachLayout != layoutToSet || reshowCurrentOnInit) {
             closeHeaderSearch();
             if (currentAttachLayout != layoutToSet) {

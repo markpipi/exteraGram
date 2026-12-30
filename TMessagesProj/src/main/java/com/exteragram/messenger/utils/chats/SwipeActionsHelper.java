@@ -173,7 +173,7 @@ public class SwipeActionsHelper {
             reactionDrawable = animatedReaction;
             return;
         }
-        final TLRPC.TL_availableReaction available = emojicon != null
+        final org.telegram.tlgen.TLGen_AvailableReaction available = emojicon != null
                 ? MediaDataController.getInstance(account).getReactionsMap().get(emojicon)
                 : null;
         if (available != null && available.center_icon != null) {

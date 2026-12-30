@@ -68,7 +68,7 @@ public final class WidePosts {
 
     public static void registerCommentsPostContext(
             MessageObject messageObject,
-            TLRPC.Chat sourceChannel,
+            org.telegram.tlgen.TLGen_Chat sourceChannel,
             MessageObject originalMessage
     ) {
         if (messageObject == null
@@ -222,7 +222,7 @@ public final class WidePosts {
                 || messageObject.searchType == ChatActivity.SEARCH_FEED) {
             return false;
         }
-        TLRPC.Chat chat = getBroadcastChannel(messageObject);
+        org.telegram.tlgen.TLGen_Chat chat = getBroadcastChannel(messageObject);
         return chat != null
                 && (chat.signature_profiles || messageObject.currentEvent != null)
                 && ChatObject.isChannelAndNotMegaGroup(chat);
@@ -232,7 +232,7 @@ public final class WidePosts {
         boolean embeddedProfileMessage = isEmbeddedProfileAvatarMessage(messageObject);
         long channelId = getCommentsChannelId(messageObject);
         CommentsPostContext context = getCommentsPostContext(messageObject);
-        TLRPC.Chat chat = messageObject != null && channelId != 0
+        org.telegram.tlgen.TLGen_Chat chat = messageObject != null && channelId != 0
                 ? MessagesController.getInstance(messageObject.currentAccount).getChat(channelId)
                 : null;
         boolean result = embeddedProfileMessage
@@ -243,7 +243,7 @@ public final class WidePosts {
 
     public static long getEmbeddedProfileDialogId(MessageObject messageObject) {
         if (shouldEmbedFeedChannelProfileAvatar(messageObject)) {
-            TLRPC.Chat channel = FeedMessageUtils.resolveDisplayChannel(messageObject);
+            org.telegram.tlgen.TLGen_Chat channel = FeedMessageUtils.resolveDisplayChannel(messageObject);
             return channel != null ? -channel.id : 0;
         }
         if (shouldEmbedCommentsChannelProfileAvatar(messageObject)) {
@@ -441,7 +441,7 @@ public final class WidePosts {
             return false;
         }
 
-        TLRPC.Chat chat = MessagesController.getInstance(messageObject.currentAccount).getChat(channelId);
+        org.telegram.tlgen.TLGen_Chat chat = MessagesController.getInstance(messageObject.currentAccount).getChat(channelId);
         if (chat != null) {
             return ChatObject.isChannelAndNotMegaGroup(chat);
         }
@@ -481,7 +481,7 @@ public final class WidePosts {
         return COMMENTS_POST_CONTEXTS.get(messageObject);
     }
 
-    private static TLRPC.Chat getBroadcastChannel(MessageObject messageObject) {
+    private static org.telegram.tlgen.TLGen_Chat getBroadcastChannel(MessageObject messageObject) {
         long channelId = getChannelId(messageObject);
         return channelId != 0
                 ? MessagesController.getInstance(messageObject.currentAccount).getChat(channelId)
@@ -617,12 +617,12 @@ public final class WidePosts {
 
     public static final class CommentsPostAuthorLoader {
         private final int currentAccount;
-        private final TLRPC.Chat channel;
+        private final org.telegram.tlgen.TLGen_Chat channel;
         private final ArrayList<MessageObject> messages = new ArrayList<>();
         private ChatActivity chatActivity;
         private MessageObject originalMessage;
 
-        public CommentsPostAuthorLoader(int currentAccount, TLRPC.Chat channel) {
+        public CommentsPostAuthorLoader(int currentAccount, org.telegram.tlgen.TLGen_Chat channel) {
             this.currentAccount = currentAccount;
             this.channel = channel;
         }

@@ -896,6 +896,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             icon = R.drawable.msg_bots;
         } else {
             icon = R.drawable.msg_folders;
+        }
+        return icon;
+    }
 
     public LinearLayout accountView(int account, boolean selected) {
         final LinearLayout btn = new LinearLayout(getContext());
@@ -927,7 +930,20 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             avatarView.setScaleX(0.833f);
             avatarView.setScaleY(0.833f);
         }
-        return icon;
+        avatarView.setRoundRadius(dp(16));
+        avatarView.getImageReceiver().setCurrentAccount(account);
+        avatarView.setForUserOrChat(user, avatarDrawable);
+        avatarContainer.addView(avatarView, LayoutHelper.createLinear(32, 32, Gravity.CENTER, 1, 1, 1, 1));
+
+        final TextView textView = new TextView(getContext());
+        textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
+        ThemeBind.textColor(textView, Theme.key_dialogTextBlack, getResourceProvider());
+        textView.setText(UserObject.getUserName(user));
+        textView.setMaxLines(2);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        btn.addView(textView, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f, Gravity.CENTER_VERTICAL, 13, 0, 14, 0));
+
+        return btn;
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -1311,6 +1327,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         }
 
         default void updateMainTabsVisibility() {
+
+        }
+
         default void onParentTabAppear() {
 
         }

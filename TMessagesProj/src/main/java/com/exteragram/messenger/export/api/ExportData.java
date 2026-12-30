@@ -373,8 +373,8 @@ public final class ExportData {
         public boolean isMonoforumOfPublicBroadcast;
         public boolean hasMonoforumAdminRights;
         public long monoforumLinkId;
-        public TLRPC.InputPeer input = new TLRPC.TL_inputPeerEmpty();
-        public TLRPC.InputPeer monoforumBroadcastInput = new TLRPC.TL_inputPeerEmpty();
+        public org.telegram.tlgen.TLGen_InputPeer input = new TLRPC.TL_inputPeerEmpty();
+        public org.telegram.tlgen.TLGen_InputPeer monoforumBroadcastInput = new TLRPC.TL_inputPeerEmpty();
     }
 
     public static class Peer {
@@ -407,7 +407,7 @@ public final class ExportData {
             return user != null ? user.colorIndex : chat.colorIndex;
         }
 
-        public TLRPC.InputPeer input() {
+        public org.telegram.tlgen.TLGen_InputPeer input() {
             if (user != null) {
                 if (user.input instanceof TLRPC.TL_inputUser inputUser) {
                     TLRPC.TL_inputPeerUser peer = new TLRPC.TL_inputPeerUser();
@@ -430,15 +430,15 @@ public final class ExportData {
         public Type type = Type.Unknown;
         public String name = "";
         public String lastName = "";
-        public TLRPC.InputPeer input = new TLRPC.TL_inputPeerEmpty();
+        public org.telegram.tlgen.TLGen_InputPeer input = new TLRPC.TL_inputPeerEmpty();
         public int topMessageId;
         public int topMessageDate;
         public long peerId;
         public int colorIndex;
-        public TLRPC.InputPeer migratedFromInput = new TLRPC.TL_inputPeerEmpty();
+        public org.telegram.tlgen.TLGen_InputPeer migratedFromInput = new TLRPC.TL_inputPeerEmpty();
         public long migratedToChannelId;
         public boolean isMonoforum;
-        public TLRPC.InputPeer monoforumBroadcastInput = new TLRPC.TL_inputPeerEmpty();
+        public org.telegram.tlgen.TLGen_InputPeer monoforumBroadcastInput = new TLRPC.TL_inputPeerEmpty();
 
         public ArrayList<Integer> splits = new ArrayList<>();
         public ArrayList<Integer> messagesCountPerSplit = new ArrayList<>();
@@ -543,7 +543,7 @@ public final class ExportData {
         public long botId;
     }
 
-    public record FileOrigin(int split, TLRPC.InputPeer peer, int messageId, int storyId, long customEmojiId) {
+    public record FileOrigin(int split, org.telegram.tlgen.TLGen_InputPeer peer, int messageId, int storyId, long customEmojiId) {
         public static final FileOrigin EMPTY = new FileOrigin(0, null, 0, 0, 0);
     }
 

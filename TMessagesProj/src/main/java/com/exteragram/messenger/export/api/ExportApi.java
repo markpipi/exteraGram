@@ -105,7 +105,7 @@ public class ExportApi {
         int splitIndexPlusOne;
         int offsetDate;
         int offsetId;
-        TLRPC.InputPeer offsetPeer = new TLRPC.TL_inputPeerEmpty();
+        org.telegram.tlgen.TLGen_InputPeer offsetPeer = new TLRPC.TL_inputPeerEmpty();
     }
 
     private static class LeftChannelsProcess extends ChatsProcess {
@@ -387,7 +387,7 @@ public class ExportApi {
         plainRequest(getUsers, response -> {
             if (response instanceof Vector<?> vector) {
                 for (Object object : vector.objects) {
-                    if (object instanceof TLRPC.User user && user.self) {
+                    if (object instanceof org.telegram.tlgen.TLGen_User user && user.self) {
                         selfId = user.id;
                     }
                 }
@@ -607,7 +607,7 @@ public class ExportApi {
     }
 
     private void requestSinglePeerDialog() {
-        TLRPC.InputPeer peer = settings.singlePeer;
+        org.telegram.tlgen.TLGen_InputPeer peer = settings.singlePeer;
         if (peer instanceof TLRPC.TL_inputPeerUser || peer instanceof TLRPC.TL_inputPeerSelf) {
             TLRPC.TL_users_getUsers request = new TLRPC.TL_users_getUsers();
             if (peer instanceof TLRPC.TL_inputPeerUser) {
@@ -619,10 +619,10 @@ public class ExportApi {
                 request.id.add(new TLRPC.TL_inputUserSelf());
             }
             mainRequest(request, response -> {
-                ArrayList<TLRPC.User> users = new ArrayList<>();
+                ArrayList<org.telegram.tlgen.TLGen_User> users = new ArrayList<>();
                 if (response instanceof Vector<?> vector) {
                     for (Object object : vector.objects) {
-                        if (object instanceof TLRPC.User user) {
+                        if (object instanceof org.telegram.tlgen.TLGen_User user) {
                             users.add(user);
                         }
                     }
@@ -645,9 +645,9 @@ public class ExportApi {
         }
     }
 
-    private static ExportData.DialogsInfo singlePeerDialogsFromUsers(TLRPC.InputPeer peer, List<TLRPC.User> users) {
+    private static ExportData.DialogsInfo singlePeerDialogsFromUsers(org.telegram.tlgen.TLGen_InputPeer peer, List<org.telegram.tlgen.TLGen_User> users) {
         ExportData.DialogsInfo result = new ExportData.DialogsInfo();
-        for (TLRPC.User user : users) {
+        for (org.telegram.tlgen.TLGen_User user : users) {
             boolean matches = peer instanceof TLRPC.TL_inputPeerSelf ? user.self : user.id == peer.user_id;
             if (matches) {
                 result.chats.add(ExportParser.dialogInfoFromUser(ExportParser.parseUser(user)));
@@ -659,7 +659,7 @@ public class ExportApi {
     private static ExportData.DialogsInfo singlePeerDialogsFromChats(long chatId, TLObject response) {
         ExportData.DialogsInfo result = new ExportData.DialogsInfo();
         if (response instanceof TLRPC.messages_Chats chats) {
-            for (TLRPC.Chat chat : chats.chats) {
+            for (org.telegram.tlgen.TLGen_Chat chat : chats.chats) {
                 if (chat.id == chatId) {
                     result.chats.add(ExportParser.dialogInfoFromChat(ExportParser.parseChat(chat)));
                 }
@@ -1290,7 +1290,7 @@ public class ExportApi {
             callback.run(messages);
         };
         ExportData.DialogInfo info = chatProcess.info;
-        TLRPC.InputPeer realPeerInput = splitIndex >= 0 ? info.input : info.migratedFromInput;
+        org.telegram.tlgen.TLGen_InputPeer realPeerInput = splitIndex >= 0 ? info.input : info.migratedFromInput;
         int realSplitIndex = splitIndex >= 0 ? splitIndex : splits.size() + splitIndex;
         if (info.onlyMyMessages) {
             TLRPC.TL_messages_search request = new TLRPC.TL_messages_search();
@@ -1516,7 +1516,7 @@ public class ExportApi {
         }
         int splitIndex = chatProcess.info.splits.get(chatProcess.localSplitIndex);
         int split = splitIndex >= 0 ? splitIndex : splits.size() + splitIndex;
-        TLRPC.InputPeer peer = splitIndex >= 0 ? chatProcess.info.input : chatProcess.info.migratedFromInput;
+        org.telegram.tlgen.TLGen_InputPeer peer = splitIndex >= 0 ? chatProcess.info.input : chatProcess.info.migratedFromInput;
         return new ExportData.FileOrigin(split, peer, message.id, 0, 0);
     }
 
@@ -1773,7 +1773,7 @@ public class ExportApi {
                 }
                 filePartUnavailable();
             };
-            TLRPC.InputPeer peer = origin.peer();
+            org.telegram.tlgen.TLGen_InputPeer peer = origin.peer();
             if (peer instanceof TLRPC.TL_inputPeerChannel || peer instanceof TLRPC.TL_inputPeerChannelFromMessage) {
                 TLRPC.TL_channels_getMessages request = new TLRPC.TL_channels_getMessages();
                 if (peer instanceof TLRPC.TL_inputPeerChannel) {

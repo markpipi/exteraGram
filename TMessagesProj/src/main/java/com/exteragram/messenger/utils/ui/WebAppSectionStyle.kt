@@ -25,7 +25,7 @@ import org.telegram.tgnet.TLRPC
 object WebAppSectionStyle {
 
     @JvmStatic
-    fun apply(themeParams: JSONObject, botUser: TLRPC.User?) {
+    fun apply(themeParams: JSONObject, botUser: org.telegram.tlgen.TLGen_User?) {
         if (botUser == null || botUser.id != getApiBotInfo().first) return
         themeParams.put("extera_divider_style", when (dividerStyle) {
             DividerStyle.HIDDEN -> "hidden"

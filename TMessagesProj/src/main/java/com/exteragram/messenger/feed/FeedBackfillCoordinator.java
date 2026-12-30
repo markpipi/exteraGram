@@ -98,7 +98,7 @@ final class FeedBackfillCoordinator {
         }
         long dialogId = 0;
         if (args[1] instanceof TLRPC.TL_messages_getHistory) {
-            TLRPC.InputPeer peer = ((TLRPC.TL_messages_getHistory) args[1]).peer;
+            org.telegram.tlgen.TLGen_InputPeer peer = ((TLRPC.TL_messages_getHistory) args[1]).peer;
             if (peer != null) {
                 dialogId = peer.channel_id != 0 ? -peer.channel_id : -peer.chat_id;
             }

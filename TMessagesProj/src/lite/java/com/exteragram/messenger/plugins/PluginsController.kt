@@ -112,9 +112,9 @@ class PluginsController private constructor() : PluginsHooks {
         error: TLRPC.TL_error?,
     ): PluginsHooks.PostRequestResult = PluginsHooks.PostRequestResult(response, error)
 
-    override fun executeUpdateHook(updateName: String, account: Int, update: TLRPC.Update?): TLRPC.Update? = update
+    override fun executeUpdateHook(updateName: String, account: Int, update: org.telegram.tlgen.TLGen_Update?): org.telegram.tlgen.TLGen_Update? = update
 
-    override fun executeUpdatesHook(containerName: String, account: Int, updates: TLRPC.Updates?): TLRPC.Updates? = updates
+    override fun executeUpdatesHook(containerName: String, account: Int, updates: org.telegram.tlgen.TLGen_Updates?): org.telegram.tlgen.TLGen_Updates? = updates
 
     override fun executeSendMessageHook(
         account: Int,
@@ -139,9 +139,9 @@ class PluginsController private constructor() : PluginsHooks {
 
         fun executeOnAppEvent(eventType: String)
 
-        fun executeUpdateHook(updateName: String, account: Int, update: TLRPC.Update?, pluginId: String): HookResult<TLRPC.Update>
+        fun executeUpdateHook(updateName: String, account: Int, update: org.telegram.tlgen.TLGen_Update?, pluginId: String): HookResult<org.telegram.tlgen.TLGen_Update>
 
-        fun executeUpdatesHook(containerName: String, account: Int, updates: TLRPC.Updates?, pluginId: String): HookResult<TLRPC.Updates>
+        fun executeUpdatesHook(containerName: String, account: Int, updates: org.telegram.tlgen.TLGen_Updates?, pluginId: String): HookResult<org.telegram.tlgen.TLGen_Updates>
 
         fun executeSendMessageHook(
             account: Int,

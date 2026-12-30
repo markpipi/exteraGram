@@ -2189,6 +2189,7 @@ public class Theme {
 
         default void applyServiceShaderMatrix(int w, int h, float translationX, float translationY) {
             Theme.applyServiceShaderMatrix(w, h, translationX, translationY);
+        }
 
         /** Backgrounds of service elements; the paints of their keys come from it. */
         default ServiceBackground getServiceBackground() {
@@ -5078,27 +5079,15 @@ public class Theme {
             new int[][]{ StateSet.WILD_CARD },
             new int[]{ color }
         );
-        RippleDrawable rippleDrawable = new RippleDrawableSafe(colorStateList, null, maskDrawable);
+        RippleDrawable rippleDrawable = new BaseCell.RippleDrawableSafe(colorStateList, null, maskDrawable);
         if (Build.VERSION.SDK_INT >= 23) {
             if (maskType == RIPPLE_MASK_CIRCLE_20DP) {
                 rippleDrawable.setRadius(radius <= 0 ? dp(20) : radius);
             } else if (maskType == RIPPLE_MASK_CIRCLE_AUTO) {
                 rippleDrawable.setRadius(RippleDrawable.RADIUS_AUTO);
             }
-            ColorStateList colorStateList = new ColorStateList(
-                    new int[][]{ StateSet.WILD_CARD },
-                    new int[]{ color }
-            );
-            RippleDrawable rippleDrawable = new BaseCell.RippleDrawableSafe(colorStateList, null, maskDrawable);
-            if (Build.VERSION.SDK_INT >= 23) {
-                if (maskType == RIPPLE_MASK_CIRCLE_20DP) {
-                    rippleDrawable.setRadius(radius <= 0 ? dp(20) : radius);
-                } else if (maskType == RIPPLE_MASK_CIRCLE_AUTO) {
-                    rippleDrawable.setRadius(RippleDrawable.RADIUS_AUTO);
-                }
-            }
-            return rippleDrawable;
-
+        }
+        return rippleDrawable;
     }
 
     public static Drawable createInsetRoundRectDrawable(int color, float radius, int inset) {

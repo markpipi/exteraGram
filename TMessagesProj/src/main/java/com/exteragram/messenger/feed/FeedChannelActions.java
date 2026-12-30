@@ -34,11 +34,11 @@ public final class FeedChannelActions {
     private FeedChannelActions() {
     }
 
-    public static boolean canLeave(TLRPC.Chat chat) {
+    public static boolean canLeave(org.telegram.tlgen.TLGen_Chat chat) {
         return chat != null && !chat.creator && !ChatObject.isNotInChat(chat);
     }
 
-    public static void showAvatarMenu(ChatActivity fragment, ChatMessageCell cell, TLRPC.Chat chat,
+    public static void showAvatarMenu(ChatActivity fragment, ChatMessageCell cell, org.telegram.tlgen.TLGen_Chat chat,
                                       Runnable openChannel, Runnable onFeedChanged,
                                       Consumer<ArrayList<Integer>> onDeletedRows) {
         if (fragment == null || cell == null || chat == null) {
@@ -59,7 +59,7 @@ public final class FeedChannelActions {
                 .show();
     }
 
-    public static void leaveChannel(BaseFragment fragment, TLRPC.Chat chat,
+    public static void leaveChannel(BaseFragment fragment, org.telegram.tlgen.TLGen_Chat chat,
                                     Runnable onFeedChanged,
                                     Consumer<ArrayList<Integer>> onDeletedRows) {
         if (fragment == null || chat == null || fragment.getParentActivity() == null) {

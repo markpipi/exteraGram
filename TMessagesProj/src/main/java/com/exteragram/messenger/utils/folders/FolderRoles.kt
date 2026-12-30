@@ -48,7 +48,7 @@ class FolderRoles private constructor(private val account: Int) {
 
     fun hasAny(): Boolean = snapshot.modes.isNotEmpty()
 
-    fun allows(filterId: Int, chat: TLRPC.Chat): Boolean = when (getMode(filterId)) {
+    fun allows(filterId: Int, chat: org.telegram.tlgen.TLGen_Chat): Boolean = when (getMode(filterId)) {
         MODE_OWNER -> chat.creator
         MODE_ADMIN -> ChatObject.hasAdminRights(chat)
         else -> true

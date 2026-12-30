@@ -197,7 +197,7 @@ public final class FeedRequestNormalizer {
             return;
         }
         try {
-            TLRPC.InputPeer inputPeer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
+            org.telegram.tlgen.TLGen_InputPeer inputPeer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
             if (inputPeer != null) {
                 peerField.set(object, inputPeer);
             }
@@ -226,8 +226,8 @@ public final class FeedRequestNormalizer {
         }
         try {
             Object peer = peerField.get(object);
-            if (peer instanceof TLRPC.InputPeer) {
-                return DialogObject.getPeerDialogId((TLRPC.InputPeer) peer);
+            if (peer instanceof org.telegram.tlgen.TLGen_InputPeer) {
+                return DialogObject.getPeerDialogId((org.telegram.tlgen.TLGen_InputPeer) peer);
             }
         } catch (Exception e) {
             reportFailure("peer field " + peerField.getName(), e);

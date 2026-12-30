@@ -51,11 +51,11 @@ public class SupporterBadgeHint {
     private boolean held;
     private final Runnable hideHint = this::hide;
 
-    public static boolean hasNumber(TLRPC.User user) {
+    public static boolean hasNumber(org.telegram.tlgen.TLGen_User user) {
         return BadgesController.INSTANCE.hasBadge(user) && BadgesController.getNumber(user) != null;
     }
 
-    public void set(FrameLayout container, int currentAccount, TLRPC.User user, Runnable onClick) {
+    public void set(FrameLayout container, int currentAccount, org.telegram.tlgen.TLGen_User user, Runnable onClick) {
         final long newUserId = user != null ? user.id : 0;
         final Integer newNumber = user != null && hasNumber(user) ? BadgesController.getNumber(user) : null;
         final boolean newCustomBadge = BadgesController.INSTANCE.getCustomBadgeId(user) != 0;
@@ -161,7 +161,7 @@ public class SupporterBadgeHint {
         return AndroidUtilities.computePerceivedBrightness(backgroundColor) > .721f ? Color.BLACK : Color.WHITE;
     }
 
-    public static int resolveBackgroundColor(int currentAccount, TLRPC.User user) {
+    public static int resolveBackgroundColor(int currentAccount, org.telegram.tlgen.TLGen_User user) {
         if (user != null && user.emoji_status instanceof TLRPC.TL_emojiStatusCollectible status) {
             return Theme.blendOver(status.center_color | 0xFF000000, Theme.multAlpha(status.pattern_color | 0xFF000000, .5f));
         }

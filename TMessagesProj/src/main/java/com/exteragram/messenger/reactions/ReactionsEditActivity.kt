@@ -78,10 +78,10 @@ import java.util.concurrent.CountDownLatch
 
 class ReactionsEditActivity(
     private val chatId: Long,
-    private val chatInfo: TLRPC.ChatFull?
+    private val chatInfo: org.telegram.tlgen.TLGen_ChatFull?
 ) : BaseFragment(), NotificationCenter.NotificationCenterDelegate {
 
-    private lateinit var info: TLRPC.ChatFull
+    private lateinit var info: org.telegram.tlgen.TLGen_ChatFull
 
     private lateinit var scrollView: SectionsScrollView
     private lateinit var switchLayout: LinearLayout
@@ -93,7 +93,7 @@ class ReactionsEditActivity(
     private var paidCheckCell: TextCheckCell? = null
     private var selectAnimatedEmojiDialog: SelectAnimatedEmojiDialog? = null
 
-    private val allAvailableReactions = ArrayList<TLRPC.TL_availableReaction>()
+    private val allAvailableReactions = ArrayList<org.telegram.tlgen.TLGen_AvailableReaction>()
     private val selectedEmojisMap = LinkedHashMap<Long, AnimatedEmojiSpan>()
     private val selectedEmojisIds = ArrayList<Long>()
     private val helper = ReactionsEditHelper(currentAccount, chatId, allAvailableReactions)
@@ -399,7 +399,7 @@ class ReactionsEditActivity(
         editText.append(SpannableStringBuilder().apply(block))
     }
 
-    private fun SpannableStringBuilder.appendReaction(reaction: TLRPC.TL_availableReaction) =
+    private fun SpannableStringBuilder.appendReaction(reaction: org.telegram.tlgen.TLGen_AvailableReaction) =
         ReactionsUtils.addReactionToEditText(reaction, selectedEmojisMap, selectedEmojisIds, this, selectAnimatedEmojiDialog, editText.fontMetricsInt)
 
     private fun SpannableStringBuilder.appendCustomReaction(reaction: TLRPC.TL_reactionCustomEmoji) =
@@ -431,7 +431,7 @@ class ReactionsEditActivity(
             .take(maxReactionsCount)
             .forEach { reaction ->
                 when (reaction) {
-                    is TLRPC.TL_availableReaction -> appendReaction(reaction)
+                    is org.telegram.tlgen.TLGen_AvailableReaction -> appendReaction(reaction)
                     is TLRPC.TL_reactionCustomEmoji -> appendCustomReaction(reaction)
                 }
             }

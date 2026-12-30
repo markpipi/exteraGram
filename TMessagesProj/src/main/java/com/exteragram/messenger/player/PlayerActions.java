@@ -314,7 +314,7 @@ public class PlayerActions {
         } else if (DialogObject.isUserDialog(did)) {
             args.putLong("user_id", did);
         } else {
-            final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
+            final org.telegram.tlgen.TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
             if (chat != null && chat.migrated_to != null) {
                 args.putLong("migrated_to", did);
                 did = -chat.migrated_to.channel_id;
@@ -382,7 +382,7 @@ public class PlayerActions {
             AndroidUtilities.runOnUIThread(() -> {
                 MessagesController.getInstance(currentAccount).getSavedMusicIds().update(documentId, save);
                 final long selfId = UserConfig.getInstance(currentAccount).getClientUserId();
-                final TLRPC.UserFull userInfo = MessagesController.getInstance(currentAccount).getUserFull(selfId);
+                final org.telegram.tlgen.TLGen_UserFull userInfo = MessagesController.getInstance(currentAccount).getUserFull(selfId);
                 if (userInfo != null) {
                     if (save) {
                         userInfo.flags2 |= TLObject.FLAG_21;

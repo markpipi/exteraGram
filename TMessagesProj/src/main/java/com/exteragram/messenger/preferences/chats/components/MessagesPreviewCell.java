@@ -187,7 +187,7 @@ public class MessagesPreviewCell extends LinearLayout implements CustomPreferenc
         for (int a = 0; a < cells.length; a++) {
             cells[a] = new ChatMessageCell(context, UserConfig.selectedAccount) {
                 @Override
-                protected boolean isUserOnline(TLRPC.User user) {
+                protected boolean isUserOnline(org.telegram.tlgen.TLGen_User user) {
                     if (type == TYPE_SINGLE) {
                         return true;
                     }

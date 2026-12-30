@@ -74,15 +74,15 @@ class BotCloudStorage private constructor(private val account: Int) {
         }
     }
 
-    private fun send(bot: TLRPC.User, method: String, params: JSONObject, callback: (String?) -> Unit) {
+    private fun send(bot: org.telegram.tlgen.TLGen_User, method: String, params: JSONObject, callback: (String?) -> Unit) {
         val req = org.telegram.tlgen.TLMethod_bots_invokeWebViewCustomMethod()
         req.bot = MessagesController.getInstance(account).getInputUser(bot)
         req.custom_method = method
-        req.params = TLRPC.TL_dataJSON()
+        req.params = org.telegram.tlgen.TLGen_DataJSON()
         req.params.data = params.toString()
         ConnectionsManager.getInstance(account).sendRequest(req) { response, error ->
             AndroidUtilities.runOnUIThread {
-                if (response is TLRPC.TL_dataJSON) {
+                if (response is org.telegram.tlgen.TLGen_DataJSON) {
                     callback(response.data)
                 } else {
                     if (error != null) {

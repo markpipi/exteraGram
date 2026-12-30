@@ -698,6 +698,8 @@ public class SimpleActionBarMenuOverlay extends FrameLayout {
 
     private boolean isItemHidden() {
         return item != null && item.getVisibility() != VISIBLE;
+    }
+
     /** The bottom of a menu growing upward out of the pill below it. */
     private int getRawContentBottom() {
         return (int) startRect.bottom + (bar.isMenuAlignedStart() ? dp(6) : 0) + bar.getMenuExtraBelow(); // [VOICE-LIVE-AI] may reach below the pill too

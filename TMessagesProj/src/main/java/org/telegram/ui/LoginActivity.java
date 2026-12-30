@@ -3595,7 +3595,8 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                         codeField.setAlpha(0);
                         phoneField.setAlpha(0);
 
-            String textToSet = null;
+                        String number = PhoneFormat.stripExceptNumbers(tm.getLine1Number());
+                        String textToSet = null;
             boolean ok = false;
             if (!TextUtils.isEmpty(number)) {
                 if (number.length() > 4) {
@@ -3654,7 +3655,13 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 codeField.setAlpha(1);
                 phoneField.setAlpha(1);
             }
+                    }
+                }
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
         }
+
         public void requestPhoneNumberHint() {
             if (requestingPhoneNumberHint || activityMode != MODE_LOGIN || getParentActivity() == null) {
                 return;

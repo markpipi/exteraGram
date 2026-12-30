@@ -407,7 +407,7 @@ public class FeedController implements NotificationCenter.NotificationCenterDele
         return isEligibleChannel(MessagesController.getInstance(currentAccount).getChat(-dialogId));
     }
 
-    static boolean isEligibleChannel(TLRPC.Chat chat) {
+    static boolean isEligibleChannel(org.telegram.tlgen.TLGen_Chat chat) {
         return chat != null && ChatObject.isChannelAndNotMegaGroup(chat) && !ChatObject.isCommunity(chat) && !ChatObject.isNotInChat(chat);
     }
 
@@ -1034,13 +1034,13 @@ public class FeedController implements NotificationCenter.NotificationCenterDele
         postFeedResults(guid, loadIndex, notifyObjects, loadType, hasMore, failed);
     }
 
-    private ArrayList<MessageObject> createMessageObjects(ArrayList<TLRPC.Message> loadedMessages, ArrayList<TLRPC.User> users, ArrayList<TLRPC.Chat> chats) {
-        HashMap<Long, TLRPC.User> usersDict = new HashMap<>();
-        HashMap<Long, TLRPC.Chat> chatsDict = new HashMap<>();
-        for (TLRPC.User user : users) {
+    private ArrayList<MessageObject> createMessageObjects(ArrayList<TLRPC.Message> loadedMessages, ArrayList<org.telegram.tlgen.TLGen_User> users, ArrayList<org.telegram.tlgen.TLGen_Chat> chats) {
+        HashMap<Long, org.telegram.tlgen.TLGen_User> usersDict = new HashMap<>();
+        HashMap<Long, org.telegram.tlgen.TLGen_Chat> chatsDict = new HashMap<>();
+        for (org.telegram.tlgen.TLGen_User user : users) {
             usersDict.put(user.id, user);
         }
-        for (TLRPC.Chat chat : chats) {
+        for (org.telegram.tlgen.TLGen_Chat chat : chats) {
             chatsDict.put(chat.id, chat);
         }
         ArrayList<MessageObject> messageObjects = new ArrayList<>(loadedMessages.size());
@@ -1081,13 +1081,13 @@ public class FeedController implements NotificationCenter.NotificationCenterDele
     }
 
     public interface ChannelsCallback {
-        void onChannels(ArrayList<TLRPC.Chat> channels, int includedCount, boolean failed, FeedConfig.Snapshot config);
+        void onChannels(ArrayList<org.telegram.tlgen.TLGen_Chat> channels, int includedCount, boolean failed, FeedConfig.Snapshot config);
     }
 
     private void pruneStaleExclusions(FeedConfig config, MessagesController messagesController) {
         HashSet<Long> stale = null;
         for (Long excludedId : config.getExcludedSnapshot()) {
-            TLRPC.Chat chat = messagesController.getChat(-excludedId);
+            org.telegram.tlgen.TLGen_Chat chat = messagesController.getChat(-excludedId);
             if (chat != null && !isEligibleChannel(chat)) {
                 if (stale == null) {
                     stale = new HashSet<>();
@@ -1098,7 +1098,7 @@ public class FeedController implements NotificationCenter.NotificationCenterDele
         HashSet<Long> staleInCategories = null;
         for (FeedConfig.Category category : config.getCategories()) {
             for (Long channelId : category.getChannels()) {
-                TLRPC.Chat chat = messagesController.getChat(-channelId);
+                org.telegram.tlgen.TLGen_Chat chat = messagesController.getChat(-channelId);
                 if (chat != null && !isEligibleChannel(chat)) {
                     if (staleInCategories == null) {
                         staleInCategories = new HashSet<>();

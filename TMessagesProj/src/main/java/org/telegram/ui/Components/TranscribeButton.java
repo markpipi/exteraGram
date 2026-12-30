@@ -780,7 +780,7 @@ public class TranscribeButton {
                 if (!UserConfig.getInstance(account).isPremium()) {
                     flags |= ConnectionsManager.RequestFlagDoNotWaitFloodWait;
                 }
-                ConnectionsManager.getInstance(account).sendRequest(req, (res, err) -> {
+                final RequestDelegate requestDelegate = (res, err) -> {
                     if (cloudAbandoned.remove(cloudKey)) { // [DICTATION] switched to on-device meanwhile: that one's in charge now
                         if (BuildVars.LOGS_ENABLED) {
                             FileLog.d("Transcription reply for msg_id=" + messageId + " dropped: on-device now");

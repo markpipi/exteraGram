@@ -36,7 +36,7 @@ class FolderCounters private constructor(private val account: Int) {
         val weight: Int,
         val archived: Boolean,
         val muted: Boolean,
-        val chat: TLRPC.Chat?
+        val chat: org.telegram.tlgen.TLGen_Chat?
     )
 
     private var mainCount = 0
@@ -52,10 +52,10 @@ class FolderCounters private constructor(private val account: Int) {
 
     fun update(
         filters: List<DialogFilter>,
-        usersDict: LongSparseArray<TLRPC.User>,
-        encUsersDict: LongSparseArray<TLRPC.User>,
+        usersDict: LongSparseArray<org.telegram.tlgen.TLGen_User>,
+        encUsersDict: LongSparseArray<org.telegram.tlgen.TLGen_User>,
         encryptedChatsByUsersCount: LongSparseIntArray,
-        chatsDict: LongSparseArray<TLRPC.Chat>,
+        chatsDict: LongSparseArray<org.telegram.tlgen.TLGen_Chat>,
         mutedDialogs: LongSparseArray<Boolean>,
         archivedDialogs: LongSparseArray<Boolean>,
         dialogsWithMentions: LongSparseArray<Int>

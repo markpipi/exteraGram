@@ -52,7 +52,7 @@ public final class ExportUiHelper {
     private ExportUiHelper() {
     }
 
-    public static boolean canExportHistory(TLRPC.Chat chat, boolean topic) {
+    public static boolean canExportHistory(org.telegram.tlgen.TLGen_Chat chat, boolean topic) {
         if (chat == null) {
             return !topic;
         }

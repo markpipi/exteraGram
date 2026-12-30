@@ -180,7 +180,7 @@ public final class ExportParser {
         return result.toString();
     }
 
-    public static ExportData.ContactInfo parseContactInfo(TLRPC.User data) {
+    public static ExportData.ContactInfo parseContactInfo(org.telegram.tlgen.TLGen_User data) {
         ExportData.ContactInfo result = new ExportData.ContactInfo();
         if (data != null) {
             result.userId = data.id;
@@ -194,7 +194,7 @@ public final class ExportParser {
         return result;
     }
 
-    public static ExportData.User parseUser(TLRPC.User data) {
+    public static ExportData.User parseUser(org.telegram.tlgen.TLGen_User data) {
         ExportData.User result = new ExportData.User();
         result.info = parseContactInfo(data);
         if (data == null) {
@@ -216,7 +216,7 @@ public final class ExportParser {
         return result;
     }
 
-    public static ExportData.Chat parseChat(TLRPC.Chat data) {
+    public static ExportData.Chat parseChat(org.telegram.tlgen.TLGen_Chat data) {
         ExportData.Chat result = new ExportData.Chat();
         if (data == null) {
             return result;
@@ -250,16 +250,16 @@ public final class ExportParser {
         return result;
     }
 
-    public static HashMap<Long, ExportData.Peer> parsePeersLists(List<TLRPC.User> users, List<TLRPC.Chat> chats) {
+    public static HashMap<Long, ExportData.Peer> parsePeersLists(List<org.telegram.tlgen.TLGen_User> users, List<org.telegram.tlgen.TLGen_Chat> chats) {
         HashMap<Long, ExportData.Peer> result = new LinkedHashMap<>();
         if (users != null) {
-            for (TLRPC.User user : users) {
+            for (org.telegram.tlgen.TLGen_User user : users) {
                 ExportData.User parsed = parseUser(user);
                 result.put(parsed.bareId, new ExportData.Peer(parsed));
             }
         }
         if (chats != null) {
-            for (TLRPC.Chat chat : chats) {
+            for (org.telegram.tlgen.TLGen_Chat chat : chats) {
                 ExportData.Chat parsed = parseChat(chat);
                 result.put(-parsed.bareId, new ExportData.Peer(parsed));
             }
@@ -394,7 +394,7 @@ public final class ExportParser {
 
     public static ExportData.DialogsInfo parseLeftChannelsInfo(TLRPC.messages_Chats data) {
         ExportData.DialogsInfo result = new ExportData.DialogsInfo();
-        for (TLRPC.Chat chat : data.chats) {
+        for (org.telegram.tlgen.TLGen_Chat chat : data.chats) {
             ExportData.DialogInfo info = dialogInfoFromChat(parseChat(chat));
             info.isLeftChannel = true;
             result.left.add(info);

@@ -354,7 +354,7 @@ public final class ProfileColorTheme implements Theme.ResourcesProvider {
         return resourcesProvider instanceof ProfileColorTheme ? ((ProfileColorTheme) resourcesProvider).base : resourcesProvider;
     }
 
-    public static MessagesController.PeerColor resolve(int account, TLRPC.User user, TLRPC.Chat chat) {
+    public static MessagesController.PeerColor resolve(int account, org.telegram.tlgen.TLGen_User user, org.telegram.tlgen.TLGen_Chat chat) {
         if (user == null && chat == null) {
             return null;
         }

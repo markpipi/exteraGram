@@ -55,6 +55,7 @@ public class ChatScrimPopupContainerLayout extends LinearLayout {
             ((LayoutParams) reactionsLayout.getLayoutParams()).rightMargin = 0;
             popupLayoutLeftOffset = 0;
             super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+        }
 
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
 

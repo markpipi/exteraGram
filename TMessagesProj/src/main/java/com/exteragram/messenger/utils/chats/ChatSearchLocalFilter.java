@@ -57,8 +57,8 @@ public final class ChatSearchLocalFilter {
         final RequestDelegate delegate;
         final int flags;
         final ArrayList<TLRPC.Message> messages = new ArrayList<>();
-        final ArrayList<TLRPC.User> users = new ArrayList<>();
-        final ArrayList<TLRPC.Chat> chats = new ArrayList<>();
+        final ArrayList<org.telegram.tlgen.TLGen_User> users = new ArrayList<>();
+        final ArrayList<org.telegram.tlgen.TLGen_Chat> chats = new ArrayList<>();
         int requests;
         int offsetId;
         int discarded;
@@ -79,7 +79,7 @@ public final class ChatSearchLocalFilter {
         this.currentAccount = currentAccount;
     }
 
-    public boolean prepare(String query, long dialogId, long replyMessageId, TLRPC.User user, TLRPC.Chat chat, ReactionsLayoutInBubble.VisibleReaction reaction, TLRPC.MessagesFilter filter, Runnable onReady) {
+    public boolean prepare(String query, long dialogId, long replyMessageId, org.telegram.tlgen.TLGen_User user, org.telegram.tlgen.TLGen_Chat chat, ReactionsLayoutInBubble.VisibleReaction reaction, TLRPC.MessagesFilter filter, Runnable onReady) {
         rawOffsetId[0] = rawOffsetId[1] = 0;
         rawEndReached[0] = rawEndReached[1] = false;
         discarded[0] = discarded[1] = 0;
@@ -94,8 +94,8 @@ public final class ChatSearchLocalFilter {
             return false;
         }
         final MessagesController messagesController = MessagesController.getInstance(currentAccount);
-        final TLRPC.InputPeer peer = messagesController.getInputPeer(dialogId);
-        final TLRPC.InputPeer fromPeer = user != null ? MessagesController.getInputPeer(user) : MessagesController.getInputPeer(chat);
+        final org.telegram.tlgen.TLGen_InputPeer peer = messagesController.getInputPeer(dialogId);
+        final org.telegram.tlgen.TLGen_InputPeer fromPeer = user != null ? MessagesController.getInputPeer(user) : MessagesController.getInputPeer(chat);
         if (peer == null || fromPeer == null) {
             reset();
             return false;
@@ -172,7 +172,7 @@ public final class ChatSearchLocalFilter {
         active = false;
     }
 
-    private TLRPC.TL_messages_search createCountRequest(TLRPC.InputPeer peer, String query, long dialogId, long replyMessageId, ReactionsLayoutInBubble.VisibleReaction reaction) {
+    private TLRPC.TL_messages_search createCountRequest(org.telegram.tlgen.TLGen_InputPeer peer, String query, long dialogId, long replyMessageId, ReactionsLayoutInBubble.VisibleReaction reaction) {
         final TLRPC.TL_messages_search req = new TLRPC.TL_messages_search();
         req.peer = peer;
         req.q = query;

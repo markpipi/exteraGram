@@ -37,8 +37,8 @@ public final class MessageExportChatContext {
     public static final int CARD_MARGIN = 12;
 
     public final int account;
-    public final TLRPC.Chat chat;
-    public final TLRPC.User user;
+    public final org.telegram.tlgen.TLGen_Chat chat;
+    public final org.telegram.tlgen.TLGen_User user;
     public final Theme.ResourcesProvider resourcesProvider;
 
     private final boolean isChat;
@@ -72,7 +72,7 @@ public final class MessageExportChatContext {
         isBot = user != null && user.bot;
         isRepliesChat = UserObject.isReplyUser(user);
         hasDiscussion = ChatObject.isChannel(chat) && chat != null && chat.has_link && !chat.megagroup;
-        TLRPC.ChatFull chatInfo = fragment.getCurrentChatInfo();
+        org.telegram.tlgen.TLGen_ChatFull chatInfo = fragment.getCurrentChatInfo();
         linkedChatId = chatInfo != null ? chatInfo.linked_chat_id : 0;
         forumAsMessages = fragment.isForumInViewAsMessagesMode();
         for (SparseArray<MessageObject> array : selected) {

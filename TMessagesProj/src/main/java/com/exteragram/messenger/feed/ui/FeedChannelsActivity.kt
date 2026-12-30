@@ -58,7 +58,7 @@ class FeedChannelsActivity : BasePreferencesActivity(), NotificationCenter.Notif
         private const val MENU_OTHER = 3
         private const val CATEGORY_ITEM_BASE = 2000
 
-        private val BY_TITLE = Comparator<TLRPC.Chat> { c1, c2 ->
+        private val BY_TITLE = Comparator<org.telegram.tlgen.TLGen_Chat> { c1, c2 ->
             val t1 = c1.title?.lowercase() ?: ""
             val t2 = c2.title?.lowercase() ?: ""
             t1.compareTo(t2)
@@ -66,7 +66,7 @@ class FeedChannelsActivity : BasePreferencesActivity(), NotificationCenter.Notif
     }
 
     private var otherItem: ActionBarMenuItem? = null
-    private val channels = ArrayList<TLRPC.Chat>()
+    private val channels = ArrayList<org.telegram.tlgen.TLGen_Chat>()
     private var query: String? = null
     private var searching = false
 
@@ -246,7 +246,7 @@ class FeedChannelsActivity : BasePreferencesActivity(), NotificationCenter.Notif
             presentFragment(FeedCategoryEditActivity(category.id, false))
             return
         }
-        val chat = item.`object` as? TLRPC.Chat
+        val chat = item.`object` as? org.telegram.tlgen.TLGen_Chat
         if (chat != null) {
             toggleBooleanSettingAndRefresh(item) { included ->
                 FeedConfig.getInstance(currentAccount).setExcluded(-chat.id, !included)
@@ -279,7 +279,7 @@ class FeedChannelsActivity : BasePreferencesActivity(), NotificationCenter.Notif
     }
 
     override fun onLongClick(item: UItem, view: View, position: Int, x: Float, y: Float): Boolean {
-        val chat = (item.`object` as? TLRPC.Chat) ?: return super.onLongClick(item, view, position, x, y)
+        val chat = (item.`object` as? org.telegram.tlgen.TLGen_Chat) ?: return super.onLongClick(item, view, position, x, y)
         ItemOptions.makeOptions(this, view).apply {
             setScrimViewBackground(listView.getClipBackground(view))
             add(R.drawable.msg_channel, getString(R.string.OpenChannel2)) { presentFragment(ChatActivity.of(-chat.id)) }

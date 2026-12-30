@@ -101,7 +101,7 @@ class CommunityCardCell(
         updateColors()
     }
 
-    fun set(chat: TLRPC.Chat?, title: CharSequence?, subtitle: CharSequence?, divider: Boolean) {
+    fun set(chat: org.telegram.tlgen.TLGen_Chat?, title: CharSequence?, subtitle: CharSequence?, divider: Boolean) {
         titleView.text = title
         subtitleView.text = subtitle
         if (chat != null) {
@@ -164,7 +164,7 @@ class CommunityCardCell(
             adapter: UniversalAdapter?,
             listView: UniversalRecyclerView?,
         ) {
-            (view as CommunityCardCell).set(item.`object` as? TLRPC.Chat, item.text, item.subtext, divider)
+            (view as CommunityCardCell).set(item.`object` as? org.telegram.tlgen.TLGen_Chat, item.text, item.subtext, divider)
         }
 
         override fun equals(a: UItem, b: UItem): Boolean = a.id == b.id
@@ -178,7 +178,7 @@ class CommunityCardCell(
             }
 
             @JvmStatic
-            fun of(id: Int, chat: TLRPC.Chat?, title: CharSequence, subtitle: CharSequence?): UItem =
+            fun of(id: Int, chat: org.telegram.tlgen.TLGen_Chat?, title: CharSequence, subtitle: CharSequence?): UItem =
                 UItem.ofFactory(Factory::class.java).apply {
                     this.id = id
                     text = title

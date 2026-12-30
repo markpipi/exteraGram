@@ -38,7 +38,7 @@ public final class FeedMessageUtils {
         return row != null && !row.isDateObject && row.type != MessageObject.TYPE_LOADING && !row.isSponsored();
     }
 
-    public static TLRPC.Chat resolveDisplayChannel(MessageObject messageObject) {
+    public static org.telegram.tlgen.TLGen_Chat resolveDisplayChannel(MessageObject messageObject) {
         if (messageObject == null
                 || messageObject.messageOwner == null
                 || messageObject.searchType != ChatActivity.SEARCH_FEED
@@ -51,21 +51,21 @@ public final class FeedMessageUtils {
                 || messageObject.messageOwner.peer_id.channel_id == 0) {
             return null;
         }
-        TLRPC.Chat channel = MessagesController.getInstance(messageObject.currentAccount)
+        org.telegram.tlgen.TLGen_Chat channel = MessagesController.getInstance(messageObject.currentAccount)
                 .getChat(messageObject.messageOwner.peer_id.channel_id);
         return ChatObject.isChannelAndNotMegaGroup(channel) ? channel : null;
     }
 
     public static boolean hasProfileSignature(MessageObject messageObject) {
-        TLRPC.Chat channel = resolveDisplayChannel(messageObject);
+        org.telegram.tlgen.TLGen_Chat channel = resolveDisplayChannel(messageObject);
         return channel != null && channel.signature_profiles;
     }
 
     public static boolean shouldMergePosts(
             MessageObject upper,
-            TLRPC.Chat upperChannel,
+            org.telegram.tlgen.TLGen_Chat upperChannel,
             MessageObject lower,
-            TLRPC.Chat lowerChannel
+            org.telegram.tlgen.TLGen_Chat lowerChannel
     ) {
         return upperChannel != null
                 && lowerChannel != null
@@ -109,7 +109,7 @@ public final class FeedMessageUtils {
         return dateObj;
     }
 
-    public static TLRPC.InputPeer getInputPeerForMessageRequest(MessagesController messagesController, long dialogId, boolean feedSearch, MessageObject messageObject) {
+    public static org.telegram.tlgen.TLGen_InputPeer getInputPeerForMessageRequest(MessagesController messagesController, long dialogId, boolean feedSearch, MessageObject messageObject) {
         return messagesController.getInputPeer(feedSearch && messageObject != null ? messageObject.getDialogId() : dialogId);
     }
 
@@ -230,7 +230,7 @@ public final class FeedMessageUtils {
         if (fragment == null || messageObject == null) {
             return;
         }
-        TLRPC.Chat channel = fragment.getMessagesController().getChat(-messageObject.getDialogId());
+        org.telegram.tlgen.TLGen_Chat channel = fragment.getMessagesController().getChat(-messageObject.getDialogId());
         if (!ChatObject.isChannel(channel)) {
             return;
         }

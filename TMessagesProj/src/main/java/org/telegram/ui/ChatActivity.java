@@ -9366,10 +9366,7 @@ public class ChatActivity extends BaseFragment implements
                                         }
                                         showBottomOverlayProgress(false, true);
                                         return false;
-                                    }
-                                    showBottomOverlayProgress(false, true);
-                                    return false;
-                                }, null, isNewsChannel()
+                                    }, null, isNewsChannel()
                             );
                         } else {
                             if (chatInviteRunnable != null) {
@@ -24888,35 +24885,12 @@ public class ChatActivity extends BaseFragment implements
                     if (reversed || !addDateObjects) {
                         messages.add(dateObj);
                     } else {
-                        Calendar calendar = Calendar.getInstance();
-                        calendar.setTimeInMillis(((long) obj.messageOwner.date) * 1000);
-                        calendar.set(Calendar.HOUR_OF_DAY, 0);
-                        calendar.set(Calendar.MINUTE, 0);
-                        calendar.set(Calendar.SECOND, 0);
-                        calendar.set(Calendar.MILLISECOND, 0);
-                        msg.date = (int) (calendar.getTimeInMillis() / 1000);
+                        messages.add(messages.size() - 1, dateObj);
                     }
-                    MessageObject dateObj = new MessageObject(currentAccount, msg, false, false);
-                    dateObj.type = MessageObject.TYPE_DATE;
-                    dateObj.contentType = 1;
-                    dateObj.isDateObject = true;
-                    dateObj.isVideoConversionObject = true;
-                    dateObj.stableId = getStableIdForConversionObject(obj.getId());
-                    if (load_type == 1) {
-                        messages.add(0, dateObj);
-                    } else {
-                        if (!messages.isEmpty()) {
-                            messages.get(messages.size() - 1).stableId = lastStableId++;
-                        }
-                        if (reversed || !addDateObjects || messages.isEmpty()) {
-                            messages.add(dateObj);
-                        } else {
-                            messages.add(messages.size() - 1, dateObj);
-                        }
-                    }
-                    conversionMessages.put(obj.getId(), dateObj);
-                    newRowsCount++;
                 }
+                conversionMessages.put(obj.getId(), dateObj);
+                newRowsCount++;
+            }
 
             MessageObject prevObj;
             if (currentEncryptedChat == null) {
@@ -25044,6 +25018,7 @@ public class ChatActivity extends BaseFragment implements
                         top = getScrollingOffsetForView(v);
                         break;
                     }
+                }
 
                 if (!universalNotify && !postponedScroll) {
                     chatAdapter.notifyItemRangeInserted(isFeedSearch() ? chatAdapter.messagesStartRow : 1, newRowsCount);
@@ -31805,7 +31780,10 @@ public class ChatActivity extends BaseFragment implements
                         bottomOverlayChatText.setEnabled(!channelMembershipRequest);
                     } else if (ExteraConfig.getBottomButton() != 2 || !haveDiscussion()) {
                         if (!getMessagesController().isDialogMuted(dialog_id, getTopicId())) {
-                        bottomOverlayChatText.setText(LocaleController.getString(R.string.ChannelMuteNoCaps), false);
+                            bottomOverlayChatText.setText(LocaleController.getString(R.string.ChannelMuteNoCaps), false);
+                        } else {
+                            bottomOverlayChatText.setText(LocaleController.getString(R.string.ChannelUnmuteNoCaps), true);
+                        }
                         bottomOverlayChatText.setEnabled(true);
                     } else {
                         bottomOverlayChatText.setText(LocaleController.getString(R.string.ChannelDiscussNoCaps));

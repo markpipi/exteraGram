@@ -68,7 +68,7 @@ import java.util.Calendar
 import java.util.function.BooleanSupplier
 
 class ExportActivity @JvmOverloads constructor(
-    private val peer: TLRPC.InputPeer? = null,
+    private val peer: org.telegram.tlgen.TLGen_InputPeer? = null,
     private val topicId: Int = 0,
     private val topicTitle: String? = null,
 ) : BasePreferencesActivity(), NotificationCenter.NotificationCenterDelegate {
@@ -731,7 +731,7 @@ class ExportActivity @JvmOverloads constructor(
 
         @JvmStatic
         @JvmOverloads
-        fun open(fragment: BaseFragment, peer: TLRPC.InputPeer? = null, topicId: Int = 0, topicTitle: String? = null) {
+        fun open(fragment: BaseFragment, peer: org.telegram.tlgen.TLGen_InputPeer? = null, topicId: Int = 0, topicTitle: String? = null) {
             if (ExportUiHelper.hasVisibleState(fragment.currentAccount)) {
                 ExportProgressSheet.show(fragment, fragment.currentAccount)
             } else {

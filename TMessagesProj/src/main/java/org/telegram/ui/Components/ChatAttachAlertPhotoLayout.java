@@ -5020,6 +5020,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
         }
         if (cameraOpened) {
             closeCamera(false);
+        }
         if (gridZoom != null) {
             gridZoom.cancel();
         }

@@ -79,7 +79,7 @@ public class SupporterBadgeEditSheet extends SupporterSheet {
         this.onSaved = onSaved;
 
         final var context = fragment.getParentActivity();
-        final TLRPC.User user = UserConfig.getInstance(currentAccount).getCurrentUser();
+        final org.telegram.tlgen.TLGen_User user = UserConfig.getInstance(currentAccount).getCurrentUser();
         final BadgeDTO defaultBadge = BadgesController.INSTANCE.getDefaultBadge(user);
         final BadgeDTO badge = BadgesController.INSTANCE.getBadge(user);
         defaultId = defaultBadge != null ? defaultBadge.getDocumentId() : 0;

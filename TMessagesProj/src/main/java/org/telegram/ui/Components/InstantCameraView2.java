@@ -3112,6 +3112,9 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
         lastBitmap = bitmap;
         if (capabilities != null && capabilities.getActiveFacing() != null) {
             RoundVideoUiHelper.storeCameraThumb(capabilities.getActiveFacing(), bitmap);
+        }
+    }
+
     private void saveLastCameraBitmap() {
         if (!textureView.isAvailable()) return;
         Bitmap bitmap;

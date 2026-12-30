@@ -125,7 +125,7 @@ public final class ChatSearchFilterUiHelper {
     }
 
     private void showMenu() {
-        final TLRPC.Chat chat = chatActivity.getCurrentChat();
+        final org.telegram.tlgen.TLGen_Chat chat = chatActivity.getCurrentChat();
         final boolean group = chat != null && (!ChatObject.isChannel(chat) || chat.megagroup);
         final int[] location = new int[2];
         button.getLocationInWindow(location);

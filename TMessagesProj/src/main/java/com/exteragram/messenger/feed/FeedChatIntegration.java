@@ -350,7 +350,7 @@ public class FeedChatIntegration {
             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(pendingReactionIds.keyAt(i));
             req.id.addAll(pendingReactionIds.valueAt(i));
             int requestId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
-                if (!(response instanceof TLRPC.Updates updates)) {
+                if (!(response instanceof org.telegram.tlgen.TLGen_Updates updates)) {
                     return;
                 }
                 for (int j = 0; j < updates.updates.size(); j++) {

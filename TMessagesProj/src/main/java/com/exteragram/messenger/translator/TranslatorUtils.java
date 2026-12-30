@@ -513,7 +513,7 @@ public class TranslatorUtils {
         return message.getDialogId() + ":" + message.getId();
     }
 
-    public static void translateWithAlert(MessageObject selectedObject, MessageObject.GroupedMessages selectedObjectGroup, TLRPC.InputPeer peer, int msgId, BaseFragment fragment) {
+    public static void translateWithAlert(MessageObject selectedObject, MessageObject.GroupedMessages selectedObjectGroup, org.telegram.tlgen.TLGen_InputPeer peer, int msgId, BaseFragment fragment) {
         if (selectedObject == null || fragment == null || fragment.getContext() == null) {
             return;
         }
@@ -542,7 +542,7 @@ public class TranslatorUtils {
         });
     }
 
-    public static void translateWithDefault(CharSequence text, TLRPC.InputPeer peer, int msgId, String toLang, ArrayList<TLRPC.MessageEntity> entities, TranslateCallback callback) {
+    public static void translateWithDefault(CharSequence text, org.telegram.tlgen.TLGen_InputPeer peer, int msgId, String toLang, ArrayList<TLRPC.MessageEntity> entities, TranslateCallback callback) {
         String resolvedToLang = getResolvedTargetLanguageCode(toLang);
         TLRPC.TL_messages_translateText req = new TLRPC.TL_messages_translateText();
         TLRPC.TL_textWithEntities textWithEntities = new TLRPC.TL_textWithEntities();
