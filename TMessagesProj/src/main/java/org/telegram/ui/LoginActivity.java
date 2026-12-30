@@ -125,6 +125,13 @@ import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.tasks.CancellationTokenSource;
 import com.google.firebase.pnv.VerificationSupportResult;
 
+import com.google.android.gms.safetynet.SafetyNet;
+import com.google.android.gms.tasks.Task;
+import com.google.android.play.core.integrity.IntegrityManager;
+import com.google.android.play.core.integrity.IntegrityManagerFactory;
+import com.google.android.play.core.integrity.IntegrityTokenRequest;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.json.JSONException;
 import org.json.JSONObject;
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.AccountInstance;
@@ -259,6 +266,9 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             MODE_CHANGE_LOGIN_EMAIL = 3,
             MODE_SIM_BIND = 4;
 
+    private boolean checkShowPermissions = true;
+    private Dialog permissionsShowDialog;
+    private final ArrayList<String> permissionsShowItems = new ArrayList<>();
     private final static int VIEW_PHONE_INPUT = 0,
             VIEW_CODE_MESSAGE = 1,
             VIEW_CODE_SMS = 2,
@@ -3662,6 +3672,42 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             }
         }
 
+        private boolean requestingPhoneNumberHint;
+        private void fillNumberInternal(String number) {
+            if (TextUtils.isEmpty(number)) return;
+            codeField.setAlpha(0);
+            phoneField.setAlpha(0);
+            String textToSet = null;
+            boolean ok = false;
+            if (number.length() > 4) {
+                for (int a = 4; a >= 1; a--) {
+                    String sub = number.substring(0, a);
+                    CountrySelectActivity.Country country;
+                    List<CountrySelectActivity.Country> list = codesMap.get(sub);
+                    if (list == null) { country = null; }
+                    else if (list.size() > 1) {
+                        SharedPreferences preferences = MessagesController.getGlobalMainSettings();
+                        String lastMatched = preferences.getString("phone_code_last_matched_" + sub, null);
+                        country = list.get(list.size() - 1);
+                        if (lastMatched != null) {
+                            for (CountrySelectActivity.Country c : countriesArray) {
+                                if (Objects.equals(c.shortname, lastMatched)) { country = c; break; }
+                            }
+                        }
+                    } else { country = list.get(0); }
+                    if (country != null) { ok = true; textToSet = number.substring(a); codeField.setText(sub); break; }
+                }
+                if (!ok) { textToSet = number.substring(1); codeField.setText(number.substring(0, 1)); }
+            }
+            if (textToSet != null) { phoneField.requestFocus(); phoneField.setText(textToSet); phoneField.setSelection(phoneField.length()); }
+            if (phoneField.length() > 0) {
+                AnimatorSet set = new AnimatorSet().setDuration(300);
+                set.playTogether(ObjectAnimator.ofFloat(codeField, View.ALPHA, 1f), ObjectAnimator.ofFloat(phoneField, View.ALPHA, 1f));
+                set.start();
+                numberFilled = true;
+                confirmedNumber = true;
+            } else { codeField.setAlpha(1); phoneField.setAlpha(1); }
+        }
         public void requestPhoneNumberHint() {
             if (requestingPhoneNumberHint || activityMode != MODE_LOGIN || getParentActivity() == null) {
                 return;
@@ -9653,7 +9699,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 getConnectionsManager().cleanup(false);
             }
 
-            TLRPC.TL_auth_exportLoginToken req = new TLRPC.TL_auth_exportLoginToken();
+            TLMethod_auth_exportLoginToken req = new TLMethod_auth_exportLoginToken();
             req.api_hash = BuildVars.getExteraAppHash();
             req.api_id = BuildVars.getExteraAppId();
             for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
@@ -9671,8 +9717,8 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     return;
                 }
                 if (error == null) {
-                    if (response instanceof TLRPC.TL_auth_loginToken) {
-                        TLRPC.TL_auth_loginToken res = (TLRPC.TL_auth_loginToken) response;
+                    if (response instanceof TLGen_auth_LoginToken_loginToken) {
+                        TLGen_auth_LoginToken_loginToken res = (TLGen_auth_LoginToken_loginToken) response;
                         String link = "tg://login?token=" + Base64.encodeToString(res.token, Base64.URL_SAFE | Base64.NO_WRAP | Base64.NO_PADDING);
                         if (firstQrToken) {
                             clear(true);
@@ -9702,16 +9748,16 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                         }
                         refreshRunnable = () -> exportLoginToken(false);
                         AndroidUtilities.runOnUIThread(refreshRunnable, expires * 1000L);
-                    } else if (response instanceof TLRPC.TL_auth_loginTokenSuccess) {
+                    } else if (response instanceof TLGen_auth_LoginToken_loginTokenSuccess) {
                         removeObserver();
-                        postDelayed(() -> onAuthSuccess((TLRPC.TL_auth_authorization) ((TLRPC.TL_auth_loginTokenSuccess) response).authorization), 150);
-                    } else if (response instanceof TLRPC.TL_auth_loginTokenMigrateTo) {
+                        postDelayed(() -> onAuthSuccess((TLGen_auth_Authorization_authorization) ((TLGen_auth_LoginToken_loginTokenSuccess) response).authorization), 150);
+                    } else if (response instanceof TLGen_auth_LoginToken_loginTokenMigrateTo) {
                         removeObserver();
                         showDoneButton(true, true);
-                        TLRPC.TL_auth_loginTokenMigrateTo res = (TLRPC.TL_auth_loginTokenMigrateTo) response;
+                        TLGen_auth_LoginToken_loginTokenMigrateTo res = (TLGen_auth_LoginToken_loginTokenMigrateTo) response;
 
                         getConnectionsManager().setDefaultDatacenterId(res.dc_id);
-                        TLRPC.TL_auth_importLoginToken request = new TLRPC.TL_auth_importLoginToken();
+                        TLMethod_auth_importLoginToken request = new TLMethod_auth_importLoginToken();
                         request.token = res.token;
                         importRequestId = getConnectionsManager().sendRequest(request, (response1, error1) -> AndroidUtilities.runOnUIThread(() -> {
                             importRequestId = 0;
@@ -9719,10 +9765,10 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                                 return;
                             }
                             if (error1 == null) {
-                                if (response1 instanceof TLRPC.TL_auth_loginTokenSuccess) {
+                                if (response1 instanceof TLGen_auth_LoginToken_loginTokenSuccess) {
                                     postDelayed(() -> {
                                         showDoneButton(false, true);
-                                        onAuthSuccess((TLRPC.TL_auth_authorization) ((TLRPC.TL_auth_loginTokenSuccess) response1).authorization);
+                                        onAuthSuccess((TLGen_auth_Authorization_authorization) ((TLGen_auth_LoginToken_loginTokenSuccess) response1).authorization);
                                     }, 150);
                                 }
                             } else {
@@ -9749,7 +9795,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
 
         private void handleError(String errorText) {
             if (errorText.contains("SESSION_PASSWORD_NEEDED")) {
-                TL_account.getPassword req = new TL_account.getPassword();
+                TLMethod_account_getPassword req = new TLMethod_account_getPassword();
                 passwordRequestId = getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                     passwordRequestId = 0;
                     if (currentViewNum != VIEW_QR_CODE_LOGIN && currentViewNum != VIEW_PASSWORD) {
@@ -9757,7 +9803,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     }
                     showDoneButton(false, true);
                     if (error == null) {
-                        TL_account.Password password = (TL_account.Password) response;
+                        TLGen_account_Password password = (TLGen_account_Password) response;
                         if (!TwoStepVerificationActivity.canHandleCurrentPassword(password, true)) {
                             AlertsCreator.showUpdateAppAlert(getParentActivity(), getString(R.string.UpdateAppAlert), true);
                             return;

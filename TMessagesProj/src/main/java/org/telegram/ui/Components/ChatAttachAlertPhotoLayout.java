@@ -1101,6 +1101,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
                     if (!clickedEntry.isLivePhotoLoaded()) {
                         // the viewer needs to know whether it is a live photo: open it when the parse ends, unless the alert changed meanwhile
                         final int clickedIndex = position;
+                        final int clickPos = position;
                         pendingClickEntry = clickedEntry;
                         clickedEntry.loadLivePhoto(() -> {
                             if (pendingClickEntry != clickedEntry) {
@@ -1114,7 +1115,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
                             if (clickedIndex >= photos.size() || photos.get(clickedIndex) != clickedEntry) {
                                 return;
                             }
-                            gridItemClickListener.onItemClick(view, position, x, y);
+                            gridItemClickListener.onItemClick(view, clickPos, x, y);
                         }, true);
                         return;
                     }

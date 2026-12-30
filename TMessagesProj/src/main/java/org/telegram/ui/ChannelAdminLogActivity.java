@@ -1060,7 +1060,7 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
                 // shouldHaveLightNavigationBarIcons = isDark;
 
                 if (source instanceof GlassSourceBitmap && getMeasuredWidth() > 0) {
-                    ((GlassSourceBitmap) source).setParentSize(getMeasuredWidth(), getMeasuredHeight(), 0);
+                    ((GlassSourceBitmap) source).setParentSize(getMeasuredWidth(), getMeasuredHeight());
                 }
                 navbarContentSourceWallpaper.setSource(source);
                 if (chatActivityFadeView != null) {
@@ -2995,8 +2995,8 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
                     @Override
                     public boolean didLongPressUserAvatar(ChatMessageCell cell, TLGen_User user, float touchX, float touchY) {
                         if (user != null && user.id != UserConfig.getInstance(currentAccount).getClientUserId()) {
-                            final TLRPC.User controllerUser = getMessagesController().getUser(user.id);
-                            final TLRPC.User previewUser = controllerUser != null ? controllerUser : user;
+                            final org.telegram.tlgen.TLGen_User controllerUser = getMessagesController().getUser(user.id);
+                            final org.telegram.tlgen.TLGen_User previewUser = controllerUser != null ? controllerUser : user;
                             final AvatarPreviewer.MenuItem[] menuItems = {AvatarPreviewer.MenuItem.OPEN_PROFILE, AvatarPreviewer.MenuItem.SEND_MESSAGE};
                             final TLGen_UserFull userFull = getMessagesController().getUserFull(user.id);
                             final AvatarPreviewer.Data data;
