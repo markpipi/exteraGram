@@ -5438,7 +5438,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                                         BulletinFactory.of(ProfileActivity.this).createSimpleBulletin(R.raw.contact_check, "Succesfully cleared all tables.").show();
                                     });
                                 });
-
+                            }
                         });
                         builder.setNegativeButton(getString("Cancel", R.string.Cancel), null);
                         showDialog(builder.create());
