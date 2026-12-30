@@ -2252,26 +2252,13 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
             ((TopicDialogCell) view).setChecked(selectedTopics.contains(id), true);
         }
 
-        TLRPC.Chat currentChat = getMessagesController().getChat(chatId);
+        TLGen_Chat currentChat = getMessagesController().getChat(chatId);
 
         if (!selectedTopics.isEmpty()) {
             chekActionMode();
             if (inPreviewMode) {
                 ((View) fragmentView.getParent()).invalidate();
             }
-            int id = cell.forumTopic.id;
-            if (!selectedTopics.remove(id)) {
-                selectedTopics.add(id);
-            }
-            cell.setChecked(selectedTopics.contains(id), true);
-
-            TLGen_Chat currentChat = getMessagesController().getChat(chatId);
-
-            if (!selectedTopics.isEmpty()) {
-                chekActionMode();
-                if (inPreviewMode) {
-                    ((View) fragmentView.getParent()).invalidate();
-                }
                 actionBar.showActionMode(true);
                 NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.needCheckSystemBarColors);
                 Iterator<Integer> iterator = selectedTopics.iterator();

@@ -1960,13 +1960,8 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     return;
                 }
                 super.notifyDataSetChanged();
-                MediaPage mediaPage = getMediaPage(0);
-                if (mediaPage != null && mediaPage.animationSupportingListView.getVisibility() == View.VISIBLE) {
-                    notifyDataSetChangedSafely(animationSupportingPhotoVideoAdapter);
-                }
             }
         };
-        animationSupportingPhotoVideoAdapter = new SharedPhotoVideoAdapter(context);
         documentsAdapter = new SharedDocumentsAdapter(context, 1);
         voiceAdapter = new SharedDocumentsAdapter(context, 2);
         audioAdapter = new SharedDocumentsAdapter(context, 4);
@@ -7322,7 +7317,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         progress.showDelayed(150);
 
         new Thread(() -> {
-            TLRPC.WebPage parsed = null;
+            org.telegram.tlgen.TLGen_WebPage parsed = null;
             Throwable failure = null;
             try {
                 parsed = MarkdownParser.fromMarkdown(message);
@@ -7330,7 +7325,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 FileLog.e(t);
                 failure = t;
             }
-            final TLRPC.WebPage finalParsed = parsed;
+            final org.telegram.tlgen.TLGen_WebPage finalParsed = parsed;
             final boolean ok = failure == null && parsed != null;
             AndroidUtilities.runOnUIThread(() -> {
                 try { progress.dismiss(); } catch (Throwable ignore) {}

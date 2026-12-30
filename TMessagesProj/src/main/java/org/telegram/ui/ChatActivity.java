@@ -48269,7 +48269,7 @@ public class ChatActivity extends BaseFragment implements
             if (theme1 == null) {
                 // unreachable code?
                 theme1 = new EmojiThemes(currentAccount, (TLGen_ChatTheme_chatThemeUniqueGift) theme);
-                theme1.initColors();
+                theme1.initColors(null);
                 theme1.loadPreviewColors(currentAccount);
             }
 
@@ -51518,7 +51518,7 @@ public class ChatActivity extends BaseFragment implements
                 boolean canViewStats = false;
                 if (message.messageOwner.views > 0 && message.messageOwner.forwards > 0) {
                     if (message.messageOwner.fwd_from != null && message.messageOwner.fwd_from.channel_post != 0) {
-                        TLRPC.Chat fwdChat = getMessagesController().getChat(message.messageOwner.fwd_from.from_id.channel_id);
+                        org.telegram.tlgen.TLGen_Chat fwdChat = getMessagesController().getChat(message.messageOwner.fwd_from.from_id.channel_id);
                         canViewStats = ChatObject.hasAdminRights(fwdChat);
                     } else if (!message.isForwarded()) {
                         canViewStats = ChatObject.hasAdminRights(isFeedSearch() ? getMessagesController().getChat(-message.getDialogId()) : getCurrentChat());

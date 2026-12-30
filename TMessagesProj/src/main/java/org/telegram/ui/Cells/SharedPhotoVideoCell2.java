@@ -634,9 +634,6 @@ public class SharedPhotoVideoCell2 extends FrameLayout implements GridZoomCell {
                 globalGradientView.updateColors();
                 globalGradientView.updateGradient();
                 float padPlus = 0;
-                if (crossfadeProgress > 0.5f && crossfadeToColumnsCount != 9 && currentParentColumnsCount != 9) {
-                    padPlus += 1;
-                }
                 canvas.drawRect(leftpadding + padPlus, padding + padPlus, leftpadding + padPlus + imageWidth, padding + padPlus + imageHeight, globalGradientView.getPaint());
             }
             invalidate();
@@ -693,9 +690,6 @@ public class SharedPhotoVideoCell2 extends FrameLayout implements GridZoomCell {
             blurImageReceiver.setImageCoords(cx - w / 2f, cy - h / 2f, w, h);
         } else {
             float padPlus = 0;
-            if (crossfadeProgress > 0.5f && crossfadeToColumnsCount != 9 && currentParentColumnsCount != 9) {
-                padPlus = 1;
-            }
             imageReceiver.setImageCoords(leftpadding + padPlus, padding + padPlus, imageWidth, imageHeight);
             blurImageReceiver.setImageCoords(leftpadding + padPlus, padding + padPlus, imageWidth, imageHeight);
         }

@@ -6278,7 +6278,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             }
 
             if (message.messageOwner.fwd_from != null) {
-                TLRPC.MessageFwdHeader fwdFrom = message.messageOwner.fwd_from;
+                org.telegram.tlgen.TLGen_MessageFwdHeader fwdFrom = message.messageOwner.fwd_from;
                 if (!TextUtils.isEmpty(fwdFrom.from_name)) {
                     return AndroidUtilities.escape(fwdFrom.from_name);
                 }
@@ -6295,12 +6295,12 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 }
                 if (did != 0) {
                     if (DialogObject.isUserDialog(did)) {
-                        TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(did);
+                        org.telegram.tlgen.TLGen_User user = MessagesController.getInstance(currentAccount).getUser(did);
                         if (user != null) {
                             return AndroidUtilities.escape(UserObject.getFirstName(user).replace("\n", ""));
                         }
                     } else {
-                        TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
+                        org.telegram.tlgen.TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
                         if (chat != null && chat.title != null) {
                             return AndroidUtilities.escape(chat.title.replace("\n", ""));
                         }
@@ -6311,12 +6311,12 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             if (message.messageOwner.from_id != null) {
                 long did = DialogObject.getPeerDialogId(message.messageOwner.from_id);
                 if (DialogObject.isUserDialog(did)) {
-                    TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(did);
+                    org.telegram.tlgen.TLGen_User user = MessagesController.getInstance(currentAccount).getUser(did);
                     if (user != null) {
                         return AndroidUtilities.escape(UserObject.getFirstName(user).replace("\n", ""));
                     }
                 } else if (did != 0) {
-                    TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
+                    org.telegram.tlgen.TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
                     if (chat != null && chat.title != null) {
                         return AndroidUtilities.escape(chat.title.replace("\n", ""));
                     }

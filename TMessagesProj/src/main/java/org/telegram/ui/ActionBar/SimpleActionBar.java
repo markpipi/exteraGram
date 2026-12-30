@@ -672,6 +672,7 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
             final float sk = s * (1f - a);
             final float inset = dp(12) * (1f - sk);
             final float hh = half * lerp(0.85f, 1f, sk);
+            final float p = getSidePadding();
             final float right = getWidth() - p - (searchCloseCircle ? half * 2 + p : 0);
             rect.set(getSearchPillLeft() + inset, cy - hh, right - inset, cy + hh);
             return sk;
@@ -845,7 +846,7 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
             itemCount = centered && menu.usesAnimatedSlots() ? menu.getAnimatedItemsCount() : targetItemCount;
             menuWidth = itemCount != targetItemCount ? menu.getPillWidth() : menu.getTargetPillWidth();
         }
-        final int titleRight = Math.max((int) (menuWidth + getDoneButtonSpace(true)) + side + dp(12), titleMinSideInset);
+        final int titleRight = (int) (menuWidth + getDoneButtonSpace(true)) + side + dp(12);
         if (centered) {
             final int titleLeft = side + dp(hasBack ? 58 : 12);
             final int titleSide = Math.max(titleLeft, titleRight);
@@ -2322,17 +2323,6 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
                 leftInset = left;
                 rightInset = right;
                 requestLayout();
-            }
-            if (leftInset != left || rightInset != right) {
-                leftInset = left;
-                rightInset = right;
-                if (inPlace && isLaidOut() && !isLayoutRequested()) {
-                    forceLayout();
-                    measure(MeasureSpec.makeMeasureSpec(getMeasuredWidth(), MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(getMeasuredHeight(), MeasureSpec.EXACTLY));
-                    layout(getLeft(), getTop(), getRight(), getBottom());
-                } else {
-                    requestLayout();
-                }
             }
         }
 

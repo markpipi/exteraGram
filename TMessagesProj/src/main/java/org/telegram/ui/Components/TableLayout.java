@@ -420,7 +420,7 @@ public class TableLayout extends View {
             org.telegram.tlgen.TLGen_PageTableRow row = rows.get(r);
             int cols = 0;
             for (int c = 0, size2 = row.cells.size(); c < size2 && cols < MAX_COLUMNS; c++) {
-                TL_iv.pageTableCell cell = row.cells.get(c);
+                org.telegram.tlgen.TLGen_PageTableCell cell = row.cells.get(c);
                 int colspan = max(1, min(cell.colspan, MAX_COLUMNS - cols));
                 int rowspan = max(1, min(cell.rowspan, size - r));
                 if (cell.text != null) {
@@ -446,7 +446,7 @@ public class TableLayout extends View {
         invalidateStructure();
     }
 
-    public void addChild(TLGen_PageTableCell cell, int x, int y, int colspan) {
+    public void addChild(TLGen_PageTableCell cell, int x, int y, int colspan, int rowspan) {
         if (colspan == 0) {
             colspan = 1;
         }

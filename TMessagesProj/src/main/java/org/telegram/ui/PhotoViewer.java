@@ -10239,7 +10239,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             pipVideoOverlayAnimateFlag = false;
 
             if (!ExteraConfig.getPauseOnMinimizeVideo()) {
-                switchToPip(false);
+                switchToPip();
             }
         }
     }
@@ -11178,9 +11178,6 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         if (videoSubtitlesView != null) {
             videoSubtitlesView.bringToFront();
         }
-        if (pipPlaceholderView != null) {
-            pipPlaceholderView.bringToFront();
-        }
         if (flashView != null) {
             flashView.bringToFront();
         }
@@ -11894,8 +11891,6 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         aspectRatioFrameLayout.addView(videoSubtitlesView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL, 16, 0, 16, 16));
         updateVideoSubtitlesMaxWidth(0);
 
-        pipPlaceholderView = new View(parentActivity);
-        aspectRatioFrameLayout.addView(pipPlaceholderView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         if (sendPhotoType == SELECT_TYPE_AVATAR) {
             flashView = new View(parentActivity);
             flashView.setBackgroundColor(0xffffffff);
@@ -14890,12 +14885,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         }
         if (photo != null && photo.id != 0) {
             if (avatarsDialogId > 0) {
-                TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(avatarsDialogId);
+                org.telegram.tlgen.TLGen_User user = MessagesController.getInstance(currentAccount).getUser(avatarsDialogId);
                 if (user != null && user.photo != null && user.photo.photo_id != 0) {
                     return photo.id == user.photo.photo_id;
                 }
             } else if (avatarsDialogId < 0) {
-                TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-avatarsDialogId);
+                org.telegram.tlgen.TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-avatarsDialogId);
                 if (chat != null && chat.photo != null && chat.photo.photo_id != 0) {
                     return photo.id == chat.photo.photo_id;
                 }
@@ -15285,7 +15280,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             }
             imagesArrLocations.add(imageLocation);
             imagesArrLocationsVideo.add(videoLocation != null ? videoLocation : imageLocation);
-            currentAvatarLocation = mainAvatarLocation != null ? mainAvatarLocation : imageLocation;
+            currentAvatarLocation = imageLocation;
             imagesArrLocationsSizes.add(object != null ? object.size : 0);
             imagesArrMessages.add(null);
             avatarsArr.add(new TLRPC.TL_photoEmpty());
@@ -20834,7 +20829,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
 
                 if (!cancelled && (dy > getContainerViewHeight() / 6.0f || dy > AndroidUtilities.getPixelsInCM(0.4f, false) && Math.abs(velY) >= AppUtils.getSwipeVelocity())) {
                     if (enableSwipeToPiP() && (dragY - ev.getY() > 0)) {
-                        switchToPip(true);
+                        switchToPip();
                     } else {
                         closePhoto(true, false);
                     }

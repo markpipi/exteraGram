@@ -872,9 +872,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             viewPages[1].setVisibility(View.GONE);
         }
 
-        @Override
         public void invalidateBlur() {
-            super.invalidateBlur();
             glassEngine.invalidate();
         }
 
@@ -3061,7 +3059,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         if (avatarContainer == null) {
             return;
         }
-        final TLRPC.User currentUser = getUserConfig().getCurrentUser();
+        final org.telegram.tlgen.TLGen_User currentUser = getUserConfig().getCurrentUser();
         if (currentUser == null) {
             return;
         }
@@ -8883,7 +8881,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     }
 
     private void startMultiselect(RecyclerListView listView, int position, DialogsAdapter adapter) {
-        TLRPC.Dialog startDialog = getDialogForMultiselect(position, adapter);
+        org.telegram.tlgen.TLGen_Dialog startDialog = getDialogForMultiselect(position, adapter);
         if (startDialog == null) {
             return;
         }
@@ -8892,7 +8890,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         listView.startMultiselect(position, false, new RecyclerListView.onMultiSelectionChanged() {
             @Override
             public void onSelectionChanged(int position, boolean selected, float x, float y) {
-                TLRPC.Dialog dialog = getDialogForMultiselect(position, adapter);
+                org.telegram.tlgen.TLGen_Dialog dialog = getDialogForMultiselect(position, adapter);
                 if (dialog == null) {
                     return;
                 }
@@ -8908,7 +8906,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
             @Override
             public boolean canSelect(int position) {
-                TLRPC.Dialog dialog = getDialogForMultiselect(position, adapter);
+                org.telegram.tlgen.TLGen_Dialog dialog = getDialogForMultiselect(position, adapter);
                 if (dialog == null) {
                     return false;
                 }
@@ -8948,7 +8946,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
     private org.telegram.tlgen.TLGen_Dialog getDialogForMultiselect(int position, DialogsAdapter adapter) {
         Object item = adapter.getItem(position);
-        if (!(item instanceof org.telegram.tlgen.TLGen_Dialog) || item instanceof TLRPC.TL_dialogFolder) {
+        if (!(item instanceof org.telegram.tlgen.TLGen_Dialog) || item instanceof org.telegram.tlgen.TLGen_Dialog_dialogFolder) {
             return null;
         }
         return (org.telegram.tlgen.TLGen_Dialog) item;
@@ -15045,7 +15043,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         avatarContainer.addView(avatarView, LayoutHelper.createLinear(32, 32, Gravity.CENTER, 1, 1, 1, 1));
 
         final TextView textView = new TextView(getContext());
-        textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
+        textView.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 16);
         ThemeBind.textColor(textView, Theme.key_dialogTextBlack, getResourceProvider());
         textView.setText(UserObject.getUserName(user));
         textView.setMaxLines(2);

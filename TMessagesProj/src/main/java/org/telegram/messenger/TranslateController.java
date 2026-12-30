@@ -1678,7 +1678,7 @@ public class TranslateController extends BaseController {
                         final ArrayList<TLRPC.TL_textWithEntities> translated = ((TLGen_messages_TranslatedText) res).result;
                         final ArrayList<PollText> result = new ArrayList<>();
                         int i = 0;
-                        for (Pair<PollText, PollText> pair : texts) {
+                        for (Pair<PollText, PollText> pair : pendingTranslation1.messageTexts) {
                             final PollText src = pair.first;
                             final PollText alreadyTranslated = pair.second;
 

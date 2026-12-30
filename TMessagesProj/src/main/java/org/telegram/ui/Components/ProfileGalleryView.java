@@ -828,8 +828,8 @@ public class ProfileGalleryView extends CircularViewPager implements Notificatio
         }
 
         final MessagesController messagesController = MessagesController.getInstance(currentAccount);
-        final TLRPC.User user = messagesController.getUser(dialogId);
-        final TLRPC.UserFull userFull = messagesController.getUserFull(dialogId);
+        final org.telegram.tlgen.TLGen_User user = messagesController.getUser(dialogId);
+        final org.telegram.tlgen.TLGen_UserFull userFull = messagesController.getUserFull(dialogId);
         if (user == null || userFull == null) {
             return null;
         }
