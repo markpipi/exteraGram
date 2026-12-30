@@ -39382,6 +39382,8 @@ public class ChatActivity extends BaseFragment implements
         backPressedHidesPopup = false;
         onBackPressed(false);
         return backPressedHidesPopup ? chatActivityEnterView.popupBackHandler : null;
+    }
+
     /** [VOICE-FIELD-SCRIM] how dark the message menu's scrim is now (black, 0..1): the voice field (a root overlay drawn
      *  above the chat's scrim) darkens by the same amount instead of hiding */
     public float getScrimDim() {
