@@ -446,6 +446,10 @@ public class TableLayout extends View {
         invalidateStructure();
     }
 
+    public void addChild(TLGen_PageTableCell cell, int x, int y, int colspan) {
+        addChild(cell, x, y, colspan, 1);
+    }
+
     public void addChild(TLGen_PageTableCell cell, int x, int y, int colspan, int rowspan) {
         if (colspan == 0) {
             colspan = 1;

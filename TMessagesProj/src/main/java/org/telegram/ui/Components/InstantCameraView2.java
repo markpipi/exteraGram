@@ -1713,6 +1713,9 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
     };
 
     private VideoMessageZoomDial zoomDial;
+    private float zoomProgress;
+    private static final float ZOOM_GESTURE_EFFORT = 2.5f;
+    private boolean switchPlaceholderVisible;
     private float zoomRatioShown = 1f;
     private ValueAnimator zoomDialAnimator;
 
@@ -3166,14 +3169,6 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
             });
         } finally {
             if (bitmap != lastBitmap) bitmap.recycle();
-        }
-        if (persist) {
-            try (FileOutputStream stream = new FileOutputStream(
-                    new File(ApplicationLoader.getFilesDirFixed(), "icthumb.jpg")
-            )) {
-                bitmap.compress(Bitmap.CompressFormat.JPEG, 87, stream);
-            } catch (Throwable ignore) {
-            }
         }
     }
 

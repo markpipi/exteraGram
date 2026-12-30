@@ -1174,6 +1174,7 @@ public class SavedMessagesController {
         req.offset_date = Integer.MAX_VALUE;
         req.add_offset = -1;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
+            boolean hasMessages = false;
             if (res instanceof TLGen_messages_Messages) {
                 TLGen_messages_Messages r = (TLGen_messages_Messages) res;
                 int count = r.messages.size();

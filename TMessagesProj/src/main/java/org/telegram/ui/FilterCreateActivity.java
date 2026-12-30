@@ -1144,7 +1144,7 @@ public class FilterCreateActivity extends BaseFragment {
             req.filter.color = newFilterColor;
         }
         if (newFilterEmoticon != null) {
-            req.filter.emoticon = newFilterEmoticon;
+            if (req.filter instanceof org.telegram.tlgen.TLGen_DialogFilter_dialogFilter) ((org.telegram.tlgen.TLGen_DialogFilter_dialogFilter) req.filter).emoticon = newFilterEmoticon;
             req.filter.flags |= 33554432;
         }
         MessagesController messagesController = fragment.getMessagesController();

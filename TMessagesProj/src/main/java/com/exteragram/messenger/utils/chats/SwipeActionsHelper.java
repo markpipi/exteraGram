@@ -356,7 +356,7 @@ public class SwipeActionsHelper {
             direction = chooseDirection(centerY);
         }
         final Paint backgroundPaint = Theme.getThemePaint(Theme.key_paint_chatActionBackground, resourcesProvider);
-        final Paint darkenPaint = Theme.chat_actionBackgroundGradientDarkenPaint;
+        final Paint darkenPaint = Theme.getThemePaint(Theme.key_paint_chatActionBackground, resourcesProvider);
         if (outlinePaint.getColor() != backgroundPaint.getColor()) {
             outlinePaint.setColor(backgroundPaint.getColor());
         }
@@ -451,7 +451,7 @@ public class SwipeActionsHelper {
         }
 
         final Paint backgroundPaint = framePaint;
-        final Paint darkenPaint = Theme.chat_actionBackgroundGradientDarkenPaint;
+        final Paint darkenPaint = Theme.getThemePaint(Theme.key_paint_chatActionBackground, resourcesProvider);
         final boolean gradient = frameGradient;
         final boolean dark = frameDark;
         final float radius = dp(BUBBLE);

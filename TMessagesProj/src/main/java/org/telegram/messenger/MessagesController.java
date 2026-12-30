@@ -7909,7 +7909,7 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean hasArchivedChatsActual() {
-        ArrayList<TLRPC.Dialog> list = dialogsByFolder.get(1);
+        ArrayList<org.telegram.tlgen.TLGen_Dialog> list = dialogsByFolder.get(1);
         return list != null && !list.isEmpty();
     }
 
@@ -8956,8 +8956,8 @@ public class MessagesController extends BaseController implements NotificationCe
                                         processUpdates(updates, false);
                                         if (forcePollResultsBeforeVoting) {
                                             for (int i = 0; i < updates.updates.size(); i++) {
-                                                TLRPC.Update update = updates.updates.get(i);
-                                                if (update instanceof TL_update.TL_updateMessagePoll messagePoll) {
+                                                org.telegram.tlgen.TLGen_Update update = updates.updates.get(i);
+                                                if (update instanceof org.telegram.tlgen.TLGen_Update_updateMessagePoll messagePoll) {
                                                     if (messagePoll.poll_id == mediaPoll.poll.id && messagePoll.results != null && messagePoll.results.results.isEmpty() && messagePoll.results.total_voters > 0) {
                                                         AndroidUtilities.runOnUIThread(() -> fetchPollResultsBeforeVotingIfNeeded(messageObject, mediaPoll, SystemClock.elapsedRealtime(), messagePoll.results.total_voters));
                                                         break;
@@ -15094,7 +15094,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
                 if (channelPts == 0 && (newDialogType == 2 || newDialogType == 3)) {
                     if (newDialogType == 3) {
-                        TLRPC.Chat chat = getChat(channelId);
+                        org.telegram.tlgen.TLGen_Chat chat = getChat(channelId);
                         if (ChatObject.isNotInChat(chat) && !ChatObject.isMonoForum(chat)) {
                             getMessagesStorage().deleteChannelHistoryWithoutPts(channelId);
                         }
@@ -16589,7 +16589,7 @@ public class MessagesController extends BaseController implements NotificationCe
                         if (printUpdate) {
                             updatePrintingStrings();
                         }
-                        TLRPC.Updates finalUpdates = updates;
+                        org.telegram.tlgen.TLGen_Updates finalUpdates = updates;
                         AndroidUtilities.runOnUIThread(() -> {
                             if (printUpdate) {
                                 getNotificationCenter().postNotificationName(NotificationCenter.updateInterfaces, UPDATE_MASK_USER_PRINT);
@@ -19172,8 +19172,6 @@ public class MessagesController extends BaseController implements NotificationCe
                             dialogId = -update.peer.channel_id;
                         }
                         savePeerSettings(dialogId, update.settings, true);
-                    } else if (baseUpdate instanceof TLGen_Update_updatePeerLocated) {
-                        getNotificationCenter().postNotificationName(NotificationCenter.newPeopleNearbyAvailable, baseUpdate);
                     } else if (baseUpdate instanceof TLGen_Update_updateMessageReactions) {
                         TLGen_Update_updateMessageReactions update = (TLGen_Update_updateMessageReactions) baseUpdate;
                         long dialogId = MessageObject.getPeerId(update.peer);

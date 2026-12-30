@@ -7400,7 +7400,7 @@ public class AlertsCreator {
 
     public static AlertDialog.Builder createDrawOverlayPermissionDialog(Activity activity, AlertDialog.OnButtonClickListener onCancel, boolean allowPictureInPicture) {
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
-        String svg = AndroidUtilities.readRes(R.raw.pip_video_request);
+        String svg = AndroidUtilities.readRes(R.raw.pip_voice_request);
 
         FrameLayout frameLayout = new FrameLayout(activity);
         frameLayout.setBackground(new GradientDrawable(GradientDrawable.Orientation.BL_TR, new int[]{0xFF22364F, 0xFF22526A}));
@@ -7424,7 +7424,7 @@ public class AlertsCreator {
             if (activity != null) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                     // no overlay and system PiP denied: the PiP settings are the closer fix
-                    if (allowPictureInPicture && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !PipEnvironment.canDrawOverlays(activity) && !PipEnvironment.canUseSystemPip(activity)) {
+                    if (allowPictureInPicture && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !org.telegram.utils.pip.PipEnvironment.canDrawOverlays(activity) && !org.telegram.utils.pip.PipEnvironment.canUseSystemPip(activity)) {
                         try {
                             activity.startActivity(new Intent("android.settings.PICTURE_IN_PICTURE_SETTINGS", Uri.parse("package:" + activity.getPackageName())));
                             return;

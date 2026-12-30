@@ -16,6 +16,16 @@ import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.util.TypedValue;
+import android.widget.TextView;
+import org.telegram.ui.Components.AnimatedEmojiDrawable;
+import org.telegram.ui.Components.AvatarDrawable;
+import org.telegram.ui.Components.BackupImageView;
+import org.telegram.ui.Components.FolderDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.TextPaint;
@@ -326,7 +336,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         return ColorUtils.blendARGB(
                 getThemedColor(Theme.key_windowBackgroundGray),
                 getThemedColor(Theme.key_windowBackgroundWhite),
-                viewPager != null ? viewPager.getPositionVisibility(positionChats()) : 1);
+                viewPager != null ? viewPager.getPositionVisibility(getPositionChats()) : 1);
     }
 
     /** The fade over the content behind the tabs; a menu's item lifted out of the content passes under it too. */
@@ -374,8 +384,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         checkUi_fadeView();
         checkContactsTabBadge();
         checkUnreadCount(true);
-        checkOptionalTabs();
-        checkReplacedFragments(false);
 
         showAccountChangeHint();
         updateProxyButton(false, false);
@@ -509,7 +517,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         });
 
         tabsView.addTabToIgnoreClick(tabs[INDEX_CHATS]);
-        tabsView.addTabToIgnoreClick(tabs[INDEX_NEWS]);
         tabsView.addTabToIgnoreClick(tabs[INDEX_CONTACTS]);
         tabsView.addTabToIgnoreClick(tabs[INDEX_CALLS]);
         tabsView.addTabToIgnoreClick(tabs[INDEX_FEED]);
@@ -1089,10 +1096,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
         if (viewPager != null) {
             final int currentPosition = viewPager.getCurrentPosition();
-            if (currentPosition != getPositionCallsOrSettings() && dropCallsFragmentAfterPageScroll) {
-                dropFragmentAtPosition(getPositionCallsOrSettings());
-                dropCallsFragmentAfterPageScroll = false;
-            }
             if (currentPosition != getPositionProfile()) {
                 dropFragmentAtPosition(getPositionProfile());
             }
@@ -1478,7 +1481,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             if (viewPager != null && viewPager.getCurrentPosition() == getPositionCallsOrSettings()) {
                 viewPager.scrollToPosition(getPositionChats());
                 selectTab(getPositionChats(), true);
-                dropCallsFragmentAfterPageScroll = true;
             } else {
                 dropFragmentAtPosition(getPositionCallsOrSettings());
             }
@@ -1583,7 +1585,6 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
         // newsTabShown and callsTabShown are set in the constructor (Chats may already be placed); a change since then
         // goes through checkOptionalTabs(), which moves the pages with them
-        checkOptionalTabs();
 
         return super.onFragmentCreate();
     }

@@ -1421,12 +1421,12 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
                             !TextUtils.isEmpty(firstName) && firstName.toLowerCase().startsWith(usernameString) ||
                             !TextUtils.isEmpty(lastName) && lastName.toLowerCase().startsWith(usernameString) ||
                             hasSpace && ContactsController.formatName(firstName, lastName).toLowerCase().startsWith(usernameString)) {
-                        if (object instanceof TLRPC.User) {
-                            if (addUserResult(newResult, newResultsMap, (TLRPC.User) object)) {
+                        if (object instanceof org.telegram.tlgen.TLGen_User) {
+                            if (addUserResult(newResult, newResultsMap, (org.telegram.tlgen.TLGen_User) object)) {
                                 newMap.put(id, object);
                             }
-                        } else if (object instanceof TLRPC.Chat) {
-                            if (addChatResult(newResult, newResultsMap, (TLRPC.Chat) object)) {
+                        } else if (object instanceof org.telegram.tlgen.TLGen_Chat) {
+                            if (addChatResult(newResult, newResultsMap, (org.telegram.tlgen.TLGen_Chat) object)) {
                                 newMap.put(id, object);
                             }
                         }

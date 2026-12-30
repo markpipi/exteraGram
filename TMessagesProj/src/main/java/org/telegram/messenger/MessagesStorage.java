@@ -4246,9 +4246,10 @@ public class MessagesStorage extends BaseController {
                             filter.color = color;
                             changed = true;
                         }
-                        if (!TextUtils.equals(filter.emoticon, newFilter.emoticon)) {
+                        final String newEmoticon = newFilter instanceof TLGen_DialogFilter_dialogFilter ? ((TLGen_DialogFilter_dialogFilter) newFilter).emoticon : (newFilter instanceof TLGen_DialogFilter_dialogFilterChatlist ? ((TLGen_DialogFilter_dialogFilterChatlist) newFilter).emoticon : null);
+                        if (!TextUtils.equals(filter.emoticon, newEmoticon)) {
                             changed = true;
-                            filter.emoticon = newFilter.emoticon;
+                            filter.emoticon = newEmoticon;
                         }
                         if (filter.flags != newFlags) {
                             filter.flags = newFlags;
@@ -4387,7 +4388,7 @@ public class MessagesStorage extends BaseController {
                         filter.entities = newFilter.title.entities;
                         filter.title_noanimate = newFilter.title_noanimate;
                         filter.color = (newFilter.flags & 134217728) != 0 ? newFilter.color : -1;
-                        filter.emoticon = newFilter.emoticon;
+                        filter.emoticon = newFilter instanceof TLGen_DialogFilter_dialogFilter ? ((TLGen_DialogFilter_dialogFilter) newFilter).emoticon : (newFilter instanceof TLGen_DialogFilter_dialogFilterChatlist ? ((TLGen_DialogFilter_dialogFilterChatlist) newFilter).emoticon : null);
                         filter.pendingUnreadCount = -1;
                         for (int c = 0; c < 2; c++) {
                             if (c == 0) {

@@ -879,13 +879,13 @@ public final class RoundVideoSession {
     /** Whether both cameras run at once, so a dual PiP can be shown and recorded. */
     @MainThread
     public boolean isDualPipAvailable() {
-        return cameraController.isDualActive() && cameraController.isDualRecordable();
+        return cameraController instanceof RoundVideoCameraController r && r.isDualActive() && r.isDualRecordable();
     }
 
     /** Both cameras at once cannot be had in this session, so there is nothing to offer. */
     @MainThread
     public boolean isDualRuledOut() {
-        return cameraController.isDualRuledOut();
+        return cameraController instanceof RoundVideoCameraController r && r.isDualRuledOut();
     }
 
     /** The same, known for the device before any session. */
@@ -896,12 +896,12 @@ public final class RoundVideoSession {
     /** The dual PiP drawn over the preview; see RoundVideoGlProcessor#setDualPip. */
     @MainThread
     public void setDualPip(boolean on, float cx, float cy, float radius, float alpha, float swap) {
-        cameraController.setDualPip(on, cx, cy, radius, alpha, swap);
+        if (cameraController instanceof RoundVideoCameraController r) r.setDualPip(on, cx, cy, radius, alpha, swap);
     }
 
     /** The view has shown GL's first frame with the dual PiP and its own cut. */
     public boolean isPipCutShown() {
-        return cameraController.isPipCutShown();
+        return cameraController instanceof RoundVideoCameraController r && r.isPipCutShown();
     }
 
     /** The swap's clock on screen: from {@code from} to {@code to} since {@code startUptimeMs}. */
