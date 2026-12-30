@@ -26,7 +26,7 @@ import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.UserObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.tgnet.tl.TL_stories;
 
@@ -1115,7 +1115,7 @@ public final class ExportParser {
         return indices;
     }
 
-    public static ExportData.SessionsList parseSessionsList(TL_account.authorizations sessions, TL_account.webAuthorizations webSessions) {
+    public static ExportData.SessionsList parseSessionsList(TLGen_account_Authorizations sessions, TLGen_account_WebAuthorizations webSessions) {
         ExportData.SessionsList result = new ExportData.SessionsList();
         result.list.addAll(sessions.authorizations);
         if (webSessions != null) {

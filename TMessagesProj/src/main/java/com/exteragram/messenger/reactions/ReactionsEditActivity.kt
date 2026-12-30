@@ -110,7 +110,7 @@ class ReactionsEditActivity(
     private var reactionsCount = 0
     private var initialReactionsCount = 0
     private var selectedCustomReactions = 0
-    private var boostsStatus: TL_stories.TL_premium_boostsStatus? = null
+    private var boostsStatus: org.telegram.tlgen.TLGen_premium_BoostsStatus? = null
     private var emojiKeyboardVisible = false
     private var paused = false
     private var actionButtonShown = true

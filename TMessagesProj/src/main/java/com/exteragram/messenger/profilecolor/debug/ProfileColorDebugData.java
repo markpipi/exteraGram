@@ -27,7 +27,7 @@ import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ProfileActivity;
 
@@ -203,17 +203,17 @@ public final class ProfileColorDebugData {
             full.notify_settings = new TLRPC.TL_peerNotifySettings();
             full.settings = new TLRPC.TL_peerSettings();
             if (!bot) {
-                full.birthday = new TL_account.TL_birthday();
+                full.birthday = new TLGen_Birthday();
                 full.birthday.day = 24;
                 full.birthday.month = 11;
                 full.birthday.year = 1998;
                 full.birthday.flags |= 1;
                 full.flags2 |= 32;
 
-                full.business_work_hours = new TL_account.TL_businessWorkHours();
+                full.business_work_hours = new TLGen_BusinessWorkHours();
                 full.business_work_hours.timezone_id = "Europe/London";
                 for (int day = 0; day < 7; ++day) {
-                    final TL_account.TL_businessWeeklyOpen open = new TL_account.TL_businessWeeklyOpen();
+                    final TLGen_BusinessWeeklyOpen open = new TLGen_BusinessWeeklyOpen();
                     open.start_minute = day * 24 * 60 + (preset != null && preset.id % 2 == 0 ? 0 : 9 * 60);
                     open.end_minute = day * 24 * 60 + (preset != null && preset.id % 2 == 0 ? 24 * 60 - 1 : 9 * 60 + 1);
                     full.business_work_hours.weekly_open.add(open);
@@ -224,7 +224,7 @@ public final class ProfileColorDebugData {
                 full.business_location.address = "221B Baker Street, London";
                 full.flags2 |= 2;
             } else {
-                full.bot_info = new org.telegram.tgnet.tl.TL_bots.TL_botInfo();
+                full.bot_info = new TLGen_BotInfo_botInfo();
                 full.bot_info.user_id = id;
                 full.bot_info.description = "A bot for testing profile colors.";
                 full.flags |= 8;

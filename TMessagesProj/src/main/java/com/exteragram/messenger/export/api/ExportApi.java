@@ -25,7 +25,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.*;
 import org.telegram.tgnet.tl.TL_stories;
 
 import java.nio.ByteBuffer;
@@ -433,8 +433,8 @@ public class ExportApi {
         return request;
     }
 
-    private TL_stories.TL_stories_getStoriesArchive storiesRequest(int offsetId, int limit) {
-        TL_stories.TL_stories_getStoriesArchive request = new TL_stories.TL_stories_getStoriesArchive();
+    private TLMethod_stories_getStoriesArchive storiesRequest(int offsetId, int limit) {
+        TLMethod_stories_getStoriesArchive request = new TLMethod_stories_getStoriesArchive();
         request.peer = new TLRPC.TL_inputPeerSelf();
         request.offset_id = offsetId;
         request.limit = limit;
@@ -458,7 +458,7 @@ public class ExportApi {
 
     private void requestStoriesCount() {
         mainRequest(storiesRequest(0, 0), response -> {
-            if (!(response instanceof TL_stories.TL_stories_stories stories)) {
+            if (!(response instanceof TLGen_stories_Stories stories)) {
                 error("Unexpected stories response.");
                 return;
             }
@@ -885,7 +885,7 @@ public class ExportApi {
         storiesProcess.handleSlice = slice;
         storiesProcess.finish = finish;
         mainRequest(storiesRequest(storiesProcess.offsetId, STORIES_SLICE_LIMIT), response -> {
-            if (!(response instanceof TL_stories.TL_stories_stories stories)) {
+            if (!(response instanceof TLGen_stories_Stories stories)) {
                 error("Unexpected stories response.");
                 return;
             }
@@ -896,7 +896,7 @@ public class ExportApi {
         });
     }
 
-    private void handleStoriesSlice(TL_stories.TL_stories_stories stories) {
+    private void handleStoriesSlice(TLGen_stories_Stories stories) {
         ExportData.StoriesSlice slice = ExportParser.parseStoriesSlice(stories.stories, storiesProcess.processed);
         if (slice.lastId == 0) {
             storiesProcess.lastSlice = true;
@@ -950,7 +950,7 @@ public class ExportApi {
             return;
         }
         mainRequest(storiesRequest(storiesProcess.offsetId, STORIES_SLICE_LIMIT), response -> {
-            if (!(response instanceof TL_stories.TL_stories_stories stories)) {
+            if (!(response instanceof TLGen_stories_Stories stories)) {
                 error("Unexpected stories response.");
                 return;
             }
@@ -1090,13 +1090,13 @@ public class ExportApi {
     }
 
     public void requestSessions(Utilities.Callback<ExportData.SessionsList> done) {
-        mainRequest(new TL_account.getAuthorizations(), response -> {
-            if (!(response instanceof TL_account.authorizations authorizations)) {
+        mainRequest(new TLMethod_account_getAuthorizations(), response -> {
+            if (!(response instanceof TLGen_account_Authorizations authorizations)) {
                 error("Unexpected sessions response.");
                 return;
             }
-            mainRequest(new TL_account.getWebAuthorizations(), webResponse -> {
-                TL_account.webAuthorizations web = webResponse instanceof TL_account.webAuthorizations w ? w : null;
+            mainRequest(new TLMethod_account_getWebAuthorizations(), webResponse -> {
+                TLGen_account_WebAuthorizations web = webResponse instanceof TLGen_account_WebAuthorizations w ? w : null;
                 done.run(ExportParser.parseSessionsList(authorizations, web));
             });
         });
@@ -1715,12 +1715,12 @@ public class ExportApi {
             return true;
         };
         if (origin.storyId() != 0) {
-            TL_stories.TL_stories_getStoriesByID request = new TL_stories.TL_stories_getStoriesByID();
+            TLMethod_stories_getStoriesByID request = new TLMethod_stories_getStoriesByID();
             request.peer = new TLRPC.TL_inputPeerSelf();
             request.id.add(origin.storyId());
             fileProcess.requestId = mainRequest(request, response -> {
                 fileProcess.requestId = 0;
-                ExportData.StoriesSlice stories = response instanceof TL_stories.TL_stories_stories result
+                ExportData.StoriesSlice stories = response instanceof TLGen_stories_Stories result
                         ? ExportParser.parseStoriesSlice(result.stories, 0)
                         : new ExportData.StoriesSlice();
                 for (ExportData.Story story : stories.list) {
