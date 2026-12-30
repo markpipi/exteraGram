@@ -811,7 +811,7 @@ class ChatMessageLinkPreview {
                 if (cell.instantViewLayout != null) {
                     canvas.save();
                     canvas.translate(linkX + cell.instantTextX, instantY + dp(10.5f));
-                    SpoilerEffect.layoutDrawMaybe(cell.instantViewLayout, canvas);
+                    org.telegram.ui.Components.spoilers.SpoilerEffect.layoutDrawMaybe(cell.instantViewLayout, canvas);
                     canvas.restore();
                 }
                 if (scaleRestore) {

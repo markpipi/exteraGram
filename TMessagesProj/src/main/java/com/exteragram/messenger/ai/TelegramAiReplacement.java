@@ -64,8 +64,7 @@ public final class TelegramAiReplacement {
     ) {
         return run(buildComposeTask(req, selectedTone, fromLang), req.text.text, text -> {
             TLGen_messages_ComposedMessageWithAI res = new TLGen_messages_ComposedMessageWithAI();
-            res.result_text = new TLRPC.TL_textWithEntities();
-            res.result_text.text = text;
+            res.result_text = text;
             onResult.run(res);
         }, onError);
     }

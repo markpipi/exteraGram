@@ -26,7 +26,7 @@ public final class TakeoutRequests {
     private TakeoutRequests() {
     }
 
-    public static class TL_account_takeout extends TLObject {
+    public static class TL_account_takeout extends org.telegram.tgnet.TLMethod<TLObject> {
         public static final int constructor = 0x4dba4501;
 
         public long id;
@@ -53,7 +53,7 @@ public final class TakeoutRequests {
         }
     }
 
-    public static class TL_account_initTakeoutSession extends TLObject {
+    public static class TL_account_initTakeoutSession extends org.telegram.tgnet.TLMethod<TLObject> {
         public static final int constructor = 0x8ef3eab0;
 
         public int flags;
@@ -66,7 +66,7 @@ public final class TakeoutRequests {
         public long file_max_size;
 
         @Override
-        public TLObject deserializeResponse(InputSerializedData stream, int constructor, boolean exception) {
+        public TLObject deserializeResponseT(InputSerializedData stream, int constructor, boolean exception) {
             return TL_account_takeout.TLdeserialize(stream, constructor, exception);
         }
 
@@ -86,14 +86,14 @@ public final class TakeoutRequests {
         }
     }
 
-    public static class TL_account_finishTakeoutSession extends TLObject {
+    public static class TL_account_finishTakeoutSession extends org.telegram.tgnet.TLMethod<TLObject> {
         public static final int constructor = 0x1d2652ee;
 
         public int flags;
         public boolean success;
 
         @Override
-        public TLObject deserializeResponse(InputSerializedData stream, int constructor, boolean exception) {
+        public TLObject deserializeResponseT(InputSerializedData stream, int constructor, boolean exception) {
             return org.telegram.tgnet.TLEnumObject.TLdeserialize(stream, constructor, exception, org.telegram.tlgen.TLGen_Bool::TLdeserialize);
         }
 
@@ -105,15 +105,15 @@ public final class TakeoutRequests {
         }
     }
 
-    public static class TL_invokeWithTakeout extends TLObject {
+    public static class TL_invokeWithTakeout extends org.telegram.tgnet.TLMethod<TLObject> {
         public static final int constructor = 0xaca9fd2e;
 
         public long takeout_id;
-        public TLObject query;
+        public org.telegram.tgnet.TLMethod<?> query;
 
         @Override
-        public TLObject deserializeResponse(InputSerializedData stream, int constructor, boolean exception) {
-            return query.deserializeResponse(stream, constructor, exception);
+        public TLObject deserializeResponseT(InputSerializedData stream, int constructor, boolean exception) {
+            return query.deserializeResponseT(stream, constructor, exception);
         }
 
         @Override
@@ -124,15 +124,15 @@ public final class TakeoutRequests {
         }
     }
 
-    public static class TL_invokeWithMessagesRange extends TLObject {
+    public static class TL_invokeWithMessagesRange extends org.telegram.tgnet.TLMethod<TLObject> {
         public static final int constructor = 0x365275f2;
 
         public org.telegram.tlgen.TLGen_MessageRange range;
-        public TLObject query;
+        public org.telegram.tgnet.TLMethod<?> query;
 
         @Override
-        public TLObject deserializeResponse(InputSerializedData stream, int constructor, boolean exception) {
-            return query.deserializeResponse(stream, constructor, exception);
+        public TLObject deserializeResponseT(InputSerializedData stream, int constructor, boolean exception) {
+            return query.deserializeResponseT(stream, constructor, exception);
         }
 
         @Override
@@ -143,11 +143,11 @@ public final class TakeoutRequests {
         }
     }
 
-    public static class TL_messages_getSplitRanges extends TLObject {
+    public static class TL_messages_getSplitRanges extends org.telegram.tgnet.TLMethod<TLObject> {
         public static final int constructor = 0x1cff7e08;
 
         @Override
-        public TLObject deserializeResponse(InputSerializedData stream, int constructor, boolean exception) {
+        public TLObject deserializeResponseT(InputSerializedData stream, int constructor, boolean exception) {
             return Vector.TLDeserialize(stream, constructor, exception, org.telegram.tlgen.TLGen_MessageRange::TLdeserialize);
         }
 
@@ -157,13 +157,13 @@ public final class TakeoutRequests {
         }
     }
 
-    public static class TL_channels_getLeftChannels extends TLObject {
+    public static class TL_channels_getLeftChannels extends org.telegram.tgnet.TLMethod<TLObject> {
         public static final int constructor = 0x8341ecc0;
 
         public int offset;
 
         @Override
-        public TLObject deserializeResponse(InputSerializedData stream, int constructor, boolean exception) {
+        public TLObject deserializeResponseT(InputSerializedData stream, int constructor, boolean exception) {
             return org.telegram.tlgen.TLGen_messages_Chats.TLdeserialize(stream, constructor, exception);
         }
 
@@ -174,11 +174,11 @@ public final class TakeoutRequests {
         }
     }
 
-    public static class TL_contacts_getSaved extends TLObject {
+    public static class TL_contacts_getSaved extends org.telegram.tgnet.TLMethod<TLObject> {
         public static final int constructor = 0x82f1e39f;
 
         @Override
-        public TLObject deserializeResponse(InputSerializedData stream, int constructor, boolean exception) {
+        public TLObject deserializeResponseT(InputSerializedData stream, int constructor, boolean exception) {
             return Vector.TLDeserialize(stream, constructor, exception, TL_savedPhoneContact::TLdeserialize);
         }
 
@@ -188,7 +188,7 @@ public final class TakeoutRequests {
         }
     }
 
-    public static class TL_savedPhoneContact extends TLObject {
+    public static class TL_savedPhoneContact extends org.telegram.tgnet.TLMethod<TLObject> {
         public static final int constructor = 0x1142bd56;
 
         public String phone;

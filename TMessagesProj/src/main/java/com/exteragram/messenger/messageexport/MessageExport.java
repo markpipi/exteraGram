@@ -111,7 +111,7 @@ public final class MessageExport {
             return false;
         }
         if (owner instanceof TLRPC.TL_messageService) {
-            return message.contentType == 0 || message.contentType == 1;
+            return message.contentType == org.telegram.ui.Cells.Messages.ChatItemType.MESSAGE || message.contentType == org.telegram.ui.Cells.Messages.ChatItemType.ACTION;
         }
         if (!(owner instanceof TLRPC.TL_message)) {
             return false;

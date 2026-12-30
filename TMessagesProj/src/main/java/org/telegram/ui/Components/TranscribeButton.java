@@ -217,7 +217,7 @@ public class TranscribeButton {
         if (shouldBeOpen && messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.voiceTranscriptionExpanded
             && messageObject.transcriptionPreviewable && messageObject.canTranscriptionPreview()) {
             // expanded → half: the first lines with "Show transcript", the button stays open
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP && selectorDrawable instanceof RippleDrawable) {
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP && selectorDrawable instanceof RippleDrawable) {
                 selectorDrawable.setState(StateSet.NOTHING);
                 parent.invalidate();
             }
@@ -798,12 +798,12 @@ public class TranscribeButton {
                         if (TextUtils.isEmpty(text)) {
                             text = !isFinal ? null : "";
                         }
-                        if ((res.flags & 2) != 0) {
-                            MessagesController.getInstance(account).updateTranscribeAudioTrialCurrentNumber(res.trial_remains_num);
-                            MessagesController.getInstance(account).updateTranscribeAudioTrialCooldownUntil(res.trial_remains_until_date);
+                        if ((r.flags & 2) != 0) {
+                            MessagesController.getInstance(account).updateTranscribeAudioTrialCurrentNumber(r.trial_remains_num);
+                            MessagesController.getInstance(account).updateTranscribeAudioTrialCooldownUntil(r.trial_remains_until_date);
                             AndroidUtilities.runOnUIThread(() -> {
                                 if (delegate != null) {
-                                    delegate.needShowPremiumBulletin(res.trial_remains_num > 0 ? 1 : 2);
+                                    delegate.needShowPremiumBulletin(r.trial_remains_num > 0 ? 1 : 2);
                                 }
                             });
                         }
@@ -891,7 +891,7 @@ public class TranscribeButton {
         }
 
         int account = messageObject.currentAccount;
-        TLRPC.InputPeer peer = MessagesController.getInstance(account).getInputPeer(messageObject.messageOwner.peer_id);
+        org.telegram.tlgen.TLGen_InputPeer peer = MessagesController.getInstance(account).getInputPeer(messageObject.messageOwner.peer_id);
         long dialogId = DialogObject.getPeerDialogId(peer);
         int messageId = messageObject.messageOwner.id;
 
@@ -902,7 +902,7 @@ public class TranscribeButton {
         recognitionController.startRecognition(key, ExteraConfig.getRecognitionLanguage(), mediaPath, "vosk", new VoiceRecognitionController.RecognitionCallback() {
             @Override
             public void onChunk(String text) {
-                var res = new TLRPC.TL_messages_transcribedAudio();
+                var res = new org.telegram.tlgen.TLGen_messages_TranscribedAudio();
                 res.text = text;
                 res.pending = true;
                 res.transcription_id = hashCode;
@@ -911,7 +911,7 @@ public class TranscribeButton {
 
             @Override
             public void onCompleted(String finalText) {
-                var res = new TLRPC.TL_messages_transcribedAudio();
+                var res = new org.telegram.tlgen.TLGen_messages_TranscribedAudio();
                 res.text = finalText;
                 res.pending = false;
                 res.transcription_id = hashCode;
@@ -1072,7 +1072,7 @@ public class TranscribeButton {
             NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.voiceTranscriptionUpdate, messageObject, null, null, (Boolean) false, null);
             return;
         }
-        transcribeLocally(messageObject, null);
+        transcribeLocally(messageObject, (ChatMessageCell.ChatMessageCellDelegate) null);
         NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.voiceTranscriptionUpdate, messageObject);
     }
 

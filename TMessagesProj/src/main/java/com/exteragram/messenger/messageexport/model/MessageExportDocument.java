@@ -330,7 +330,7 @@ public final class MessageExportDocument {
         owner.date = day;
         object = new MessageObject(context.account, owner, false, false);
         object.type = 10;
-        object.contentType = 1;
+        object.contentType = org.telegram.ui.Cells.Messages.ChatItemType.ACTION;
         object.isDateObject = true;
         object.stableId = ChatActivity.lastStableId++;
         dateObjects.put(day, object);
@@ -348,7 +348,7 @@ public final class MessageExportDocument {
     }
 
     public static boolean isAction(MessageObject message) {
-        return message.contentType == 1 && !message.isDateObject;
+        return message.contentType == org.telegram.ui.Cells.Messages.ChatItemType.ACTION && !message.isDateObject;
     }
 
     private static MessageObject snapshot(int account, MessageObject source) {
@@ -369,7 +369,7 @@ public final class MessageExportDocument {
         owner.entities = new ArrayList<>(source.messageOwner.entities);
         owner.voiceTranscriptionOpen = false;
         if (owner.rich_message != null) {
-            TL_iv.RichMessage richMessage = TLObject.deepCopy(owner.rich_message, TL_iv.RichMessage::TLdeserialize);
+            org.telegram.tlgen.TLGen_RichMessage richMessage = TLObject.deepCopy(owner.rich_message, org.telegram.tlgen.TLGen_RichMessage::TLdeserialize);
             if (richMessage != null) {
                 owner.rich_message = richMessage;
             }

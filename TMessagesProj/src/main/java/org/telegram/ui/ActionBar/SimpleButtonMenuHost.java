@@ -159,7 +159,7 @@ public class SimpleButtonMenuHost implements MenuOverlayHost {
     /** The overlay draws the button inside the growing menu. */
     protected void onShown(@NonNull View button, boolean shown) {
         if (shown) {
-            hidesButton = item == null;
+            hidesButton = true;
             if (hidesButton) {
                 buttonVisibility = button.getVisibility();
                 button.setVisibility(View.INVISIBLE);

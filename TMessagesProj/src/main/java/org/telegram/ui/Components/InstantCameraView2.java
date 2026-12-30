@@ -553,7 +553,6 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
         setRecordingUiFrameClockActive(false);
         cancelCameraFlipAnimation();
         zoomSlider.unbindSession();
-        if (zoomResetAnimator != null) zoomResetAnimator.cancel();
         if (zoomDialAnimator != null) zoomDialAnimator.cancel();
         if (session != null && isSendFinishing()) {
             // The output is still being produced: the session keeps finishing on its own and
@@ -694,7 +693,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
         updatePlainRound();
         upload = new TelegramRoundVideoUpload(currentAccount, secretChat);
         activeOutputResolution = SharedSettings.roundVideoOutputResolution.get();
-        session = new RoundVideoSession.Builder(getContext(), textureView)
+        final RoundVideoSession.Builder builder = new RoundVideoSession.Builder(getContext(), textureView)
                 // the media cache: a sent file is moved from it to the document's place, and clearing the cache reaches what a crash left
                 .setOutputDirectory(FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE))
                 .setInitialFacing(SharedSettings.roundVideoLastCamera.get())

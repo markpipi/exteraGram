@@ -907,7 +907,7 @@ public final class RoundVideoSession {
     /** The swap's clock on screen: from {@code from} to {@code to} since {@code startUptimeMs}. */
     @MainThread
     public void setDualSwapTimeline(float from, float to, long startUptimeMs) {
-        cameraController.setDualSwapTimeline(from, to, startUptimeMs);
+        if (cameraController instanceof RoundVideoCameraController r) r.setDualSwapTimeline(from, to, startUptimeMs);
     }
 
     /** The round's shape, one of {@link RoundVideoShapes}, recorded from the next frame. */
@@ -939,29 +939,29 @@ public final class RoundVideoSession {
     /** The next camera switch is the user's: it turns over (others are a plain cut). */
     @MainThread
     public void armFlip() {
-        cameraController.armFlip();
+        if (cameraController instanceof RoundVideoCameraController r) r.armFlip();
     }
 
     /** The preview's shape (RoundVideoShapes radii, a new array per change; null: circle). */
     @MainThread
     public void setShapeRadii(@Nullable float[] radii) {
-        cameraController.setShapeRadii(radii);
+        if (cameraController instanceof RoundVideoCameraController r) r.setShapeRadii(radii);
     }
 
     /** What the window spends drawing a frame with the preview in it, for the pace of the camera switch's turn. */
     @MainThread
     public void setWindowFrameCost(long costNs) {
-        cameraController.setWindowFrameCost(costNs);
+        if (cameraController instanceof RoundVideoCameraController r) r.setWindowFrameCost(costNs);
     }
 
     /** The camera switch's turn is on screen: it draws its own (turning) outline. */
     public boolean isShapeTurning() {
-        return cameraController.isShapeTurning();
+        return cameraController instanceof RoundVideoCameraController r && r.isShapeTurning();
     }
 
     /** While set, the on-screen preview is left uncut: the view clips it at the display's rate. */
     public void setPreviewShapeByView(boolean byView) {
-        cameraController.setPreviewShapeByView(byView);
+        if (cameraController instanceof RoundVideoCameraController r) r.setPreviewShapeByView(byView);
     }
 
     /** Applies normalized camera zoom in the inclusive range from zero to one. */
@@ -1017,7 +1017,7 @@ public final class RoundVideoSession {
     }
 
     private CameraFacing flashFacing() {
-        return mainFacing != null && cameraController.isDualActive() ? mainFacing : activeFacing;
+        return mainFacing != null && cameraController instanceof RoundVideoCameraController r && r.isDualActive() ? mainFacing : activeFacing;
     }
 
     private void updateFlashType() {
@@ -1039,7 +1039,7 @@ public final class RoundVideoSession {
         diagnostics.log("flash applied: enabled=" + on + ", target=" + target + ", active=" + activeFacing + ", type=" + flashType);
         setScreenFlashEnabled(on && target == CameraFacing.FRONT);
         cameraController.setTorchEnabled(on && target == CameraFacing.BACK && target == activeFacing);
-        cameraController.setStandbyTorchEnabled(on && target == CameraFacing.BACK && target != activeFacing);
+        if (cameraController instanceof RoundVideoCameraController r) r.setStandbyTorchEnabled(on && target == CameraFacing.BACK && target != activeFacing);
     }
 
     /** Finalizes the selected recording and optionally removes its audio track. */
@@ -1824,7 +1824,7 @@ public final class RoundVideoSession {
         cameraController.setZoom(0f);
         flashRestoreAfterSwitch = false;
         cameraController.setTorchEnabled(false);
-        cameraController.setStandbyTorchEnabled(false);
+        if (cameraController instanceof RoundVideoCameraController r) r.setStandbyTorchEnabled(false);
         setScreenFlashEnabled(false);
     }
 

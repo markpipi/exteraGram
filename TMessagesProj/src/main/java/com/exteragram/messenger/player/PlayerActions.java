@@ -407,15 +407,15 @@ public class PlayerActions {
 
     private void refetchMessage(MessageObject messageObject, MessageCallback callback) {
         final int messageId = messageObject.getId();
-        final TLObject request;
+        final org.telegram.tgnet.TLMethod<?> request;
         if (messageObject.getDialogId() >= 0) {
             final org.telegram.tlgen.TLMethod_messages_getMessages req = new org.telegram.tlgen.TLMethod_messages_getMessages();
-            req.id.add(messageId);
+            final org.telegram.tlgen.TLGen_InputMessage_inputMessageID mId = new org.telegram.tlgen.TLGen_InputMessage_inputMessageID(); mId.id = messageId; req.id.add(mId);
             request = req;
         } else {
             final org.telegram.tlgen.TLMethod_channels_getMessages req = new org.telegram.tlgen.TLMethod_channels_getMessages();
             req.channel = MessagesController.getInstance(currentAccount).getInputChannel(-messageObject.getDialogId());
-            req.id.add(messageId);
+            final org.telegram.tlgen.TLGen_InputMessage_inputMessageID mId = new org.telegram.tlgen.TLGen_InputMessage_inputMessageID(); mId.id = messageId; req.id.add(mId);
             request = req;
         }
         ConnectionsManager.getInstance(currentAccount).sendRequest(request, (res, err) -> {

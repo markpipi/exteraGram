@@ -658,24 +658,24 @@ public class AiResponseAlert extends BottomSheet implements NotificationCenter.N
                 details.title = linkify(details.title);
                 linkifyBlocks(details.blocks);
             } else if (block instanceof TL_iv.pageBlockList bulletList) {
-                for (TL_iv.PageListItem item : bulletList.items) {
-                    if (item instanceof TL_iv.TL_pageListItemText textItem) {
+                for (org.telegram.tlgen.TLGen_PageListItem item : bulletList.items) {
+                    if (item instanceof org.telegram.tlgen.TLGen_PageListItem_pageListItemText textItem) {
                         textItem.text = linkify(textItem.text);
-                    } else if (item instanceof TL_iv.TL_pageListItemBlocks blocksItem) {
+                    } else if (item instanceof org.telegram.tlgen.TLGen_PageListItem_pageListItemBlocks blocksItem) {
                         linkifyBlocks(blocksItem.blocks);
                     }
                 }
             } else if (block instanceof TL_iv.pageBlockOrderedList orderedList) {
-                for (TL_iv.PageListOrderedItem item : orderedList.items) {
-                    if (item instanceof TL_iv.TL_pageListOrderedItemText textItem) {
+                for (org.telegram.tlgen.TLGen_PageListOrderedItem item : orderedList.items) {
+                    if (item instanceof org.telegram.tlgen.TLGen_PageListOrderedItem_pageListOrderedItemText textItem) {
                         textItem.text = linkify(textItem.text);
-                    } else if (item instanceof TL_iv.TL_pageListOrderedItemBlocks blocksItem) {
+                    } else if (item instanceof org.telegram.tlgen.TLGen_PageListOrderedItem_pageListOrderedItemBlocks blocksItem) {
                         linkifyBlocks(blocksItem.blocks);
                     }
                 }
             } else if (block instanceof TL_iv.pageBlockTable table) {
-                for (TL_iv.pageTableRow row : table.rows) {
-                    for (TL_iv.pageTableCell cell : row.cells) {
+                for (org.telegram.tlgen.TLGen_PageTableRow row : table.rows) {
+                    for (org.telegram.tlgen.TLGen_PageTableCell cell : row.cells) {
                         cell.text = linkify(cell.text);
                     }
                 }

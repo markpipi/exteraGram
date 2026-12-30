@@ -170,7 +170,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     /** A News change came while the pager moved: it is applied at the scroll's end. */
     private boolean optionalTabsPending;
     /** Pages of a kind that is no longer theirs: each is dropped once the pager rests on another page, see {@link #checkReplacedFragments}. */
-    private final boolean[] replaceFragmentAtPosition = new boolean[TABS_COUNT];
+    private final boolean[] replaceFragmentAtPosition = new boolean[6];
 
     private static final int ANIMATOR_ID_TABS_VISIBLE = 0;
     private final TabsVisibilityAnimator animatorTabsVisible = new TabsVisibilityAnimator(ANIMATOR_ID_TABS_VISIBLE, this, true, true);

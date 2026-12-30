@@ -119,9 +119,9 @@ final class MessageExportThemeProvider implements Theme.ResourcesProvider {
             selected.setShader(serviceShader);
             selected.setFilterBitmap(true);
         }
-        Paint darken = paints.get(Theme.key_paint_chatActionBackgroundDarken);
+        Paint darken = paints.get(Theme.key_paint_chatActionBackground);
         if (darken == null) {
-            paints.put(Theme.key_paint_chatActionBackgroundDarken, darken = new Paint(Paint.ANTI_ALIAS_FLAG));
+            paints.put(Theme.key_paint_chatActionBackground, darken = new Paint(Paint.ANTI_ALIAS_FLAG));
         }
         darken.setColor(0);
         darken.setAlpha(0);
@@ -245,7 +245,7 @@ final class MessageExportThemeProvider implements Theme.ResourcesProvider {
                 newPaint.setFlags(Paint.ANTI_ALIAS_FLAG);
             }
             int colorKey = Theme.getThemePaintColorKey(entry.getKey());
-            if (colorKey >= 0 && !Theme.key_paint_chatActionBackgroundDarken.equals(entry.getKey())) {
+            if (colorKey >= 0 && !Theme.key_paint_chatActionBackground.equals(entry.getKey())) {
                 newPaint.setColor(getColor(colorKey));
             }
             paints.put(entry.getKey(), newPaint);

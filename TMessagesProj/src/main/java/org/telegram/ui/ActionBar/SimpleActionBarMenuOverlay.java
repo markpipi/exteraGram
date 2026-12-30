@@ -501,7 +501,7 @@ public class SimpleActionBarMenuOverlay extends FrameLayout {
                 if (swipeBack.getChildAt(i) instanceof ActionBarPopupWindow.ActionBarPopupWindowLayout) {
                     final ActionBarPopupWindow.ActionBarPopupWindowLayout page = (ActionBarPopupWindow.ActionBarPopupWindowLayout) swipeBack.getChildAt(i);
                     // the padding of the popup's background: the rows go to the edges of the glass as on the main page
-                    takeOffPopupLook(page, dp(5));
+                    takeOffPopupLook(page);
                     ThemeBind.updateTree(page, false);
                     page.setGapColorOverride(getGapColor());
                 }
@@ -983,6 +983,7 @@ public class SimpleActionBarMenuOverlay extends FrameLayout {
         }
     }
 
+    private final Paint shadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private void drawShadow(Canvas canvas, float alpha) {
         final Theme.ResourcesProvider resourcesProvider = bar.getMenuResourcesProvider();
         final boolean dark = resourcesProvider != null ? resourcesProvider.isDark() : Theme.isCurrentThemeDark();

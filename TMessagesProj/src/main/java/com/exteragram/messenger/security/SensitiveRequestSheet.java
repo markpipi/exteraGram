@@ -398,7 +398,7 @@ public class SensitiveRequestSheet extends BottomSheet {
         for (int i = 0; i + 1 < details.length; i += 2) {
             addDetailRow(tableView, (int) details[i], details[i + 1], texts);
         }
-        if (constructor == TL_stars.TL_payments_sendStarsForm.constructor || constructor == org.telegram.tlgen.TLMethod_payments_sendPaymentForm.constructor) {
+        if (constructor == org.telegram.tlgen.TLMethod_payments_sendStarsForm.constructor || constructor == org.telegram.tlgen.TLMethod_payments_sendPaymentForm.constructor) {
             boolean hasForm = false;
             for (int i = 0; i + 1 < details.length; i += 2) {
                 hasForm |= details[i] == DETAIL_FORM;

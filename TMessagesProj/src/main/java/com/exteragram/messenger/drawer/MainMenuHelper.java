@@ -292,7 +292,8 @@ public class MainMenuHelper {
         }
 
         List<AttachMenuBotInfo> items = new ArrayList<>();
-        for (org.telegram.tlgen.TLGen_AttachMenuBot_attachMenuBot attachMenuBot : menuBots.bots) {
+        for (org.telegram.tlgen.TLGen_AttachMenuBot bot : menuBots.bots) {
+            if (!(bot instanceof org.telegram.tlgen.TLGen_AttachMenuBot_attachMenuBot attachMenuBot)) continue;
             if (!attachMenuBot.show_in_side_menu) {
                 continue;
             }

@@ -1114,7 +1114,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
                             if (clickedIndex >= photos.size() || photos.get(clickedIndex) != clickedEntry) {
                                 return;
                             }
-                            gridItemClickListener.onItemClick(view, originalPosition, x, y);
+                            gridItemClickListener.onItemClick(view, position, x, y);
                         }, true);
                         return;
                     }
@@ -4092,14 +4092,12 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        NotificationCenter.getGlobalInstance().addObserver(this, NotificationCenter.albumsDidLoad);
         NotificationCenter.getGlobalInstance().addObserver(this, NotificationCenter.cameraInitied);
     }
 
     @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.albumsDidLoad);
         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.cameraInitied);
     }
 
@@ -5167,6 +5165,22 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
     }
 
     private class PhotoAttachAdapter extends RecyclerListView.FastScrollAdapter {
+        Object[] itemKeys() {
+            int n = getItemCount();
+            Object[] keys = new Object[n];
+            if (selectedAlbumEntry != null && selectedAlbumEntry.items != null) {
+                for (int i = 0; i < n; i++) {
+                    int idx = i - photosStartRow;
+                    if (idx >= 0 && idx < selectedAlbumEntry.items.length) {
+                        keys[i] = selectedAlbumEntry.items[idx];
+                    }
+                }
+            }
+            return keys;
+        }
+        int photoIndexOf(int position) {
+            return position - photosStartRow;
+        }
         private static final int VIEW_TYPE_CELL_PERMISSION = 3;
         private static final int VIEW_TYPE_CAMERA_PERMISSION_BUTTON = 8;
         private static final int VIEW_TYPE_EMPTY = 7;

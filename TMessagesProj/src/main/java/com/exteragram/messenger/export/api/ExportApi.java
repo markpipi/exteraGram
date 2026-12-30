@@ -253,7 +253,7 @@ public class ExportApi {
 
     private int send(TLObject request, int datacenterId, int connectionType, int flags, ResponseCallback done, FailCallback fail) {
         int[] token = new int[1];
-        token[0] = ConnectionsManager.getInstance(account).sendRequest(request, (response, error) -> {
+        token[0] = ConnectionsManager.getInstance(account).sendRequest((org.telegram.tgnet.TLMethod<?>) request, (response, error) -> {
             if (response != null) {
                 response.disableFree = true;
             }
@@ -1138,7 +1138,7 @@ public class ExportApi {
         channel.channel_id = input.channel_id;
         channel.access_hash = input.access_hash;
         rootRequest.channel = channel;
-        rootRequest.id.add(topicRootId);
+        org.telegram.tlgen.TLGen_InputMessage_inputMessageID rootMsg = new org.telegram.tlgen.TLGen_InputMessage_inputMessageID(); rootMsg.id = topicRootId; rootRequest.id.add(rootMsg);
         mainRequest(rootRequest, rootResponse -> {
             ExportData.MessagesSlice root = rootResponse instanceof org.telegram.tlgen.TLGen_messages_Messages messages && !(rootResponse instanceof org.telegram.tlgen.TLGen_messages_Messages_messagesNotModified)
                     ? ExportParser.parseMessagesSlice(chatProcess.context, messages, info.relativePath)
@@ -1788,11 +1788,11 @@ public class ExportApi {
                     channel.channel_id = peer.channel_id;
                     request.channel = channel;
                 }
-                request.id.add(origin.messageId());
+                org.telegram.tlgen.TLGen_InputMessage_inputMessageID origMsg = new org.telegram.tlgen.TLGen_InputMessage_inputMessageID(); origMsg.id = origin.messageId(); request.id.add(origMsg);
                 fileProcess.requestId = mainRequest(request, extract, unavailable);
             } else {
                 org.telegram.tlgen.TLMethod_messages_getMessages request = new org.telegram.tlgen.TLMethod_messages_getMessages();
-                request.id.add(origin.messageId());
+                org.telegram.tlgen.TLGen_InputMessage_inputMessageID origMsg = new org.telegram.tlgen.TLGen_InputMessage_inputMessageID(); origMsg.id = origin.messageId(); request.id.add(origMsg);
                 fileProcess.requestId = splitRequest(origin.split(), request, extract, unavailable);
             }
         }
