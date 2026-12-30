@@ -11,11 +11,15 @@ plugins {
     id 'idea'
     id 'org.telegram.build-plugin'
     id 'org.telegram.build-app-plugin'
+    id 'org.telegram.tl-methods'
 }
 
 idea {
     module {
         excludeDirs += [
+            file('jni/twidget/twidget'),
+            file('jni/twidget/widget-sandbox'),
+            file('jni/twidget/nova-safe'),
             file('jni/td'),
             file('jni/third_party/absl'),
             file('jni/third_party/boringssl'),
@@ -24,10 +28,10 @@ idea {
             file('jni/third_party/libvpx'),
             file('jni/third_party/libyuv'),
             file('jni/third_party/openh264'),
+            file('jni/third_party/libsrtp'),
+            file('jni/third_party/sframe'),
             file('jni/third_party/xiph'),
-            file('jni/third_party/wamr'),
             file('jni/third_party/libprisma'),
-            file('jni/third_party/boost-regex'),
             file('jni/tgcalls'),
             file('jni/tlottie'),
             file('jni/voip/webrtc'),
@@ -314,16 +318,21 @@ repositories {
 }
 
 dependencies {
+    testImplementation 'junit:junit:4.13.2'
     implementation "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0"
     implementation 'androidx.core:core-ktx:1.19.1'
     implementation 'androidx.annotation:annotation-jvm:1.11.0'
+    // Used directly (MutableIntList etc.). Since AGP 9 the compile classpath is no longer aligned
+    // with the runtime one, so the version that ships in the APK has to be declared here.
+    implementation 'androidx.collection:collection:1.4.2'
 
     implementation 'com.google.android.material:material:1.14.0'
     implementation 'androidx.palette:palette-ktx:1.1.0'
     implementation 'androidx.dynamicanimation:dynamicanimation-ktx:1.1.0'
     implementation 'androidx.interpolator:interpolator:1.0.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.0.0'
     implementation 'androidx.webkit:webkit:1.18.0'
     implementation "androidx.sharetarget:sharetarget:1.2.0"
     implementation 'com.caverock:androidsvg-aar:1.4'
@@ -405,12 +414,17 @@ dependencies {
         exclude group: 'ru.noties', module: 'jlatexmath-android'
     }
 
-    api project(":TMessagesProj_Modules:media3:media-lib-exoplayer")
-    api project(":TMessagesProj_Modules:media3:media-lib-exoplayer-dash")
-    api project(":TMessagesProj_Modules:media3:media-lib-exoplayer-hls")
-    api project(":TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg")
-    api project(":TMessagesProj_Modules:media3:media-lib-session")
-    api project(':jlatexmath')
+    // Built from TMessagesProj_Modules/media (included build, see settings.gradle).
+    def media3Version = '1.11.1'
+    api "androidx.media3:media3-exoplayer:$media3Version"
+    api "androidx.media3:media3-exoplayer-dash:$media3Version"
+    api "androidx.media3:media3-exoplayer-hls:$media3Version"
+    api "androidx.media3:media3-decoder-ffmpeg:$media3Version"
+    api "androidx.media3:media3-session:$media3Version"
+    api "androidx.media3:media3-effect:$media3Version"
+    api "androidx.media3:media3-transformer:$media3Version"
+    api project(':TMessagesProj_Modules:jlatexmath')
+    api project(':TMessagesProj_Modules:webrtc')
 
     fullImplementation 'com.linkedin.dexmaker:dexmaker:2.28.6'
     fullImplementation 'org.mvel:mvel2:2.5.4.Final'

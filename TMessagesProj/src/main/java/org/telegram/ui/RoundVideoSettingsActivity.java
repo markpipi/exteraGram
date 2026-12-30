@@ -10,6 +10,9 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.Locale;
+
+import org.telegram.messenger.BuildConfig;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
@@ -23,12 +26,11 @@ import org.telegram.ui.Cells.HeaderCell;
 import org.telegram.ui.Cells.TextCheckCell;
 import org.telegram.ui.Cells.TextInfoPrivacyCell;
 import org.telegram.ui.Cells.TextSettingsCell;
-import org.telegram.ui.Components.InstantCameraViewBase;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.utils.recorder.round.RoundVideoSession;
 
-/** Configures the Camera2 round-video implementation. */
+/** Configures round-video recording. */
 public class RoundVideoSettingsActivity extends BaseFragment {
     private static final int TYPE_HEADER = 0;
     private static final int TYPE_CHECK = 1;
@@ -105,14 +107,6 @@ public class RoundVideoSettingsActivity extends BaseFragment {
     }
 
     private void onRowClicked(int position) {
-        if (position == ROW_ENABLED) {
-            SharedSettings.roundVideoCamera2Enabled.set(!InstantCameraViewBase.isCamera2Enabled(currentAccount));
-            adapter.notifyDataSetChanged();
-            return;
-        }
-        if (!InstantCameraViewBase.isCamera2Enabled(currentAccount)) {
-            return;
-        }
         if (position == ROW_OUTPUT_RESOLUTION) {
             showChoice(
                     R.string.RoundVideoOutputResolution,
@@ -172,7 +166,7 @@ public class RoundVideoSettingsActivity extends BaseFragment {
             return (bitrate / 1_000_000) + " Mbps";
         }
         if (bitrate > 1_000_000) {
-            return String.format(java.util.Locale.US, "%.1f Mbps", bitrate / 1_000_000f);
+            return String.format(Locale.US, "%.1f Mbps", bitrate / 1_000_000f);
         }
         return (bitrate / 1_000) + " kbps";
     }
@@ -205,12 +199,6 @@ public class RoundVideoSettingsActivity extends BaseFragment {
         @Override
         public boolean isEnabled(RecyclerView.ViewHolder holder) {
             int position = holder.getAdapterPosition();
-            if (position == ROW_ENABLED) {
-                return true;
-            }
-            if (!InstantCameraViewBase.isCamera2Enabled(currentAccount)) {
-                return false;
-            }
             return position == ROW_OUTPUT_RESOLUTION
                     || position == ROW_CAMERA_RESOLUTION
                     || position == ROW_FRAME_RATE
@@ -242,7 +230,6 @@ public class RoundVideoSettingsActivity extends BaseFragment {
 
         @Override
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-            boolean enabled = InstantCameraViewBase.isCamera2Enabled(currentAccount);
             if (holder.getItemViewType() == TYPE_HEADER) {
                 HeaderCell cell = (HeaderCell) holder.itemView;
                 cell.setText(position == ROW_GENERAL_HEADER
@@ -250,23 +237,13 @@ public class RoundVideoSettingsActivity extends BaseFragment {
                         : LocaleController.getString(R.string.RoundVideoComposition));
             } else if (holder.getItemViewType() == TYPE_CHECK) {
                 TextCheckCell cell = (TextCheckCell) holder.itemView;
-                cell.setEnabled(position == ROW_ENABLED || enabled);
-                if (position == ROW_ENABLED) {
-                    cell.setTextAndCheck(
-                            LocaleController.getString(R.string.RoundVideoUseNewRecorder),
-                            enabled,
-                            false
-                    );
-                } else {
-                    cell.setTextAndCheck(
-                            LocaleController.getString(R.string.RoundVideoCompositionEnabled),
-                            SharedSettings.roundVideoComposition.get(),
-                            false
-                    );
-                }
+                cell.setTextAndCheck(
+                        LocaleController.getString(R.string.RoundVideoCompositionEnabled),
+                        SharedSettings.roundVideoComposition.get(),
+                        false
+                );
             } else if (holder.getItemViewType() == TYPE_VALUE) {
                 TextSettingsCell cell = (TextSettingsCell) holder.itemView;
-                cell.setEnabled(enabled);
                 if (position == ROW_OUTPUT_RESOLUTION) {
                     cell.setTextAndValue(
                             LocaleController.getString(R.string.RoundVideoOutputResolution),
@@ -305,8 +282,7 @@ public class RoundVideoSettingsActivity extends BaseFragment {
             if (position == ROW_GENERAL_HEADER || position == ROW_COMPOSITION_HEADER) {
                 return TYPE_HEADER;
             }
-            if (position == ROW_ENABLED
-                    || position == ROW_COMPOSITION) {
+            if (position == ROW_COMPOSITION) {
                 return TYPE_CHECK;
             }
             if (position == ROW_GENERAL_INFO || position == ROW_COMPOSITION_INFO) {

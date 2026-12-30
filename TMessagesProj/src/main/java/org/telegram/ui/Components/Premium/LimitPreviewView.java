@@ -42,8 +42,7 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Components.AnimatedTextView;
@@ -664,7 +663,7 @@ public class LimitPreviewView extends LinearLayout implements Theme.Colorable {
         premiumLocked = true;
     }
 
-    public void setBoosts(TL_stories.TL_premium_boostsStatus boosts, boolean boosted) {
+    public void setBoosts(TLGen_premium_BoostsStatus boosts, boolean boosted) {
         isBoostsStyle = true;
         int k = boosts.current_level_boosts;
         boolean isZeroLevelBoosts = boosts.current_level_boosts == boosts.boosts;
@@ -688,9 +687,9 @@ public class LimitPreviewView extends LinearLayout implements Theme.Colorable {
     }
 
     public void setStarsUpgradePrice(
-        TL_stars.StarGiftUpgradePrice from,
+        TLGen_StarGiftUpgradePrice from,
         long current_stars,
-        TL_stars.StarGiftUpgradePrice to
+        TLGen_StarGiftUpgradePrice to
     ) {
         drawFromRight = true;
         isBoostsStyle = true;
@@ -710,7 +709,7 @@ public class LimitPreviewView extends LinearLayout implements Theme.Colorable {
         setIconValue((int) current_stars, false);
     }
 
-    public void setStarRating(TL_stars.Tl_starsRating rating) {
+    public void setStarRating(TLGen_StarsRating rating) {
         isRatingNegative = false;
         isBoostsStyle = true;
         isSimpleStyle = true;
@@ -743,7 +742,7 @@ public class LimitPreviewView extends LinearLayout implements Theme.Colorable {
     }
 
     private Runnable animateStarRatingRunnable;
-    public void animateStarRating(TL_stars.Tl_starsRating from, TL_stars.Tl_starsRating to) {
+    public void animateStarRating(TLGen_StarsRating from, TLGen_StarsRating to) {
         AndroidUtilities.cancelRunOnUIThread(animateStarRatingRunnable);
         animateStarRatingRunnable = null;
         setRatingPaintColorKey(Theme.key_featuredStickers_addButton);

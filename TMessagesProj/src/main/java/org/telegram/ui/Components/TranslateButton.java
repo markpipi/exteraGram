@@ -39,7 +39,7 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.TranslateController;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.browser.Browser;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -351,7 +351,7 @@ public class TranslateButton extends FrameLayout implements Theme.Colorable {
         hideButton.setTextAndIcon(getString(R.string.Hide), R.drawable.msg_cancel);
         hideButton.setOnClickListener(e -> {
             translateController.setHideTranslateDialog(dialogId, true);
-            TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+            TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
             final boolean isChannel = chat != null && ChatObject.isChannelAndNotMegaGroup(chat);
             final CharSequence message = AndroidUtilities.replaceTags(
                 isChannel ?
@@ -407,7 +407,6 @@ public class TranslateButton extends FrameLayout implements Theme.Colorable {
 
     public void updateText() {
         final TranslateController translateController = MessagesController.getInstance(currentAccount).getTranslateController();
-        final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
         if (translateController.isTranslatingDialog(dialogId)) {
             String detectedLanguage = translateController.getDialogDetectedLanguage(dialogId);
             detectedLanguage = TranslateAlert2.languageName(detectedLanguage);

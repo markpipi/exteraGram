@@ -32,15 +32,29 @@ public class ChatUnreadCell extends FrameLayout implements Theme.Colorable {
         super(context);
         this.resourcesProvider = resourcesProvider;
 
-        textView = new SimpleTextView(context);
-        textView.setBackground(Theme.createRoundRectDrawable(AndroidUtilities.dp(50), getColor(Theme.key_chat_unreadMessagesStartBackground)));
-        if (LocaleController.isRTL) textView.setAlignment(Layout.Alignment.ALIGN_OPPOSITE);
-        textView.setPadding(AndroidUtilities.dp(12), AndroidUtilities.dp(6), AndroidUtilities.dp(12), AndroidUtilities.dp(6));
-        textView.setTextSize(14);
-        textView.setGravity(Gravity.CENTER);
-        textView.setTextColor(getColor(Theme.key_chat_unreadMessagesStartText));
+        backgroundLayout = new FrameLayout(context);
+        backgroundLayout.setBackgroundResource(R.drawable.newmsg_divider);
+        ThemeBind.drawableColorFilter(backgroundLayout, backgroundLayout.getBackground(), Theme.key_chat_unreadMessagesStartBackground, resourcesProvider, PorterDuff.Mode.MULTIPLY);
+        addView(backgroundLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 27, Gravity.LEFT | Gravity.TOP, 0, 7, 0, 0));
+
+        imageView = new ImageView(context);
+        imageView.setImageResource(R.drawable.ic_ab_new);
+        imageView.setColorFilter(new PorterDuffColorFilter(getColor(Theme.key_chat_unreadMessagesStartArrowIcon), PorterDuff.Mode.MULTIPLY));
+        imageView.setPadding(0, AndroidUtilities.dp(2), 0, 0);
+        backgroundLayout.addView(imageView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.RIGHT | Gravity.CENTER_VERTICAL, 0, 0, 10, 0));
+
+        textView = new TextView(context);
+        textView.setPadding(0, 0, 0, AndroidUtilities.dp(1));
+        textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
+        ThemeBind.textColor(textView, Theme.isCompactMode(resourcesProvider) ? Theme.key_featuredStickers_buttonText : Theme.key_chat_unreadMessagesStartText, resourcesProvider);
         textView.setTypeface(AndroidUtilities.bold());
         addView(textView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER, 32, 0, 32, 0));
+
+        if (Theme.isCompactMode(resourcesProvider)) {
+            // compact mode: a full-width accent band, no divider shadow and arrow
+            ThemeBind.fillBackground(backgroundLayout, Theme.createRoundRectDrawable(0, getColor(Theme.key_featuredStickers_addButton)), ThemeBind.of(Theme.key_featuredStickers_addButton), resourcesProvider);
+            imageView.setVisibility(GONE);
+        }
     }
 
     public void setText(String text) {
