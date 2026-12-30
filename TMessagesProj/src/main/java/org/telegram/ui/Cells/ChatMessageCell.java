@@ -395,14 +395,14 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         }
         if (isAvatarVisible || hasCompactNameAvatar() || hasCompactAvatarColumn()) {
             if (widePostsEmbeddedProfileAvatar) {
-                TLRPC.User profileUser = getWidePostsProfileUser();
+                org.telegram.tlgen.TLGen_User profileUser = getWidePostsProfileUser();
                 if (profileUser != null) {
                     currentPhoto = profileUser.photo != null ? profileUser.photo.photo_small : null;
                     avatarDrawable.setInfo(currentAccount, profileUser);
                     avatarImage.setForUserOrChat(profileUser, avatarDrawable, null, LiteMode.isEnabled(LiteMode.FLAGS_CHAT), VectorAvatarThumbDrawable.TYPE_SMALL, false);
                     return;
                 }
-                TLRPC.Chat profileChat = getWidePostsProfileChat();
+                org.telegram.tlgen.TLGen_Chat profileChat = getWidePostsProfileChat();
                 if (profileChat != null) {
                     currentPhoto = profileChat.photo != null ? profileChat.photo.photo_small : null;
                     avatarDrawable.setInfo(currentAccount, profileChat);
@@ -2395,7 +2395,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
         } else if (currentChat != null) {
             int id;
-            TLRPC.Chat chat = currentChat;
+            org.telegram.tlgen.TLGen_Chat chat = currentChat;
             if (currentMessageObject.messageOwner.fwd_from != null) {
                 if ((currentMessageObject.messageOwner.fwd_from.flags & 16) != 0) {
                     id = currentMessageObject.messageOwner.fwd_from.saved_from_msg_id;
@@ -2506,8 +2506,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         if (!widePostsEmbeddedProfileAvatar) {
             return false;
         }
-        TLRPC.User user = getWidePostsProfileUser();
-        TLRPC.Chat chat = getWidePostsProfileChat();
+        org.telegram.tlgen.TLGen_User user = getWidePostsProfileUser();
+        org.telegram.tlgen.TLGen_Chat chat = getWidePostsProfileChat();
         if (user == null && chat == null) {
             return hasWidePostsProfilePeer();
         }
@@ -2575,7 +2575,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     private boolean checkNameStatusMotionEvent(MotionEvent event) {
-        TLRPC.User statusUser = getOnlineStatusUser();
+        org.telegram.tlgen.TLGen_User statusUser = getOnlineStatusUser();
         if (!isWidePostsProfileHeaderCell() || !drawNameLayout || !drawNameStatus || nameLayout == null || nameStatusSelector == null || statusUser == null || currentNameStatus == null || currentNameStatusDrawable == null) {
             nameStatusPressed = false;
             return false;
@@ -2605,7 +2605,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     private boolean checkNameBadgeMotionEvent(MotionEvent event) {
-        TLRPC.User badgeUser = getOnlineStatusUser();
+        org.telegram.tlgen.TLGen_User badgeUser = getOnlineStatusUser();
         if (!isWidePostsProfileHeaderCell() || !drawNameLayout || nameLayout == null || nameBadgeSelector == null || badgeUser == null || !currentNameBotVerificationIsBadge) {
             nameBadgePressed = false;
             return false;
@@ -5697,7 +5697,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                         namePressed = false;
                         playSoundEffect(SoundEffectConstants.CLICK);
                         boolean profilePressed = widePostsEmbeddedProfileAvatar && didPressWidePostsProfileAvatar();
-                        TLRPC.Chat pressedChat = feedDisplayChannel != null ? feedDisplayChannel : currentChat;
+                        org.telegram.tlgen.TLGen_Chat pressedChat = feedDisplayChannel != null ? feedDisplayChannel : currentChat;
                         if (!profilePressed && delegate != null && pressedChat != null) {
                             delegate.didPressChannelAvatar(this, pressedChat, 0, lastTouchX, lastTouchY, false);
                         }
@@ -6751,8 +6751,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         TLRPC.FileLocation newPhoto = null;
 
         if (isAvatarVisible || hasCompactNameAvatar() || hasCompactAvatarColumn()) {
-            TLRPC.User avatarUser = widePostsEmbeddedProfileAvatar ? getWidePostsProfileUser() : currentUser;
-            TLRPC.Chat avatarChat = widePostsEmbeddedProfileAvatar ? getWidePostsProfileChat() : currentChat;
+            org.telegram.tlgen.TLGen_User avatarUser = widePostsEmbeddedProfileAvatar ? getWidePostsProfileUser() : currentUser;
+            org.telegram.tlgen.TLGen_Chat avatarChat = widePostsEmbeddedProfileAvatar ? getWidePostsProfileChat() : currentChat;
             if (!widePostsEmbeddedProfileAvatar && feedDisplayChannel != null) {
                 avatarUser = null;
                 avatarChat = feedDisplayChannel;
@@ -12216,8 +12216,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             boolean handled = false;
 
             if (avatarPressed) {
-                TLRPC.User widePostsProfileUser = avatarPressedInside ? getWidePostsProfileUser() : null;
-                TLRPC.Chat widePostsProfileChat = avatarPressedInside ? getWidePostsProfileChat() : null;
+                org.telegram.tlgen.TLGen_User widePostsProfileUser = avatarPressedInside ? getWidePostsProfileUser() : null;
+                org.telegram.tlgen.TLGen_Chat widePostsProfileChat = avatarPressedInside ? getWidePostsProfileChat() : null;
                 if (widePostsProfileUser != null) {
                     handled = delegate.didLongPressUserAvatar(this, widePostsProfileUser, lastTouchX, lastTouchY);
                 } else if (widePostsProfileChat != null) {
@@ -17608,7 +17608,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         }
         final long starsPrice = currentMessageObject.getDialogId() < 0 ? getStarsPrice() : 0;
         if (starsPrice > 0) {
-            currentTimeString = TextUtils.concat("⭐️", AndroidUtilities.formatWholeNumber((int) starsPrice, 0), "  ", currentTimeString);
+            currentTimeString = SpannableStringBuilder.valueOf(TextUtils.concat("⭐️", AndroidUtilities.formatWholeNumber((int) starsPrice, 0), "  ", currentTimeString));
             final ColoredImageSpan[] starSpan = new ColoredImageSpan[1];
             // Plain: the star sits one physical pixel higher and further right
             final boolean plainStar = isCompactMode();
@@ -17721,7 +17721,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     final String separated = ", " + timeString;
                     final int at = TextUtils.indexOf(currentTimeString, separated);
                     if (at >= 0) {
-                        final int separatorWidth = (int) Math.ceil(Theme.chat_timePaint.measureText(", "));
+                        separatorWidth = (int) Math.ceil(Theme.chat_timePaint.measureText(", "));
                         currentTimeString = new SpannableStringBuilder(currentTimeString).delete(at, at + 2);
                         timeTextWidth -= separatorWidth;
                         timeWidth -= separatorWidth;
@@ -19279,11 +19279,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     String getAuthorName() {
         if (widePostsEmbeddedProfileAvatar) {
             String profileName = null;
-            TLRPC.User profileUser = getWidePostsProfileUser();
+            org.telegram.tlgen.TLGen_User profileUser = getWidePostsProfileUser();
             if (profileUser != null) {
                 profileName = UserObject.getUserName(profileUser);
             } else {
-                TLRPC.Chat profileChat = getWidePostsProfileChat();
+                org.telegram.tlgen.TLGen_Chat profileChat = getWidePostsProfileChat();
                 if (profileChat != null) {
                     profileName = profileChat.title;
                 }
@@ -19325,7 +19325,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
     private TLObject getNamePeerObject() {
         if (widePostsEmbeddedProfileAvatar) {
-            TLRPC.User user = getWidePostsProfileUser();
+            org.telegram.tlgen.TLGen_User user = getWidePostsProfileUser();
             return user != null ? user : getWidePostsProfileChat();
         }
         if (feedDisplayChannel != null) {
@@ -19356,12 +19356,12 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         TLObject peer = getNamePeerObject();
         TLRPC.PeerColor color;
         int colorId;
-        if (peer instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) peer;
+        if (peer instanceof org.telegram.tlgen.TLGen_User) {
+            org.telegram.tlgen.TLGen_User user = (org.telegram.tlgen.TLGen_User) peer;
             color = user.color;
             colorId = UserObject.getColorId(user);
-        } else if (peer instanceof TLRPC.Chat) {
-            TLRPC.Chat chat = (TLRPC.Chat) peer;
+        } else if (peer instanceof org.telegram.tlgen.TLGen_Chat) {
+            org.telegram.tlgen.TLGen_Chat chat = (org.telegram.tlgen.TLGen_Chat) peer;
             color = chat.color;
             colorId = ChatObject.getColorId(chat);
         } else {
@@ -19382,7 +19382,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     private Object getAuthorStatus() {
-        TLRPC.User authorUser = getOnlineStatusUser();
+        org.telegram.tlgen.TLGen_User authorUser = getOnlineStatusUser();
         if (authorUser != null) {
             Long emojiStatusId = UserObject.getEmojiStatusDocumentId(authorUser);
             var badge = BadgesController.INSTANCE.getBadge(authorUser);
@@ -19467,8 +19467,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         if (TextUtils.isEmpty(originName)) {
             return null;
         }
-        TLRPC.MessageFwdHeader fwdFrom = replyMessageObject.messageOwner.fwd_from;
-        boolean isLinkedChannelPost = fwdFrom.from_id instanceof TLRPC.TL_peerChannel && fwdFrom.from_id.channel_id == linkedChatId && fwdFrom.channel_post != 0;
+        org.telegram.tlgen.TLGen_MessageFwdHeader fwdFrom = replyMessageObject.messageOwner.fwd_from;
+        boolean isLinkedChannelPost = fwdFrom.from_id instanceof org.telegram.tlgen.TLGen_Peer_peerChannel && fwdFrom.from_id.channel_id == linkedChatId && fwdFrom.channel_post != 0;
         if (replyMessageObject.isSaved || TextUtils.isEmpty(senderName) || TextUtils.equals(senderName, originName) || isLinkedChannelPost) {
             return originName;
         }
@@ -19483,34 +19483,34 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     private CharSequence getReplyForwardedCurrentName(MessageObject replyMessageObject) {
-        TLRPC.MessageFwdHeader fwdFrom = replyMessageObject.messageOwner.fwd_from;
+        org.telegram.tlgen.TLGen_MessageFwdHeader fwdFrom = replyMessageObject.messageOwner.fwd_from;
         long selfId = UserConfig.getInstance(currentAccount).getClientUserId();
 
         if (replyMessageObject.isSaved) {
             return getReplyForwardedOriginName(replyMessageObject);
         }
-        if (fwdFrom.from_id instanceof TLRPC.TL_peerChannel && (replyMessageObject.getDialogId() == selfId || replyMessageObject.getDialogId() == UserObject.REPLY_BOT)) {
+        if (fwdFrom.from_id instanceof org.telegram.tlgen.TLGen_Peer_peerChannel && (replyMessageObject.getDialogId() == selfId || replyMessageObject.getDialogId() == UserObject.REPLY_BOT)) {
             return getReplyForwardedPeerName(fwdFrom.from_id);
         } else if (replyMessageObject.getDialogId() == UserObject.VERIFY) {
             return getReplyForwardedPeerName(fwdFrom.from_id);
         } else if (fwdFrom.saved_from_peer != null) {
             if (fwdFrom.saved_from_peer.user_id != 0) {
-                if (!isSavedChat && fwdFrom.from_id instanceof TLRPC.TL_peerUser) {
+                if (!isSavedChat && fwdFrom.from_id instanceof org.telegram.tlgen.TLGen_Peer_peerUser) {
                     return getReplyForwardedPeerName(fwdFrom.from_id);
                 }
                 return getReplyForwardedPeerName(fwdFrom.saved_from_peer);
             } else if (fwdFrom.saved_from_peer.channel_id != 0) {
-                if (replyMessageObject.isSavedFromMegagroup() && fwdFrom.from_id instanceof TLRPC.TL_peerUser) {
+                if (replyMessageObject.isSavedFromMegagroup() && fwdFrom.from_id instanceof org.telegram.tlgen.TLGen_Peer_peerUser) {
                     return getReplyForwardedPeerName(fwdFrom.from_id);
                 }
                 return getReplyForwardedPeerName(fwdFrom.saved_from_peer);
             } else if (fwdFrom.saved_from_peer.chat_id != 0) {
-                if (fwdFrom.from_id instanceof TLRPC.TL_peerUser || fwdFrom.from_id instanceof TLRPC.TL_peerChat || fwdFrom.from_id instanceof TLRPC.TL_peerChannel) {
+                if (fwdFrom.from_id instanceof org.telegram.tlgen.TLGen_Peer_peerUser || fwdFrom.from_id instanceof org.telegram.tlgen.TLGen_Peer_peerChat || fwdFrom.from_id instanceof org.telegram.tlgen.TLGen_Peer_peerChannel) {
                     return getReplyForwardedPeerName(fwdFrom.from_id);
                 }
                 return getReplyForwardedPeerName(fwdFrom.saved_from_peer);
             }
-        } else if (fwdFrom.from_id instanceof TLRPC.TL_peerUser && (fwdFrom.imported || replyMessageObject.getDialogId() == selfId)) {
+        } else if (fwdFrom.from_id instanceof org.telegram.tlgen.TLGen_Peer_peerUser && (fwdFrom.imported || replyMessageObject.getDialogId() == selfId)) {
             return getReplyForwardedPeerName(fwdFrom.from_id);
         } else if (!TextUtils.isEmpty(fwdFrom.saved_from_name) && (fwdFrom.imported || replyMessageObject.getDialogId() == selfId)) {
             return AndroidUtilities.removeDiacritics(fwdFrom.saved_from_name);
@@ -19527,8 +19527,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     private CharSequence getReplyForwardedOriginName(MessageObject replyMessageObject) {
-        TLRPC.MessageFwdHeader fwdFrom = replyMessageObject.messageOwner.fwd_from;
-        if (fwdFrom.from_id instanceof TLRPC.TL_peerChannel) {
+        org.telegram.tlgen.TLGen_MessageFwdHeader fwdFrom = replyMessageObject.messageOwner.fwd_from;
+        if (fwdFrom.from_id instanceof org.telegram.tlgen.TLGen_Peer_peerChannel) {
             CharSequence name = getReplyForwardedPeerName(fwdFrom.from_id);
             if (!TextUtils.isEmpty(name) && !TextUtils.isEmpty(fwdFrom.post_author)) {
                 return new SpannableStringBuilder(name).append(" (").append(fwdFrom.post_author).append(")");
@@ -19616,7 +19616,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             return;
         }
 
-        final TLRPC.User user = getOnlineStatusUser();
+        final org.telegram.tlgen.TLGen_User user = getOnlineStatusUser();
         final long userId = user != null ? user.id : 0L;
 
         if (!ExteraConfig.getShowOnlineStatus() && avatarOnlineProgress == 0f) {
@@ -21245,9 +21245,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 // Plain: the status is a size smaller than on bubbles, still centred on the name
                 final float statusSize = isCompactIn() ? COMPACT_NAME_STATUS_SIZE : 20;
                 currentNameStatusDrawable.setBounds(
-                    (int) (Math.abs(nx) + (viaNameWidth > 0 ? viaNameWidth - dp(4 + 28) : nameLayoutWidth) + dp(2 + (isCompactIn() ? COMPACT_NAME_STATUS_SHIFT : 0))),
+                    (int) (Math.abs(nx) + nameLayoutWidth + dp(2 + (isCompactIn() ? COMPACT_NAME_STATUS_SHIFT : 0))),
                     (int) (ny + nameLayout.getHeight() / 2 - dp(statusSize / 2f)),
-                    (int) (Math.abs(nx) + (viaNameWidth > 0 ? viaNameWidth - dp(4 + 28) : nameLayoutWidth) + dp(2 + statusSize + (isCompactIn() ? COMPACT_NAME_STATUS_SHIFT : 0))),
+                    (int) (Math.abs(nx) + nameLayoutWidth + dp(2 + statusSize + (isCompactIn() ? COMPACT_NAME_STATUS_SHIFT : 0))),
                     (int) (ny + nameLayout.getHeight() / 2 + dp(statusSize / 2f))
                 );
                 currentNameStatusDrawable.setColor(ColorUtils.setAlphaComponent(color, 115));
@@ -22070,19 +22070,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 final float headerLeft = nx + nameOffsetX - (currentNameBotVerificationId != 0 ? dp(20) : 0);
                 mediaHeaderLeft = headerLeft - dp(6);
                 rect.set(mediaHeaderLeft, ny - dp(5), headerLeft + nameWidth + dp(6), ny + getNameHeightAnimated());
-                applyServiceShaderMatrix();
-                Paint backgroundPaint = getThemedPaint(Theme.key_paint_chatActionBackground);
-                oldAlpha = backgroundPaint.getAlpha();
-                backgroundPaint.setAlpha((int) (oldAlpha * nameBackgroundAlpha));
-                canvas.drawRoundRect(rect, dp(mediaHeaderRadius), dp(mediaHeaderRadius), backgroundPaint);
-                backgroundPaint.setAlpha(oldAlpha);
-                if (hasGradientService()) {
-                    Paint darkenPaint = getThemedPaint(Theme.key_paint_chatActionBackgroundDarken);
-                    oldAlpha = darkenPaint.getAlpha();
-                    darkenPaint.setAlpha((int) (oldAlpha * nameBackgroundAlpha));
-                    canvas.drawRoundRect(rect, dp(mediaHeaderRadius), dp(mediaHeaderRadius), darkenPaint);
-                    darkenPaint.setAlpha(oldAlpha);
-                }
+                drawServiceBackground(canvas, rect, dp(mediaHeaderRadius), nameBackgroundAlpha);
             }
             if (avatarAlpha > 0.0f) {
                 float avatarX = nx + (isWidePostsMediaProfileHeader() ? nameOffsetX : 0);
@@ -22289,7 +22277,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     // compact mode: the label follows the name instead of sitting at the right edge
                     // with "via @bot" the name layout already holds the status gap and the via text
                     float nameEnd = nx + nameOffsetX + nameLayoutWidth;
-                    if (currentNameStatus != null && viaNameWidth <= 0) {
+                    if (currentNameStatus != null) {
                         nameEnd += dp(4 + 12 + 4) - dp(20 - COMPACT_NAME_STATUS_SIZE) + dp(COMPACT_NAME_STATUS_SHIFT);
                     }
                     // the name was ellipsized to leave the label's width plus 8dp
@@ -22608,19 +22596,13 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             } else {
                 canvas.save();
             }
-            if (isWidePostsMediaProfileHeader()) {
-                applyServiceShaderMatrix(getMeasuredWidth(), backgroundHeight, getX() + forwardNameXLocal, viewTop + forwardNameY);
-            }
             canvas.translate(forwardNameXLocal, forwardNameY);
             final boolean forwardLoading = delegate != null && delegate.isProgressLoading(this, ChatActivity.PROGRESS_FORWARD);
             if (forwardBg != null) {
                 final float s = forwardBg.bounce.getScale(.02f);
                 canvas.scale(s, s, forwardBg.bounds.centerX(), forwardBg.bounds.centerY());
                 if (isWidePostsMediaProfileHeader()) {
-                    canvas.drawPath(forwardBg.path, getThemedPaint(Theme.key_paint_chatActionBackground));
-                    if (hasGradientService()) {
-                        canvas.drawPath(forwardBg.path, getThemedPaint(Theme.key_paint_chatActionBackgroundDarken));
-                    }
+                    drawServiceBackground(canvas, forwardBg.path, 1f);
                 }
                 if (currentMessageObject.type == MessageObject.TYPE_ROUND_VIDEO || currentMessageObject.isAnyKindOfSticker()) {
                     forwardBg.setColor(Theme.multAlpha(Theme.getColor(Theme.key_listSelector, resourcesProvider), 1.35f));
@@ -27580,7 +27562,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         if (nameLayout != null) {
             x += nameLayoutWidth;
         }
-        if (currentNameStatus != null && viaNameWidth <= 0) {
+        if (currentNameStatus != null) {
             x += dp(4 + 12 + 4) - dp(20 - COMPACT_NAME_STATUS_SIZE) + dp(COMPACT_NAME_STATUS_SHIFT);
         }
         if (adminLayout != null) {

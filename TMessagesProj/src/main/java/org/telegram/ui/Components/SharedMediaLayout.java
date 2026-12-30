@@ -268,9 +268,6 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             if (mediaPage.listView != null && mediaPage.listView.getAdapter() == adapter && mediaPage.listView.isComputingLayout()) {
                 listView = mediaPage.listView;
             }
-            if (mediaPage.animationSupportingListView != null && mediaPage.animationSupportingListView.getAdapter() == adapter && mediaPage.animationSupportingListView.isComputingLayout()) {
-                listView = mediaPage.animationSupportingListView;
-            }
         }
         if (listView == null) {
             return false;

@@ -18949,7 +18949,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         if (emojiView != null) {
             return;
         }
-        final TLRPC.UserFull userInfo = getParentFragment() == null ? null : getParentFragment().getCurrentUserInfo();
+        final org.telegram.tlgen.TLGen_UserFull userInfo = getParentFragment() == null ? null : getParentFragment().getCurrentUserInfo();
 
         boolean isSelfChat = userInfo != null && userInfo.id == UserConfig.getInstance(currentAccount).getClientUserId();
         boolean isPremium = UserConfig.getInstance(currentAccount).isPremium();

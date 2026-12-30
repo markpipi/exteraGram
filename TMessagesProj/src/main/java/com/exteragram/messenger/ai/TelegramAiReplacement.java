@@ -25,7 +25,6 @@ import com.exteragram.messenger.ai.network.GenerationCallback;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLGen_AiComposeTone;
-import org.telegram.tlgen.TLGen_TextWithEntities;
 import org.telegram.tlgen.TLGen_messages_ComposedMessageWithAI;
 import org.telegram.tlgen.TLMethod_messages_composeMessageWithAI;
 
@@ -65,7 +64,7 @@ public final class TelegramAiReplacement {
     ) {
         return run(buildComposeTask(req, selectedTone, fromLang), req.text.text, text -> {
             TLGen_messages_ComposedMessageWithAI res = new TLGen_messages_ComposedMessageWithAI();
-            res.result_text = new TLGen_TextWithEntities();
+            res.result_text = new TLRPC.TL_textWithEntities();
             res.result_text.text = text;
             onResult.run(res);
         }, onError);

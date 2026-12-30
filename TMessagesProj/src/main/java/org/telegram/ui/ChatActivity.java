@@ -75,6 +75,7 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import android.text.style.CharacterStyle;
 import android.text.style.ClickableSpan;
+import android.text.style.ForegroundColorSpan;
 import android.text.style.ImageSpan;
 import android.text.style.RelativeSizeSpan;
 import android.text.style.URLSpan;
@@ -8858,7 +8859,7 @@ public class ChatActivity extends BaseFragment implements
                     MessageObject message = messages.get(i);
                     if (message == null) continue;
 
-                    if (msgId > begin && msgId < end && selectedMessagesIds[0].indexOfKey(msgId) < 0 && message.contentType == 0) {
+                    if (msgId > begin && msgId < end && selectedMessagesIds[0].indexOfKey(msgId) < 0 && message.contentType == ChatItemType.MESSAGE) {
                         addToSelectedMessages(message, false);
                     }
                 }
@@ -9426,7 +9427,7 @@ public class ChatActivity extends BaseFragment implements
         bottomOverlayChatText.setOnLongClickListener(v -> {
             boolean showEnter = false;
             if (currentChat != null && currentChat.megagroup && !currentChat.join_to_send && chatInfo != null && chatInfo.linked_chat_id != 0) {
-                TLRPC.Chat linked = getMessagesController().getChat(chatInfo.linked_chat_id);
+                org.telegram.tlgen.TLGen_Chat linked = getMessagesController().getChat(chatInfo.linked_chat_id);
                 showEnter = !ChatObject.isKickedFromChat(linked);
             }
             if (showEnter) {
@@ -12638,7 +12639,7 @@ public class ChatActivity extends BaseFragment implements
                     var id = messageObject.getId();
                     String quote = replyingQuote != null ? replyingQuote.text : null;
                     long did = DialogObject.getPeerDialogId(messageObject.messageOwner.peer_id);
-                    boolean couldBeDifferentTopic = messageObject.messageOwner.peer_id instanceof TLRPC.TL_peerChannel;
+                    boolean couldBeDifferentTopic = messageObject.messageOwner.peer_id instanceof org.telegram.tlgen.TLGen_Peer_peerChannel;
                     if (did != dialog_id || ChatObject.isForum(currentChat) && couldBeDifferentTopic) {
                         dismiss(false);
                         int quoteOffset = -1;
@@ -14018,7 +14019,7 @@ public class ChatActivity extends BaseFragment implements
                 }
 
                 @Override
-                protected void onSend(LongSparseArray<TLRPC.Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
+                protected void onSend(LongSparseArray<org.telegram.tlgen.TLGen_Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
                     if (showToast) {
                         createUndoView();
                         if (undoView == null) {
@@ -19921,7 +19922,7 @@ public class ChatActivity extends BaseFragment implements
             shouldHaveLightNavigationBarIcons = navigationBarBrightness <= 0.9f;
 
             if (source instanceof GlassSourceBitmap && getMeasuredWidth() > 0) {
-                ((GlassSourceBitmap) source).setParentSize(getMeasuredWidth() - insetSystemLeft - insetSystemRight, getMeasuredHeight(), 0);
+                ((GlassSourceBitmap) source).setParentSize(getMeasuredWidth() - insetSystemLeft - insetSystemRight, getMeasuredHeight());
             }
             navbarContentSourceWallpaper.setSource(source);
             invalidateGlassSources();
@@ -19946,7 +19947,6 @@ public class ChatActivity extends BaseFragment implements
         ArrayList<ChatMessageCell> drawCaptionAfter = new ArrayList<>();
         ArrayList<ChatMessageCell> drawReactionsAfter = new ArrayList<>();
 
-        @Override
         protected boolean invalidateOptimized() {
             return true;
         }
@@ -22072,7 +22072,7 @@ public class ChatActivity extends BaseFragment implements
                         Integer end = ids.get(ids.size() - 1);
                         for (int i = 0; i < messages.size(); i++) {
                             int msgId = messages.get(i).getId();
-                            if (msgId > begin && msgId < end && selectedMessagesIds[0].indexOfKey(msgId) < 0 && messages.get(i).contentType == 0) {
+                            if (msgId > begin && msgId < end && selectedMessagesIds[0].indexOfKey(msgId) < 0 && messages.get(i).contentType == ChatItemType.MESSAGE) {
                                 showSelect = true;
                                 break;
                             }
@@ -22953,8 +22953,8 @@ public class ChatActivity extends BaseFragment implements
     private void updateFeedDiscussionState(ChatMessageCell cell, MessageObject messageObject, MessageObject.GroupedMessages group) {
         MessageObject repliesOwner = group != null && !group.messages.isEmpty() ? group.messages.get(0) : messageObject;
         long postLinkedChatId = repliesOwner.messageOwner.replies != null ? repliesOwner.messageOwner.replies.channel_id : 0;
-        TLRPC.Chat channel = getMessagesController().getChat(-messageObject.getDialogId());
-        TLRPC.ChatFull channelInfo = getFeedChannelInfo(messageObject);
+        org.telegram.tlgen.TLGen_Chat channel = getMessagesController().getChat(-messageObject.getDialogId());
+        org.telegram.tlgen.TLGen_ChatFull channelInfo = getFeedChannelInfo(messageObject);
         cell.linkedChatId = postLinkedChatId;
         cell.hasDiscussion = postLinkedChatId != 0 && ChatObject.isChannel(channel) && channel.has_link && !channel.megagroup
                 && (channelInfo == null || channelInfo.linked_chat_id == postLinkedChatId);
@@ -22982,7 +22982,7 @@ public class ChatActivity extends BaseFragment implements
             return channelInfo == null || ChatObject.reactionIsAvailable(channelInfo, reaction);
         }
         if (messageObject.isForwardedChannelPost()) {
-            TLRPC.ChatFull channelInfo = getMessagesController().getChatFull(-messageObject.getFromChatId());
+            org.telegram.tlgen.TLGen_ChatFull channelInfo = getMessagesController().getChatFull(-messageObject.getFromChatId());
             if (channelInfo == null) {
                 getMessagesController().loadFullChat(-messageObject.getFromChatId(), classGuid, false);
             }
@@ -35187,12 +35187,12 @@ public class ChatActivity extends BaseFragment implements
             if (suggestEdit || isEphemeral) {
                 isReactionsAvailable = false;
             } else if (feedSearch) {
-                TLRPC.ChatFull channelInfo = getFeedChannelInfo(message);
+                org.telegram.tlgen.TLGen_ChatFull channelInfo = getFeedChannelInfo(message);
                 isReactionsAvailable = primaryMessage.isReactionsAvailable()
                     && !availableReacts.isEmpty()
                     && !message.isSecretMedia()
                     && (channelInfo == null
-                        || !(channelInfo.available_reactions instanceof TLRPC.TL_chatReactionsNone)
+                        || !(channelInfo.available_reactions instanceof org.telegram.tlgen.TLGen_ChatReactions_chatReactionsNone)
                         || channelInfo.paid_reactions_available);
             } else if (message.isForwardedChannelPost()) {
                 TLGen_ChatFull chatInfo = getMessagesController().getChatFull(-message.getFromChatId());
@@ -37717,20 +37717,20 @@ public class ChatActivity extends BaseFragment implements
                 break;
             }
             case OPTION_HISTORY: {
-                TLRPC.Peer peer = selectedObject.messageOwner.from_id;
+                org.telegram.tlgen.TLGen_Peer peer = selectedObject.messageOwner.from_id;
                 if ((threadMessageId == 0 || isTopic) && !UserObject.isReplyUser(currentUser)) {
                     openSearchWithText();
                 } else {
                     searchItem.openSearch(false);
                 }
                 if (peer.user_id != 0) {
-                    TLRPC.User user = getMessagesController().getUser(peer.user_id);
+                    org.telegram.tlgen.TLGen_User user = getMessagesController().getUser(peer.user_id);
                     searchUserMessages(user, null);
                 } else if (peer.chat_id != 0) {
-                    TLRPC.Chat chat = getMessagesController().getChat(peer.chat_id);
+                    org.telegram.tlgen.TLGen_Chat chat = getMessagesController().getChat(peer.chat_id);
                     searchUserMessages(null, chat);
                 } else if (peer.channel_id != 0) {
-                    TLRPC.Chat chat = getMessagesController().getChat(peer.channel_id);
+                    org.telegram.tlgen.TLGen_Chat chat = getMessagesController().getChat(peer.channel_id);
                     searchUserMessages(null, chat);
                 }
                 showMessagesSearchListView(true);
@@ -38504,7 +38504,7 @@ public class ChatActivity extends BaseFragment implements
                 }
 
                 if (ChatObject.isChannel(currentChat)) {
-                    TLRPC.TL_channels_exportMessageLink req = new TLRPC.TL_channels_exportMessageLink();
+                    org.telegram.tlgen.TLMethod_channels_exportMessageLink req = new org.telegram.tlgen.TLMethod_channels_exportMessageLink();
                     if (selectedObject == replyingMessageObject && isComments) {
                         req.id = replyOriginalMessageId;
                         req.channel = MessagesController.getInputChannel(replyOriginalChat);
@@ -38515,7 +38515,7 @@ public class ChatActivity extends BaseFragment implements
                     }
                     getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                         if (response != null) {
-                            TLRPC.TL_exportedMessageLink exportedMessageLink = (TLRPC.TL_exportedMessageLink) response;
+                            org.telegram.tlgen.TLGen_ExportedMessageLink exportedMessageLink = (org.telegram.tlgen.TLGen_ExportedMessageLink) response;
                             try {
                                 android.content.ClipboardManager clipboard = (android.content.ClipboardManager) ApplicationLoader.applicationContext.getSystemService(Context.CLIPBOARD_SERVICE);
                                 ClipData clip = ClipData.newPlainText("label", exportedMessageLink.link);
@@ -38882,7 +38882,7 @@ public class ChatActivity extends BaseFragment implements
             return null;
         }
         if (messageObject.getDialogId() > 0) {
-            final TLRPC.User user = getMessagesController().getUser(messageObject.getDialogId());
+            final org.telegram.tlgen.TLGen_User user = getMessagesController().getUser(messageObject.getDialogId());
             final String username = UserObject.getPublicUsername(user);
             if (!TextUtils.isEmpty(username) && !preferInternal) {
                 return "https://t.me/" + username + "/" + messageObject.getId();
@@ -40977,8 +40977,8 @@ public class ChatActivity extends BaseFragment implements
         if (messageObject == null || messageObject.messageOwner == null || messageObject.messageOwner.fwd_from == null || messageObject.messageOwner.fwd_from.saved_from_peer == null) {
             return false;
         }
-        TLRPC.MessageFwdHeader fwdFrom = messageObject.messageOwner.fwd_from;
-        TLRPC.Peer savedFromPeer = fwdFrom.saved_from_peer;
+        org.telegram.tlgen.TLGen_MessageFwdHeader fwdFrom = messageObject.messageOwner.fwd_from;
+        org.telegram.tlgen.TLGen_Peer savedFromPeer = fwdFrom.saved_from_peer;
         if (UserObject.isUserSelf(currentUser) && savedFromPeer.user_id == currentUser.id) {
             scrollToMessageId(fwdFrom.saved_from_msg_id, messageObject.getId(), true, 0, true, 0);
             return true;
@@ -42436,7 +42436,6 @@ public class ChatActivity extends BaseFragment implements
                 final ChatUnreadCell unreadCell = new ChatUnreadCell(mContext, themeDelegate);
                 if (!isCompactMode()) {
                     ThemeBind.textColor(unreadCell.getTextView(), Theme.key_chat_unreadMessagesStartText, themeDelegate);
-                    ThemeBind.drawableColorFilter(unreadCell.getBackgroundLayout(), unreadCell.getBackgroundLayout().getBackground(), Theme.key_chat_unreadMessagesStartBackground, themeDelegate, PorterDuff.Mode.MULTIPLY);
                 }
                 view = unreadCell;
             } else if (type == ChatItemType.BOT_INFO) {
@@ -42651,8 +42650,8 @@ public class ChatActivity extends BaseFragment implements
                         MessageObject nextMessage = messages.get(nextPosition - messagesStartRow);
                         boolean nextEmbedProfileAvatar = WidePosts.shouldEmbedProfileAvatar(nextMessage);
                         boolean embedProfileAvatar = WidePosts.shouldEmbedProfileAvatar(message);
-                        TLRPC.Chat displayChannel = isFeedSearch() ? FeedMessageUtils.resolveDisplayChannel(message) : null;
-                        TLRPC.Chat nextDisplayChannel = displayChannel == null ? null : FeedMessageUtils.resolveDisplayChannel(nextMessage);
+                        org.telegram.tlgen.TLGen_Chat displayChannel = isFeedSearch() ? FeedMessageUtils.resolveDisplayChannel(message) : null;
+                        org.telegram.tlgen.TLGen_Chat nextDisplayChannel = displayChannel == null ? null : FeedMessageUtils.resolveDisplayChannel(nextMessage);
                         boolean useFeedDisplayIdentity = nextDisplayChannel != null;
                         if (useFeedDisplayIdentity) {
                             pinnedBottom = FeedMessageUtils.shouldMergePosts(message, displayChannel, nextMessage, nextDisplayChannel);
@@ -42729,8 +42728,8 @@ public class ChatActivity extends BaseFragment implements
                         MessageObject prevMessage = messages.get(prevPosition - messagesStartRow);
                         boolean previousEmbedProfileAvatar = WidePosts.shouldEmbedProfileAvatar(prevMessage);
                         boolean embedProfileAvatar = WidePosts.shouldEmbedProfileAvatar(message);
-                        TLRPC.Chat displayChannel = isFeedSearch() ? FeedMessageUtils.resolveDisplayChannel(message) : null;
-                        TLRPC.Chat prevDisplayChannel = displayChannel == null ? null : FeedMessageUtils.resolveDisplayChannel(prevMessage);
+                        org.telegram.tlgen.TLGen_Chat displayChannel = isFeedSearch() ? FeedMessageUtils.resolveDisplayChannel(message) : null;
+                        org.telegram.tlgen.TLGen_Chat prevDisplayChannel = displayChannel == null ? null : FeedMessageUtils.resolveDisplayChannel(prevMessage);
                         boolean useFeedDisplayIdentity = prevDisplayChannel != null;
                         if (useFeedDisplayIdentity) {
                             pinnedTop = FeedMessageUtils.shouldMergePosts(prevMessage, prevDisplayChannel, message, displayChannel);
@@ -44854,8 +44853,8 @@ public class ChatActivity extends BaseFragment implements
         @Override
         public boolean didLongPressUserAvatar(ChatMessageCell cell, TLGen_User user, float touchX, float touchY) {
             if (isAvatarPreviewerEnabled()) {
-                final TLRPC.User controllerUser = getMessagesController().getUser(user.id);
-                final TLRPC.User previewUser = controllerUser != null ? controllerUser : user;
+                final org.telegram.tlgen.TLGen_User controllerUser = getMessagesController().getUser(user.id);
+                final org.telegram.tlgen.TLGen_User previewUser = controllerUser != null ? controllerUser : user;
                 final boolean enableMention = currentChat != null && (bottomChannelButtonsLayout == null || bottomChannelButtonsLayout.getVisibility() != View.VISIBLE) && (bottomOverlay == null || bottomOverlay.getVisibility() != View.VISIBLE);
                 final boolean enableSearchMessages = currentChat != null && (threadMessageId == 0 || isTopic) && (!ChatObject.isChannel(currentChat) || currentChat.megagroup);
                 final AvatarPreviewer.MenuItem[] menuItems = new AvatarPreviewer.MenuItem[2 + (enableMention ? 1 : 0) + (enableSearchMessages ? 1 : 0)];
@@ -46153,7 +46152,7 @@ public class ChatActivity extends BaseFragment implements
                     this.didLongPress(cell, x, y);
                 });
 
-                ArrayList<TLRPC.InputStickerSet> inputSet = new ArrayList<>(1);
+                ArrayList<org.telegram.tlgen.TLGen_InputStickerSet> inputSet = new ArrayList<>(1);
                 inputSet.add(ChatUtils.getInstance().getSetFrom(cell.getMessageObject(), cell.getCurrentUser()));
 
                 if (inputSet.get(0) != null) {
