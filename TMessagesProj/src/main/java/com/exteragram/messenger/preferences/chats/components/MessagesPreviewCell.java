@@ -99,7 +99,7 @@ public class MessagesPreviewCell extends LinearLayout implements CustomPreferenc
             message.date = date + 10;
             message.dialog_id = 1;
             message.flags = 257;
-            message.from_id = new TLRPC.TL_peerUser();
+            message.from_id = new org.telegram.tlgen.TLGen_Peer_peerUser();
             message.from_id.user_id = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
             message.id = 1;
             message.media = new TLRPC.TL_messageMediaDocument();
@@ -118,7 +118,7 @@ public class MessagesPreviewCell extends LinearLayout implements CustomPreferenc
             message.media.document.attributes.add(attributeImageSize);
             message.message = "";
             message.out = true;
-            message.peer_id = new TLRPC.TL_peerUser();
+            message.peer_id = new org.telegram.tlgen.TLGen_Peer_peerUser();
             message.peer_id.user_id = 0;
             messageObjects[0] = new MessageObject(UserConfig.selectedAccount, message, true, false);
             messageObjects[0].useCustomPhoto = true;
@@ -131,7 +131,7 @@ public class MessagesPreviewCell extends LinearLayout implements CustomPreferenc
             message.id = 2;
             message.media = new TLRPC.TL_messageMediaEmpty();
             message.out = false;
-            message.peer_id = new TLRPC.TL_peerUser();
+            message.peer_id = new org.telegram.tlgen.TLGen_Peer_peerUser();
             message.peer_id.user_id = 1;
             messageObjects[0].customReplyName = "immat0x1";
             messageObjects[0].replyMessageObject = new MessageObject(UserConfig.selectedAccount, message, true, false);
@@ -144,9 +144,9 @@ public class MessagesPreviewCell extends LinearLayout implements CustomPreferenc
             message.id = 2;
             message.media = new TLRPC.TL_messageMediaEmpty();
             message.out = false;
-            message.peer_id = new TLRPC.TL_peerUser();
+            message.peer_id = new org.telegram.tlgen.TLGen_Peer_peerUser();
             message.peer_id.user_id = 1;
-            message.from_id = new TLRPC.TL_peerUser();
+            message.from_id = new org.telegram.tlgen.TLGen_Peer_peerUser();
             message.reply_to = new TLRPC.TL_messageReplyHeader();
             message.reply_to.flags |= 16;
             message.reply_to.reply_to_msg_id = 5;
@@ -170,11 +170,11 @@ public class MessagesPreviewCell extends LinearLayout implements CustomPreferenc
             message.flags = 259 | TLRPC.MESSAGE_FLAG_EDITED | TLRPC.MESSAGE_FLAG_HAS_VIEWS;
             message.forwards = 67;
             message.edit_date = date + 120;
-            message.from_id = new TLRPC.TL_peerUser();
+            message.from_id = new org.telegram.tlgen.TLGen_Peer_peerUser();
             message.from_id.user_id = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
             message.id = 1;
             message.out = false;
-            message.peer_id = new TLRPC.TL_peerUser();
+            message.peer_id = new org.telegram.tlgen.TLGen_Peer_peerUser();
             message.peer_id.user_id = 0;
 
             messageObjects[0] = new MessageObject(UserConfig.selectedAccount, message, true, false);

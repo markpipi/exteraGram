@@ -358,9 +358,9 @@ public class PlayerActions {
             return;
         }
         final long documentId = document.id;
-        final TLRPC.TL_account_saveMusic req = new TLRPC.TL_account_saveMusic();
+        final org.telegram.tlgen.TLMethod_account_saveMusic req = new org.telegram.tlgen.TLMethod_account_saveMusic();
         req.unsave = !save;
-        req.id = new TLRPC.TL_inputDocument();
+        req.id = new org.telegram.tlgen.TLGen_InputDocument_inputDocument();
         req.id.id = documentId;
         req.id.access_hash = document.access_hash;
         req.id.file_reference = document.file_reference;
@@ -409,17 +409,17 @@ public class PlayerActions {
         final int messageId = messageObject.getId();
         final TLObject request;
         if (messageObject.getDialogId() >= 0) {
-            final TLRPC.TL_messages_getMessages req = new TLRPC.TL_messages_getMessages();
+            final org.telegram.tlgen.TLMethod_messages_getMessages req = new org.telegram.tlgen.TLMethod_messages_getMessages();
             req.id.add(messageId);
             request = req;
         } else {
-            final TLRPC.TL_channels_getMessages req = new TLRPC.TL_channels_getMessages();
+            final org.telegram.tlgen.TLMethod_channels_getMessages req = new org.telegram.tlgen.TLMethod_channels_getMessages();
             req.channel = MessagesController.getInstance(currentAccount).getInputChannel(-messageObject.getDialogId());
             req.id.add(messageId);
             request = req;
         }
         ConnectionsManager.getInstance(currentAccount).sendRequest(request, (res, err) -> {
-            if (res instanceof TLRPC.messages_Messages messages) {
+            if (res instanceof org.telegram.tlgen.TLGen_messages_Messages messages) {
                 TLRPC.Message message = null;
                 for (int i = 0; i < messages.messages.size(); ++i) {
                     if (messages.messages.get(i).id == messageId) {
@@ -453,8 +453,8 @@ public class PlayerActions {
                 return;
             }
             if (document.id != 0) {
-                final TLRPC.TL_account_saveMusic req = new TLRPC.TL_account_saveMusic();
-                req.id = new TLRPC.TL_inputDocument();
+                final org.telegram.tlgen.TLMethod_account_saveMusic req = new org.telegram.tlgen.TLMethod_account_saveMusic();
+                req.id = new org.telegram.tlgen.TLGen_InputDocument_inputDocument();
                 req.id.id = document.id;
                 req.id.access_hash = document.access_hash;
                 req.id.file_reference = document.file_reference;
@@ -478,7 +478,7 @@ public class PlayerActions {
                     progressDialog.dismiss();
                     return;
                 }
-                final TLRPC.TL_messages_uploadMedia req = new TLRPC.TL_messages_uploadMedia();
+                final org.telegram.tlgen.TLMethod_messages_uploadMedia req = new org.telegram.tlgen.TLMethod_messages_uploadMedia();
                 req.peer = MessagesController.getInstance(currentAccount).getInputPeer(UserConfig.getInstance(currentAccount).getClientUserId());
                 req.media = new TLRPC.TL_inputMediaUploadedDocument();
                 req.media.file = file;
@@ -487,8 +487,8 @@ public class PlayerActions {
                 ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
                     progressDialog.dismiss();
                     if (res instanceof TLRPC.TL_messageMediaDocument media) {
-                        final TLRPC.TL_account_saveMusic saveReq = new TLRPC.TL_account_saveMusic();
-                        saveReq.id = new TLRPC.TL_inputDocument();
+                        final org.telegram.tlgen.TLMethod_account_saveMusic saveReq = new org.telegram.tlgen.TLMethod_account_saveMusic();
+                        saveReq.id = new org.telegram.tlgen.TLGen_InputDocument_inputDocument();
                         saveReq.id.id = media.document.id;
                         saveReq.id.access_hash = media.document.access_hash;
                         saveReq.id.file_reference = media.document.file_reference;

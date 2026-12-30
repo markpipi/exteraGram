@@ -170,7 +170,7 @@ final class FeedUnreadTracker {
     void markAllRead() {
         MessagesController messagesController = MessagesController.getInstance(currentAccount);
         HashSet<Long> covered = new HashSet<>();
-        for (TLRPC.Dialog dialog : collectUnreadFeedDialogs()) {
+        for (org.telegram.tlgen.TLGen_Dialog dialog : collectUnreadFeedDialogs()) {
             messagesController.markMentionsAsRead(dialog.id, 0);
             messagesController.markDialogAsRead(dialog.id, dialog.top_message, dialog.top_message, dialog.last_message_date, false, 0, 0, true, 0);
             readInboxMaxByDialog.put(dialog.id, dialog.top_message);
@@ -188,7 +188,7 @@ final class FeedUnreadTracker {
                 continue;
             }
             if (!includeArchived) {
-                TLRPC.Dialog dialog = messagesController.dialogs_dict.get(dialogId);
+                org.telegram.tlgen.TLGen_Dialog dialog = messagesController.dialogs_dict.get(dialogId);
                 if (dialog != null && dialog.folder_id == 1) {
                     continue;
                 }
@@ -210,20 +210,20 @@ final class FeedUnreadTracker {
 
     int getUnreadCount() {
         int total = 0;
-        for (TLRPC.Dialog dialog : collectUnreadFeedDialogs()) {
+        for (org.telegram.tlgen.TLGen_Dialog dialog : collectUnreadFeedDialogs()) {
             total += dialog.unread_count;
         }
         return total;
     }
 
-    private ArrayList<TLRPC.Dialog> collectUnreadFeedDialogs() {
+    private ArrayList<org.telegram.tlgen.TLGen_Dialog> collectUnreadFeedDialogs() {
         MessagesController messagesController = MessagesController.getInstance(currentAccount);
         FeedConfig config = FeedConfig.getInstance(currentAccount);
         boolean includeArchived = config.isIncludeArchived();
-        LongSparseArray<TLRPC.Dialog> dialogs = messagesController.dialogs_dict;
-        ArrayList<TLRPC.Dialog> result = new ArrayList<>();
+        LongSparseArray<org.telegram.tlgen.TLGen_Dialog> dialogs = messagesController.dialogs_dict;
+        ArrayList<org.telegram.tlgen.TLGen_Dialog> result = new ArrayList<>();
         for (int i = 0; i < dialogs.size(); i++) {
-            TLRPC.Dialog dialog = dialogs.valueAt(i);
+            org.telegram.tlgen.TLGen_Dialog dialog = dialogs.valueAt(i);
             if (dialog == null || dialog.unread_count <= 0) {
                 continue;
             }

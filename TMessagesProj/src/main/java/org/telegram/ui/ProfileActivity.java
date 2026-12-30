@@ -845,7 +845,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     PinchToZoomHelper pinchToZoomHelper;
 
     private View transitionOnlineText;
-    private View transitionTitleText;
     private float transitionOnlineTextOffsetX;
     private SimpleTextView transitionTitleText;
     private int actionBarAnimationColorFrom = 0;

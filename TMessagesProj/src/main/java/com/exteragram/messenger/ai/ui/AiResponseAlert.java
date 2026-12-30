@@ -139,11 +139,11 @@ public class AiResponseAlert extends BottomSheet implements NotificationCenter.N
     private String prompt;
     private String imagePath;
     private CharSequence currentResponse;
-    private TL_iv.RichMessage currentRichMessage;
+    private org.telegram.tlgen.TLGen_RichMessage currentRichMessage;
     private String pendingMarkdown;
     private boolean parsingMarkdown;
     private int parseGeneration;
-    private Utilities.Callback3<String, CharSequence, TL_iv.RichMessage> onInsertPress;
+    private Utilities.Callback3<String, CharSequence, org.telegram.tlgen.TLGen_RichMessage> onInsertPress;
     private Utilities.CallbackReturn<URLSpan, Boolean> onLinkPress;
     private BaseFragment fragment;
     private String currentRequestId;
@@ -342,11 +342,11 @@ public class AiResponseAlert extends BottomSheet implements NotificationCenter.N
         };
     }
 
-    public static AiResponseAlert showAlert(BaseFragment fragment, Client client, String text, boolean useHistory, boolean noforwards, Utilities.CallbackReturn<URLSpan, Boolean> onLinkPress, Runnable onDismiss, Utilities.Callback3<String, CharSequence, TL_iv.RichMessage> onInsertPress) {
+    public static AiResponseAlert showAlert(BaseFragment fragment, Client client, String text, boolean useHistory, boolean noforwards, Utilities.CallbackReturn<URLSpan, Boolean> onLinkPress, Runnable onDismiss, Utilities.Callback3<String, CharSequence, org.telegram.tlgen.TLGen_RichMessage> onInsertPress) {
         return showAlert(fragment, client, text, null, useHistory, noforwards, onLinkPress, onDismiss, onInsertPress);
     }
 
-    public static AiResponseAlert showAlert(BaseFragment fragment, Client client, String text, String imagePath, boolean useHistory, boolean noforwards, Utilities.CallbackReturn<URLSpan, Boolean> onLinkPress, Runnable onDismiss, Utilities.Callback3<String, CharSequence, TL_iv.RichMessage> onInsertPress) {
+    public static AiResponseAlert showAlert(BaseFragment fragment, Client client, String text, String imagePath, boolean useHistory, boolean noforwards, Utilities.CallbackReturn<URLSpan, Boolean> onLinkPress, Runnable onDismiss, Utilities.Callback3<String, CharSequence, org.telegram.tlgen.TLGen_RichMessage> onInsertPress) {
         AiResponseAlert alert = new AiResponseAlert(fragment.getContext(), client, text, imagePath, useHistory, fragment.getResourceProvider()) {
             @Override
             public void dismiss() {
@@ -617,7 +617,7 @@ public class AiResponseAlert extends BottomSheet implements NotificationCenter.N
         pendingMarkdown = null;
         parsingMarkdown = true;
         Utilities.globalQueue.postRunnable(() -> {
-            final TL_iv.RichMessage richMessage = parseMarkdown(source);
+            final org.telegram.tlgen.TLGen_RichMessage richMessage = parseMarkdown(source);
             AndroidUtilities.runOnUIThread(() -> {
                 parsingMarkdown = false;
                 if (generation != parseGeneration) {
@@ -632,8 +632,8 @@ public class AiResponseAlert extends BottomSheet implements NotificationCenter.N
         });
     }
 
-    private static TL_iv.RichMessage parseMarkdown(String source) {
-        final TL_iv.RichMessage richMessage = new TL_iv.RichMessage();
+    private static org.telegram.tlgen.TLGen_RichMessage parseMarkdown(String source) {
+        final org.telegram.tlgen.TLGen_RichMessage richMessage = new org.telegram.tlgen.TLGen_RichMessage();
         try {
             MarkdownParser.parse(source, richMessage.blocks);
         } catch (Throwable t) {
@@ -774,7 +774,7 @@ public class AiResponseAlert extends BottomSheet implements NotificationCenter.N
         this.onLinkPress = onLinkPress;
     }
 
-    private void setOnInsertPress(Utilities.Callback3<String, CharSequence, TL_iv.RichMessage> onInsertPress) {
+    private void setOnInsertPress(Utilities.Callback3<String, CharSequence, org.telegram.tlgen.TLGen_RichMessage> onInsertPress) {
         this.onInsertPress = onInsertPress;
     }
 

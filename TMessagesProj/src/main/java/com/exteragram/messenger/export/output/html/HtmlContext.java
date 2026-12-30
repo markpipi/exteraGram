@@ -814,7 +814,7 @@ final class HtmlContext {
 
     private MediaData prepareMediaData(ExportData.Message message, HtmlPeers peers, String internalLinksDomain) {
         MediaData result = new MediaData();
-        if (message.action instanceof TLRPC.TL_messageActionConferenceCall call) {
+        if (message.action instanceof org.telegram.tlgen.TLGen_MessageAction_messageActionConferenceCall call) {
             result.classes = "media_call";
             result.title = "Group call";
             result.status = call.active ? "Ongoing" : call.missed ? "Missed" : message.out ? "Outgoing" : "Incoming";
@@ -823,11 +823,11 @@ final class HtmlContext {
                 result.status += " (" + call.duration + " seconds)";
             }
             return result;
-        } else if (message.action instanceof TLRPC.TL_messageActionPhoneCall call) {
+        } else if (message.action instanceof org.telegram.tlgen.TLGen_MessageAction_messageActionPhoneCall call) {
             result.classes = "media_call";
             result.title = peers.peer(message.out ? message.peerId : message.selfId).name();
-            boolean missed = call.reason instanceof TLRPC.TL_phoneCallDiscardReasonMissed;
-            boolean busy = call.reason instanceof TLRPC.TL_phoneCallDiscardReasonBusy;
+            boolean missed = call.reason instanceof org.telegram.tlgen.TLGen_PhoneCallDiscardReason_phoneCallDiscardReasonMissed;
+            boolean busy = call.reason instanceof org.telegram.tlgen.TLGen_PhoneCallDiscardReason_phoneCallDiscardReasonBusy;
             result.status = message.out
                     ? (missed ? "Cancelled" : "Outgoing")
                     : missed ? "Missed" : busy ? "Declined" : "Incoming";

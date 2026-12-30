@@ -67,14 +67,14 @@ public class ExportSettings {
     public int fullChats = DefaultFullChats;
     public final MediaSettings media = new MediaSettings();
 
-    public org.telegram.tlgen.TLGen_InputPeer singlePeer = new TLRPC.TL_inputPeerEmpty();
+    public org.telegram.tlgen.TLGen_InputPeer singlePeer = new org.telegram.tlgen.TLGen_InputPeer_inputPeerEmpty();
     public int singlePeerFrom;
     public int singlePeerTill;
     public int singleTopicRootId;
     public String singleTopicTitle = "";
 
     public boolean onlySinglePeer() {
-        return !(singlePeer instanceof TLRPC.TL_inputPeerEmpty);
+        return !(singlePeer instanceof org.telegram.tlgen.TLGen_InputPeer_inputPeerEmpty);
     }
 
     public boolean onlySingleTopic() {

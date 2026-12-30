@@ -23,7 +23,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.EmojiThemes;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.ChatThemeBottomSheet;
-import org.telegram.ui.Components.MotionBackgroundDrawable;
+import org.telegram.utils.wallpaper.drawable.MotionBackgroundDrawable;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -134,7 +134,7 @@ public final class MessageExportAppearance {
         if (index >= theme.items.size()) {
             return false;
         }
-        TLRPC.WallPaper wallpaper = theme.getWallpaper(index);
+        org.telegram.tlgen.TLGen_WallPaper wallpaper = theme.getWallpaper(index);
         return wallpaper == null || wallpaper.pattern || wallpaper.document == null;
     }
 

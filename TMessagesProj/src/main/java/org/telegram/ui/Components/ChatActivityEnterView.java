@@ -17926,7 +17926,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         setRichDraftPreview(rich);
     }
 
-    private TL_iv.RichMessage buildAiRichInsert(TL_iv.RichMessage richMessage, String prompt) {
+    private org.telegram.tlgen.TLGen_RichMessage buildAiRichInsert(org.telegram.tlgen.TLGen_RichMessage richMessage, String prompt) {
         if (richMessage == null || editingMessageObject != null || parentFragment != null && parentFragment.isSecretChat()) {
             return null;
         }
@@ -17937,7 +17937,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         if (!messagesController.richEditorAvailable() || !messagesController.richEditorAllowed()) {
             return null;
         }
-        final TL_iv.RichMessage result = new TL_iv.RichMessage();
+        final org.telegram.tlgen.TLGen_RichMessage result = new org.telegram.tlgen.TLGen_RichMessage();
         result.rtl = richMessage.rtl;
         result.photos = new ArrayList<>(richMessage.photos);
         result.documents = new ArrayList<>(richMessage.documents);
@@ -17959,9 +17959,9 @@ public class ChatActivityEnterView extends FrameLayout implements
         return result;
     }
 
-    public void insertAiResponse(String prompt, CharSequence response, TL_iv.RichMessage richMessage) {
+    public void insertAiResponse(String prompt, CharSequence response, org.telegram.tlgen.TLGen_RichMessage richMessage) {
         if (richDraftPreview != null) {
-            final TL_iv.RichMessage rich = buildAiRichInsert(richMessage, prompt);
+            final org.telegram.tlgen.TLGen_RichMessage rich = buildAiRichInsert(richMessage, prompt);
             if (rich != null) {
                 saveRichDraft(rich);
                 return;

@@ -1881,7 +1881,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             fixedText = loadingText;
         }
 
-        final Utilities.Callback2<TLRPC.TL_composedMessageWithAI, TLRPC.TL_error> onResult = (res, err) -> {
+        final Utilities.Callback2<org.telegram.tlgen.TLGen_messages_ComposedMessageWithAI_composedMessageWithAI, TLRPC.TL_error> onResult = (res, err) -> {
             requestId = -1;
             aiFallbackCancel = null;
 

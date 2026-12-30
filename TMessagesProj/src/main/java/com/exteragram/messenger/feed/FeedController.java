@@ -535,9 +535,9 @@ public class FeedController implements NotificationCenter.NotificationCenterDele
     }
 
     private void applyReadStateFromDialogs() {
-        LongSparseArray<TLRPC.Dialog> dialogs = MessagesController.getInstance(currentAccount).dialogs_dict;
+        LongSparseArray<org.telegram.tlgen.TLGen_Dialog> dialogs = MessagesController.getInstance(currentAccount).dialogs_dict;
         for (Long dialogId : store.getLoadedDialogIds()) {
-            TLRPC.Dialog dialog = dialogs.get(dialogId);
+            org.telegram.tlgen.TLGen_Dialog dialog = dialogs.get(dialogId);
             if (dialog == null) {
                 continue;
             }
@@ -1168,7 +1168,7 @@ public class FeedController implements NotificationCenter.NotificationCenterDele
         }
     }
 
-    public ArrayList<MessageObject> updateViews(LongSparseArray<SparseIntArray> channelViews, LongSparseArray<SparseIntArray> channelForwards, LongSparseArray<SparseArray<TLRPC.MessageReplies>> channelReplies, boolean addingReplies) {
+    public ArrayList<MessageObject> updateViews(LongSparseArray<SparseIntArray> channelViews, LongSparseArray<SparseIntArray> channelForwards, LongSparseArray<SparseArray<org.telegram.tlgen.TLGen_MessageReplies>> channelReplies, boolean addingReplies) {
         ArrayList<MessageObject> updated = new ArrayList<>();
         for (Timeline timeline : timelines.values()) {
             ArrayList<MessageObject> target = timeline == activeTimeline ? updated : null;
@@ -1211,23 +1211,23 @@ public class FeedController implements NotificationCenter.NotificationCenterDele
         }
     }
 
-    private void updateReplies(LongSparseArray<SparseArray<TLRPC.MessageReplies>> channelReplies, boolean addingReplies, ArrayList<MessageObject> updated) {
+    private void updateReplies(LongSparseArray<SparseArray<org.telegram.tlgen.TLGen_MessageReplies>> channelReplies, boolean addingReplies, ArrayList<MessageObject> updated) {
         if (channelReplies == null) {
             return;
         }
         for (int i = 0; i < channelReplies.size(); i++) {
             long dialogId = channelReplies.keyAt(i);
-            SparseArray<TLRPC.MessageReplies> values = channelReplies.valueAt(i);
+            SparseArray<org.telegram.tlgen.TLGen_MessageReplies> values = channelReplies.valueAt(i);
             for (int j = 0; j < values.size(); j++) {
                 int realId = values.keyAt(j);
                 MessageObject msg = getMessage(dialogId, realId);
-                TLRPC.MessageReplies replies = values.valueAt(j);
+                org.telegram.tlgen.TLGen_MessageReplies replies = values.valueAt(j);
                 if (msg == null || replies == null) {
                     continue;
                 }
                 if (addingReplies) {
                     if (msg.messageOwner.replies == null) {
-                        msg.messageOwner.replies = new TLRPC.TL_messageReplies();
+                        msg.messageOwner.replies = new org.telegram.tlgen.TLGen_MessageReplies_messageReplies();
                     }
                     msg.messageOwner.replies.replies += replies.replies;
                     for (int k = 0; k < replies.recent_repliers.size(); k++) {

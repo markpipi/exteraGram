@@ -144,7 +144,7 @@ public final class FeedRequestNormalizer {
     }
 
     private static void normalizeInvoice(int currentAccount, FeedController feedController, Object invoice) {
-        if (invoice instanceof TLRPC.TL_inputInvoiceMessage) {
+        if (invoice instanceof org.telegram.tlgen.TLGen_InputInvoice_inputInvoiceMessage) {
             normalizeMessageIds(currentAccount, feedController, invoice);
         }
     }
@@ -211,7 +211,7 @@ public final class FeedRequestNormalizer {
             return;
         }
         try {
-            TLRPC.InputChannel inputChannel = MessagesController.getInstance(currentAccount).getInputChannel(-dialogId);
+            org.telegram.tlgen.TLGen_InputChannel inputChannel = MessagesController.getInstance(currentAccount).getInputChannel(-dialogId);
             if (inputChannel != null) {
                 channelField.set(object, inputChannel);
             }
@@ -237,13 +237,13 @@ public final class FeedRequestNormalizer {
 
     private static long getChannelDialogId(Field channelField, Object object) {
         Object channel = getFieldValue(channelField, object);
-        if (channel instanceof TLRPC.InputChannel) {
-            return getInputChannelDialogId((TLRPC.InputChannel) channel);
+        if (channel instanceof org.telegram.tlgen.TLGen_InputChannel) {
+            return getInputChannelDialogId((org.telegram.tlgen.TLGen_InputChannel) channel);
         }
         return 0;
     }
 
-    private static long getInputChannelDialogId(TLRPC.InputChannel channel) {
+    private static long getInputChannelDialogId(org.telegram.tlgen.TLGen_InputChannel channel) {
         if (channel == null || channel.channel_id == 0) {
             return 0;
         }

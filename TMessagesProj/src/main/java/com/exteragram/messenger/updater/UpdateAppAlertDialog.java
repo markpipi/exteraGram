@@ -62,7 +62,7 @@ import java.io.File;
 
 public class UpdateAppAlertDialog extends BottomSheet {
 
-    protected final TLRPC.TL_help_appUpdate appUpdate;
+    protected final org.telegram.tlgen.TLGen_help_AppUpdate_appUpdate appUpdate;
     private final int accountNum;
 
     private final Drawable shadowDrawable;
@@ -78,7 +78,7 @@ public class UpdateAppAlertDialog extends BottomSheet {
     private AnimatorSet shadowAnimation;
     private int scrollOffsetY;
 
-    public UpdateAppAlertDialog(Activity context, TLRPC.TL_help_appUpdate update, int account) {
+    public UpdateAppAlertDialog(Activity context, org.telegram.tlgen.TLGen_help_AppUpdate_appUpdate update, int account) {
         super(context, false);
         this.appUpdate = update;
         this.accountNum = account;

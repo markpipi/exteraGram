@@ -1721,11 +1721,11 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
         }
     }
 
-    private boolean addUserResult(ArrayList<TLObject> results, LongSparseArray<TLObject> resultMap, TLRPC.User user) {
+    private boolean addUserResult(ArrayList<TLObject> results, LongSparseArray<TLObject> resultMap, org.telegram.tlgen.TLGen_User user) {
         return SearchAdapterHelper.addUniqueObject(results, resultMap, user, user.id);
     }
 
-    private boolean addChatResult(ArrayList<TLObject> results, LongSparseArray<TLObject> resultMap, TLRPC.Chat chat) {
+    private boolean addChatResult(ArrayList<TLObject> results, LongSparseArray<TLObject> resultMap, org.telegram.tlgen.TLGen_Chat chat) {
         return SearchAdapterHelper.addUniqueObject(results, resultMap, chat, -chat.id);
     }
 

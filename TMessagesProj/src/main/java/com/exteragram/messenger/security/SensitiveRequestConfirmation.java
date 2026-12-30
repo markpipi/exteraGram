@@ -26,7 +26,6 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -53,13 +52,13 @@ public final class SensitiveRequestConfirmation {
         CATEGORIES.put(TL_stars.deleteStarGift.constructor, R.string.ProfileGifts);
         CATEGORIES.put(TL_stars.craftStarGift.constructor, R.string.ProfileGifts);
         CATEGORIES.put(TL_stars.TL_payments_sendStarsForm.constructor, R.string.SensitiveRequestCategoryPayments);
-        CATEGORIES.put(TLRPC.TL_payments_sendPaymentForm.constructor, R.string.SensitiveRequestCategoryPayments);
-        CATEGORIES.put(TLRPC.TL_messages_sendPaidReaction.constructor, R.string.SensitiveRequestCategoryPayments);
+        CATEGORIES.put(org.telegram.tlgen.TLMethod_payments_sendPaymentForm.constructor, R.string.SensitiveRequestCategoryPayments);
+        CATEGORIES.put(org.telegram.tlgen.TLMethod_messages_sendPaidReaction.constructor, R.string.SensitiveRequestCategoryPayments);
         CATEGORIES.put(TL_stars.TL_fulfillStarsSubscription.constructor, R.string.SensitiveRequestCategoryPayments);
         CATEGORIES.put(TL_stars.TL_changeStarsSubscription.constructor, R.string.SensitiveRequestCategoryPayments);
-        CATEGORIES.put(TLRPC.TL_auth_acceptLoginToken.constructor, R.string.SecurityTitle);
-        CATEGORIES.put(TLRPC.TL_auth_exportAuthorization.constructor, R.string.SecurityTitle);
-        CATEGORIES.put(TLRPC.TL_auth_resetAuthorizations.constructor, R.string.SecurityTitle);
+        CATEGORIES.put(org.telegram.tlgen.TLMethod_auth_acceptLoginToken.constructor, R.string.SecurityTitle);
+        CATEGORIES.put(org.telegram.tlgen.TLMethod_auth_exportAuthorization.constructor, R.string.SecurityTitle);
+        CATEGORIES.put(org.telegram.tlgen.TLMethod_auth_resetAuthorizations.constructor, R.string.SecurityTitle);
         CATEGORIES.put(org.telegram.tlgen.TLMethod_account_resetAuthorization.constructor, R.string.SecurityTitle);
         CATEGORIES.put(org.telegram.tlgen.TLMethod_account_resetWebAuthorization.constructor, R.string.SecurityTitle);
         CATEGORIES.put(org.telegram.tlgen.TLMethod_account_resetWebAuthorizations.constructor, R.string.SecurityTitle);
@@ -69,15 +68,15 @@ public final class SensitiveRequestConfirmation {
         CATEGORIES.put(org.telegram.tlgen.TLMethod_account_changePhone.constructor, R.string.SecurityTitle);
         CATEGORIES.put(org.telegram.tlgen.TLMethod_account_updateConnectedBot.constructor, R.string.SecurityTitle);
         CATEGORIES.put(org.telegram.tlgen.TLMethod_account_acceptAuthorization.constructor, R.string.SecurityTitle);
-        CATEGORIES.put(TLRPC.TL_channels_editCreator.constructor, R.string.SensitiveRequestCategoryChatManagement);
-        CATEGORIES.put(TLRPC.TL_channels_editAdmin.constructor, R.string.SensitiveRequestCategoryChatManagement);
-        CATEGORIES.put(TLRPC.TL_channels_deleteChannel.constructor, R.string.SensitiveRequestCategoryChatManagement);
-        CATEGORIES.put(TLRPC.TL_channels_updateUsername.constructor, R.string.SensitiveRequestCategoryChatManagement);
-        CATEGORIES.put(TLRPC.TL_channels_toggleUsername.constructor, R.string.SensitiveRequestCategoryChatManagement);
+        CATEGORIES.put(org.telegram.tlgen.TLMethod_channels_editCreator_layer222.constructor, R.string.SensitiveRequestCategoryChatManagement);
+        CATEGORIES.put(org.telegram.tlgen.TLMethod_channels_editAdmin.constructor, R.string.SensitiveRequestCategoryChatManagement);
+        CATEGORIES.put(org.telegram.tlgen.TLMethod_channels_deleteChannel.constructor, R.string.SensitiveRequestCategoryChatManagement);
+        CATEGORIES.put(org.telegram.tlgen.TLMethod_channels_updateUsername.constructor, R.string.SensitiveRequestCategoryChatManagement);
+        CATEGORIES.put(org.telegram.tlgen.TLMethod_channels_toggleUsername.constructor, R.string.SensitiveRequestCategoryChatManagement);
         CATEGORIES.put(org.telegram.tlgen.TLMethod_account_updateUsername.constructor, R.string.SecurityTitle);
         CATEGORIES.put(org.telegram.tlgen.TLMethod_account_toggleUsername.constructor, R.string.SecurityTitle);
         CATEGORIES.put(org.telegram.tlgen.TLMethod_account_setAuthorizationTTL.constructor, R.string.SecurityTitle);
-        CATEGORIES.put(TLRPC.TL_payments_getStarsRevenueWithdrawalUrl.constructor, R.string.SensitiveRequestCategoryPayments);
+        CATEGORIES.put(org.telegram.tlgen.TLMethod_payments_getStarsRevenueWithdrawalUrl.constructor, R.string.SensitiveRequestCategoryPayments);
         CATEGORIES.put(TL_wallet.sendTransfer.constructor, R.string.WalletTitle);
         CATEGORIES.put(TL_wallet.exportSecretPhrase.constructor, R.string.WalletTitle);
         CATEGORIES.put(TL_wallet.replaceWallet.constructor, R.string.WalletTitle);
@@ -87,19 +86,19 @@ public final class SensitiveRequestConfirmation {
         CATEGORIES.put(TL_wallet.tonConnectSubmitResponse.constructor, R.string.WalletTitle);
         CATEGORIES.put(TLRPC.TL_messages_sendMessage.constructor, R.string.SensitiveRequestCategoryPayments);
         CATEGORIES.put(TLRPC.TL_messages_sendMedia.constructor, R.string.SensitiveRequestCategoryPayments);
-        CATEGORIES.put(TLRPC.TL_messages_forwardMessages.constructor, R.string.SensitiveRequestCategoryPayments);
-        CATEGORIES.put(TLRPC.TL_messages_sendMultiMedia.constructor, R.string.SensitiveRequestCategoryPayments);
-        CATEGORIES.put(TLRPC.TL_messages_sendInlineBotResult.constructor, R.string.SensitiveRequestCategoryPayments);
-        CATEGORIES.put(TLRPC.TL_channels_searchPosts.constructor, R.string.SensitiveRequestCategoryPayments);
+        CATEGORIES.put(org.telegram.tlgen.TLMethod_messages_forwardMessages.constructor, R.string.SensitiveRequestCategoryPayments);
+        CATEGORIES.put(org.telegram.tlgen.TLMethod_messages_sendMultiMedia.constructor, R.string.SensitiveRequestCategoryPayments);
+        CATEGORIES.put(org.telegram.tlgen.TLMethod_messages_sendInlineBotResult.constructor, R.string.SensitiveRequestCategoryPayments);
+        CATEGORIES.put(org.telegram.tlgen.TLMethod_channels_searchPosts.constructor, R.string.SensitiveRequestCategoryPayments);
         CATEGORIES.put(TL_phone.sendGroupCallMessage.constructor, R.string.SensitiveRequestCategoryPayments);
-        CATEGORIES.put(TL_payments.TL_sendStarGiftOffer.constructor, R.string.ProfileGifts);
+        CATEGORIES.put(org.telegram.tlgen.TLMethod_payments_sendStarGiftOffer.constructor, R.string.ProfileGifts);
 
-        MERGEABLE.add(TLRPC.TL_messages_sendPaidReaction.constructor);
+        MERGEABLE.add(org.telegram.tlgen.TLMethod_messages_sendPaidReaction.constructor);
         MERGEABLE.add(TLRPC.TL_messages_sendMessage.constructor);
         MERGEABLE.add(TLRPC.TL_messages_sendMedia.constructor);
-        MERGEABLE.add(TLRPC.TL_messages_sendMultiMedia.constructor);
-        MERGEABLE.add(TLRPC.TL_messages_forwardMessages.constructor);
-        MERGEABLE.add(TLRPC.TL_messages_sendInlineBotResult.constructor);
+        MERGEABLE.add(org.telegram.tlgen.TLMethod_messages_sendMultiMedia.constructor);
+        MERGEABLE.add(org.telegram.tlgen.TLMethod_messages_forwardMessages.constructor);
+        MERGEABLE.add(org.telegram.tlgen.TLMethod_messages_sendInlineBotResult.constructor);
     }
 
     private SensitiveRequestConfirmation() {

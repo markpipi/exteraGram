@@ -686,7 +686,7 @@ public class MessageExportSheet extends BottomSheet implements MessageExportSess
         }
     }
 
-    private void onSent(LongSparseArray<TLRPC.Dialog> dialogs, boolean sticker) {
+    private void onSent(LongSparseArray<org.telegram.tlgen.TLGen_Dialog> dialogs, boolean sticker) {
         dismiss();
         if (dialogs == null || dialogs.size() == 0) {
             return;

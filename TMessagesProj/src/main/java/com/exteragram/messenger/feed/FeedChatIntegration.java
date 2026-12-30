@@ -28,7 +28,6 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Components.BulletinFactory;
 
@@ -346,7 +345,7 @@ public class FeedChatIntegration {
             return;
         }
         for (int i = 0; i < pendingReactionIds.size(); i++) {
-            TLRPC.TL_messages_getMessagesReactions req = new TLRPC.TL_messages_getMessagesReactions();
+            org.telegram.tlgen.TLMethod_messages_getMessagesReactions req = new org.telegram.tlgen.TLMethod_messages_getMessagesReactions();
             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(pendingReactionIds.keyAt(i));
             req.id.addAll(pendingReactionIds.valueAt(i));
             int requestId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
@@ -354,7 +353,7 @@ public class FeedChatIntegration {
                     return;
                 }
                 for (int j = 0; j < updates.updates.size(); j++) {
-                    if (updates.updates.get(j) instanceof TL_update.TL_updateMessageReactions update) {
+                    if (updates.updates.get(j) instanceof org.telegram.tlgen.TLGen_Update_updateMessageReactions update) {
                         update.updateUnreadState = false;
                     }
                 }

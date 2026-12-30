@@ -22916,7 +22916,7 @@ public class ChatActivity extends BaseFragment implements
         }
     }
 
-    private TLRPC.InputPeer getInputPeerForMessageRequest(MessageObject messageObject) {
+    private org.telegram.tlgen.TLGen_InputPeer getInputPeerForMessageRequest(MessageObject messageObject) {
         return FeedMessageUtils.getInputPeerForMessageRequest(getMessagesController(), dialog_id, isFeedSearch(), messageObject);
     }
 
@@ -22959,25 +22959,25 @@ public class ChatActivity extends BaseFragment implements
                 && (channelInfo == null || channelInfo.linked_chat_id == postLinkedChatId);
     }
 
-    private TLRPC.ChatFull getFeedChannelInfo(MessageObject messageObject) {
+    private org.telegram.tlgen.TLGen_ChatFull getFeedChannelInfo(MessageObject messageObject) {
         long channelId = messageObject != null ? -messageObject.getDialogId() : 0;
         if (channelId <= 0) {
             return null;
         }
-        TLRPC.ChatFull channelInfo = getMessagesController().getChatFull(channelId);
+        org.telegram.tlgen.TLGen_ChatFull channelInfo = getMessagesController().getChatFull(channelId);
         if (channelInfo == null && feedRequestedChannelInfo.add(channelId)) {
             getMessagesController().loadFullChat(channelId, classGuid, false);
         }
         return channelInfo;
     }
 
-    private TLRPC.ChatFull getReactionsChatInfo(MessageObject messageObject) {
+    private org.telegram.tlgen.TLGen_ChatFull getReactionsChatInfo(MessageObject messageObject) {
         return isFeedSearch() ? getFeedChannelInfo(messageObject) : chatInfo;
     }
 
     private boolean isReactionAvailable(MessageObject messageObject, String reaction) {
         if (isFeedSearch()) {
-            TLRPC.ChatFull channelInfo = getFeedChannelInfo(messageObject);
+            org.telegram.tlgen.TLGen_ChatFull channelInfo = getFeedChannelInfo(messageObject);
             return channelInfo == null || ChatObject.reactionIsAvailable(channelInfo, reaction);
         }
         if (messageObject.isForwardedChannelPost()) {
@@ -44825,7 +44825,7 @@ public class ChatActivity extends BaseFragment implements
         }
 
         @Override
-        public void didPressUserBadge(ChatMessageCell cell, TLRPC.User user, BadgeDTO badge) {
+        public void didPressUserBadge(ChatMessageCell cell, org.telegram.tlgen.TLGen_User user, BadgeDTO badge) {
             if (cell == null || user == null || badge == null) {
                 return;
             }

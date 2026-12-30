@@ -3748,7 +3748,7 @@ public class MediaDataController extends BaseController {
     private long lastReplyMessageId;
     private long lastDialogId;
     private ReactionsLayoutInBubble.VisibleReaction lastReaction;
-    private TLRPC.MessagesFilter lastSearchFilter;
+    private org.telegram.tlgen.TLGen_MessagesFilter lastSearchFilter;
     private final ChatSearchLocalFilter searchLocalFilter = new ChatSearchLocalFilter(currentAccount);
     private int lastReqId;
     private int lastGuid;

@@ -4245,7 +4245,7 @@ public class EmojiView extends FrameLayout implements
 }
 
     private boolean emojiPackAlertOpened = false;
-    private void openEmojiPackAlert(TLRPC.InputStickerSet set, @Nullable TLRPC.Document previewEmoji) {
+    private void openEmojiPackAlert(org.telegram.tlgen.TLGen_InputStickerSet set, @Nullable TLRPC.Document previewEmoji) {
         if (set == null || emojiPackAlertOpened) {
             return;
         }

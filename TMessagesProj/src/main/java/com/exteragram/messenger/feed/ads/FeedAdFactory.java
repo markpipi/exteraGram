@@ -35,7 +35,7 @@ public final class FeedAdFactory {
         message.id = nextId.getAndDecrement();
         message.date = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
         message.message = ad.bodyText != null ? ad.bodyText.toString() : "";
-        message.peer_id = new TLRPC.TL_peerChannel();
+        message.peer_id = new org.telegram.tlgen.TLGen_Peer_peerChannel();
         message.flags |= 256;
         if (ad.entities != null && !ad.entities.isEmpty()) {
             message.entities = ad.entities;

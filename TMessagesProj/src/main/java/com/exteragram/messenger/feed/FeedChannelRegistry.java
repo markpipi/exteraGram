@@ -114,10 +114,10 @@ public class FeedChannelRegistry implements NotificationCenter.NotificationCente
 
     private void rebuild(boolean notify) {
         MessagesController messagesController = MessagesController.getInstance(currentAccount);
-        LongSparseArray<TLRPC.Dialog> dialogs = messagesController.dialogs_dict;
+        LongSparseArray<org.telegram.tlgen.TLGen_Dialog> dialogs = messagesController.dialogs_dict;
         HashSet<Long> current = new HashSet<>();
         for (int i = 0; i < dialogs.size(); i++) {
-            TLRPC.Dialog dialog = dialogs.valueAt(i);
+            org.telegram.tlgen.TLGen_Dialog dialog = dialogs.valueAt(i);
             if (dialog == null || !DialogObject.isChatDialog(dialog.id)) {
                 continue;
             }

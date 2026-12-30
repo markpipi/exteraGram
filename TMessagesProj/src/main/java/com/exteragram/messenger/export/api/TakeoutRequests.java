@@ -94,7 +94,7 @@ public final class TakeoutRequests {
 
         @Override
         public TLObject deserializeResponse(InputSerializedData stream, int constructor, boolean exception) {
-            return TLRPC.Bool.TLdeserialize(stream, constructor, exception);
+            return org.telegram.tgnet.TLEnumObject.TLdeserialize(stream, constructor, exception, org.telegram.tlgen.TLGen_Bool::TLdeserialize);
         }
 
         @Override
@@ -127,7 +127,7 @@ public final class TakeoutRequests {
     public static class TL_invokeWithMessagesRange extends TLObject {
         public static final int constructor = 0x365275f2;
 
-        public TLRPC.TL_messageRange range;
+        public org.telegram.tlgen.TLGen_MessageRange range;
         public TLObject query;
 
         @Override
@@ -148,7 +148,7 @@ public final class TakeoutRequests {
 
         @Override
         public TLObject deserializeResponse(InputSerializedData stream, int constructor, boolean exception) {
-            return Vector.TLDeserialize(stream, constructor, exception, TLRPC.TL_messageRange::TLdeserialize);
+            return Vector.TLDeserialize(stream, constructor, exception, org.telegram.tlgen.TLGen_MessageRange::TLdeserialize);
         }
 
         @Override
@@ -164,7 +164,7 @@ public final class TakeoutRequests {
 
         @Override
         public TLObject deserializeResponse(InputSerializedData stream, int constructor, boolean exception) {
-            return TLRPC.messages_Chats.TLdeserialize(stream, constructor, exception);
+            return org.telegram.tlgen.TLGen_messages_Chats.TLdeserialize(stream, constructor, exception);
         }
 
         @Override
@@ -224,7 +224,7 @@ public final class TakeoutRequests {
         }
     }
 
-    public static class TL_inputTakeoutFileLocation extends TLRPC.InputFileLocation {
+    public static class TL_inputTakeoutFileLocation extends org.telegram.tlgen.TLGen_InputFileLocation {
         public static final int constructor = 0x29be5899;
 
         @Override

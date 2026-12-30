@@ -26,7 +26,7 @@ public final class ExportData {
 
     public static class FileLocation {
         public int dcId;
-        public TLRPC.InputFileLocation data;
+        public org.telegram.tlgen.TLGen_InputFileLocation data;
     }
 
     public static class File {
@@ -313,7 +313,7 @@ public final class ExportData {
         public ArrayList<Reaction> reactions = new ArrayList<>();
         public ArrayList<ArrayList<InlineButton>> inlineButtonRows = new ArrayList<>();
         public Media media = new Media();
-        public TLRPC.MessageAction action;
+        public org.telegram.tlgen.TLGen_MessageAction action;
         public Photo actionPhoto;
 
         public File file() {
@@ -352,7 +352,7 @@ public final class ExportData {
         public boolean isSelf;
         public boolean isReplies;
         public boolean isVerifyCodes;
-        public TLRPC.InputUser input = new TLRPC.TL_inputUserEmpty();
+        public org.telegram.tlgen.TLGen_InputUser input = new org.telegram.tlgen.TLGen_InputUser_inputUserEmpty();
 
         public String name() {
             return info.name();
@@ -373,8 +373,8 @@ public final class ExportData {
         public boolean isMonoforumOfPublicBroadcast;
         public boolean hasMonoforumAdminRights;
         public long monoforumLinkId;
-        public org.telegram.tlgen.TLGen_InputPeer input = new TLRPC.TL_inputPeerEmpty();
-        public org.telegram.tlgen.TLGen_InputPeer monoforumBroadcastInput = new TLRPC.TL_inputPeerEmpty();
+        public org.telegram.tlgen.TLGen_InputPeer input = new org.telegram.tlgen.TLGen_InputPeer_inputPeerEmpty();
+        public org.telegram.tlgen.TLGen_InputPeer monoforumBroadcastInput = new org.telegram.tlgen.TLGen_InputPeer_inputPeerEmpty();
     }
 
     public static class Peer {
@@ -409,13 +409,13 @@ public final class ExportData {
 
         public org.telegram.tlgen.TLGen_InputPeer input() {
             if (user != null) {
-                if (user.input instanceof TLRPC.TL_inputUser inputUser) {
-                    TLRPC.TL_inputPeerUser peer = new TLRPC.TL_inputPeerUser();
+                if (user.input instanceof org.telegram.tlgen.TLGen_InputUser_inputUser inputUser) {
+                    org.telegram.tlgen.TLGen_InputPeer_inputPeerUser peer = new org.telegram.tlgen.TLGen_InputPeer_inputPeerUser();
                     peer.user_id = inputUser.user_id;
                     peer.access_hash = inputUser.access_hash;
                     return peer;
                 }
-                return new TLRPC.TL_inputPeerEmpty();
+                return new org.telegram.tlgen.TLGen_InputPeer_inputPeerEmpty();
             }
             return chat.input;
         }
@@ -430,15 +430,15 @@ public final class ExportData {
         public Type type = Type.Unknown;
         public String name = "";
         public String lastName = "";
-        public org.telegram.tlgen.TLGen_InputPeer input = new TLRPC.TL_inputPeerEmpty();
+        public org.telegram.tlgen.TLGen_InputPeer input = new org.telegram.tlgen.TLGen_InputPeer_inputPeerEmpty();
         public int topMessageId;
         public int topMessageDate;
         public long peerId;
         public int colorIndex;
-        public org.telegram.tlgen.TLGen_InputPeer migratedFromInput = new TLRPC.TL_inputPeerEmpty();
+        public org.telegram.tlgen.TLGen_InputPeer migratedFromInput = new org.telegram.tlgen.TLGen_InputPeer_inputPeerEmpty();
         public long migratedToChannelId;
         public boolean isMonoforum;
-        public org.telegram.tlgen.TLGen_InputPeer monoforumBroadcastInput = new TLRPC.TL_inputPeerEmpty();
+        public org.telegram.tlgen.TLGen_InputPeer monoforumBroadcastInput = new org.telegram.tlgen.TLGen_InputPeer_inputPeerEmpty();
 
         public ArrayList<Integer> splits = new ArrayList<>();
         public ArrayList<Integer> messagesCountPerSplit = new ArrayList<>();
@@ -529,7 +529,7 @@ public final class ExportData {
     }
 
     public static class SessionsList {
-        public ArrayList<TLRPC.TL_authorization> list = new ArrayList<>();
+        public ArrayList<org.telegram.tlgen.TLGen_Authorization> list = new ArrayList<>();
         public ArrayList<WebSession> webList = new ArrayList<>();
     }
 

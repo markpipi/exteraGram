@@ -74,14 +74,14 @@ public class UpdaterUtils {
     @SuppressLint("StaticFieldLeak")
     private static AlertDialog dialog;
 
-    public static void getAppUpdate(Utilities.Callback2<TLRPC.TL_help_appUpdate, TLRPC.TL_error> callback) {
+    public static void getAppUpdate(Utilities.Callback2<org.telegram.tlgen.TLGen_help_AppUpdate_appUpdate, TLRPC.TL_error> callback) {
         RemoteUtils.getMessages((res, err) -> {
             if (err != null || res == null) {
                 callback.run(null, err);
                 return;
             }
 
-            TLRPC.TL_help_appUpdate update = parseUpdateResponse(res);
+            org.telegram.tlgen.TLGen_help_AppUpdate_appUpdate update = parseUpdateResponse(res);
 
             if (update.id > 0) {
                 callback.run(update, null);
@@ -93,8 +93,8 @@ public class UpdaterUtils {
         });
     }
 
-    private static TLRPC.TL_help_appUpdate parseUpdateResponse(TLRPC.messages_Messages res) {
-        TLRPC.TL_help_appUpdate update = new TLRPC.TL_help_appUpdate();
+    private static org.telegram.tlgen.TLGen_help_AppUpdate_appUpdate parseUpdateResponse(org.telegram.tlgen.TLGen_messages_Messages res) {
+        org.telegram.tlgen.TLGen_help_AppUpdate_appUpdate update = new org.telegram.tlgen.TLGen_help_AppUpdate_appUpdate();
 
         int documentId = -1, stickerId = -1, textId = -1;
 

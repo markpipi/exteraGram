@@ -544,7 +544,7 @@ public class TranslatorUtils {
 
     public static void translateWithDefault(CharSequence text, org.telegram.tlgen.TLGen_InputPeer peer, int msgId, String toLang, ArrayList<TLRPC.MessageEntity> entities, TranslateCallback callback) {
         String resolvedToLang = getResolvedTargetLanguageCode(toLang);
-        TLRPC.TL_messages_translateText req = new TLRPC.TL_messages_translateText();
+        org.telegram.tlgen.TLMethod_messages_translateText req = new org.telegram.tlgen.TLMethod_messages_translateText();
         TLRPC.TL_textWithEntities textWithEntities = new TLRPC.TL_textWithEntities();
         textWithEntities.text = text == null ? "" : text.toString();
         if (entities != null) {
@@ -570,7 +570,7 @@ public class TranslatorUtils {
         int reqId = ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (res, err) -> {
             if (err != null && "TRANSLATIONS_DISABLED_ALT".equalsIgnoreCase(err.text)) {
                 GoogleTranslator.getInstance().translate(textWithEntities.text, "auto", resolvedToLang, entities, callback);
-            } else if (res instanceof TLRPC.TL_messages_translateResult tr &&
+            } else if (res instanceof org.telegram.tlgen.TLGen_messages_TranslatedText tr &&
                     !tr.result.isEmpty() &&
                     tr.result.get(0) != null &&
                     tr.result.get(0).text != null

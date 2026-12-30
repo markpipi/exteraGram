@@ -37,7 +37,7 @@ public class PeerSettingsPrefs {
             "dialog_bar_chat_with_channel"
     };
 
-    public static void putBar(SharedPreferences.Editor editor, long dialogId, TLRPC.PeerSettings settings) {
+    public static void putBar(SharedPreferences.Editor editor, long dialogId, org.telegram.tlgen.TLGen_PeerSettings settings) {
         editor.putBoolean("dialog_bar_report" + dialogId, settings.report_spam);
         putFlag(editor, "dialog_bar_share" + dialogId, settings.share_contact);
         putFlag(editor, "dialog_bar_add" + dialogId, settings.add_contact);

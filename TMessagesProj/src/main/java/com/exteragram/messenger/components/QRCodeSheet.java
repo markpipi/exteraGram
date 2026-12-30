@@ -244,7 +244,7 @@ public class QRCodeSheet extends BottomSheet {
                         code = code.replaceAll("/", "_");
                         code = code.replaceAll("\\+", "-");
                         byte[] token = Base64.decode(code, Base64.URL_SAFE);
-                        TLRPC.TL_auth_acceptLoginToken req = new TLRPC.TL_auth_acceptLoginToken();
+                        org.telegram.tlgen.TLMethod_auth_acceptLoginToken req = new org.telegram.tlgen.TLMethod_auth_acceptLoginToken();
                         req.token = token;
                         ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) -> dismiss());
                     } catch (Exception e) {

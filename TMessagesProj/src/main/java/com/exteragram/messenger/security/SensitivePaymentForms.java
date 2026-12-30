@@ -48,10 +48,10 @@ public final class SensitivePaymentForms {
     }
 
     public static synchronized Request capture(int account, TLObject object, NativeByteBuffer buffer) {
-        if (!(object instanceof TLRPC.TL_payments_getPaymentForm)) {
+        if (!(object instanceof org.telegram.tlgen.TLMethod_payments_getPaymentForm)) {
             return null;
         }
-        TLRPC.InputInvoice invoice = ((TLRPC.TL_payments_getPaymentForm) object).invoice;
+        org.telegram.tlgen.TLGen_InputInvoice invoice = ((org.telegram.tlgen.TLMethod_payments_getPaymentForm) object).invoice;
         if (invoice == null) {
             return null;
         }
@@ -85,16 +85,16 @@ public final class SensitivePaymentForms {
     }
 
     public static synchronized void remember(int account, Request request, TLObject response) {
-        if (request == null || request.generation != generations[account] || request.userId != UserConfig.getInstance(account).getClientUserId() || !(response instanceof TLRPC.PaymentForm)) {
+        if (request == null || request.generation != generations[account] || request.userId != UserConfig.getInstance(account).getClientUserId() || !(response instanceof org.telegram.tlgen.TLGen_payments_PaymentForm)) {
             return;
         }
-        TLRPC.PaymentForm form = (TLRPC.PaymentForm) response;
-        if (!(form instanceof TLRPC.TL_payments_paymentFormStarGift || form instanceof TLRPC.TL_payments_paymentFormStars) || form.invoice == null || form.invoice.prices == null || form.invoice.prices.isEmpty()) {
+        org.telegram.tlgen.TLGen_payments_PaymentForm form = (org.telegram.tlgen.TLGen_payments_PaymentForm) response;
+        if (!(form instanceof org.telegram.tlgen.TLGen_payments_PaymentForm_paymentFormStarGift || form instanceof org.telegram.tlgen.TLGen_payments_PaymentForm_paymentFormStars) || form.invoice == null || form.invoice.prices == null || form.invoice.prices.isEmpty()) {
             return;
         }
         long amount = 0;
         try {
-            for (TLRPC.TL_labeledPrice price : form.invoice.prices) {
+            for (org.telegram.tlgen.TLGen_LabeledPrice price : form.invoice.prices) {
                 if (price == null) {
                     return;
                 }

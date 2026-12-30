@@ -444,12 +444,12 @@ public final class MessageExportDocument {
     }
 
     private static boolean isChannelRepost(MessageObject message) {
-        return message.getFromChatId() <= 0 && message.messageOwner.fwd_from != null && message.messageOwner.fwd_from.saved_from_peer instanceof TLRPC.TL_peerChannel;
+        return message.getFromChatId() <= 0 && message.messageOwner.fwd_from != null && message.messageOwner.fwd_from.saved_from_peer instanceof org.telegram.tlgen.TLGen_Peer_peerChannel;
     }
 
     private static boolean sameImportedSender(MessageObject prev, MessageObject next) {
-        TLRPC.MessageFwdHeader a = prev.messageOwner.fwd_from;
-        TLRPC.MessageFwdHeader b = next.messageOwner.fwd_from;
+        org.telegram.tlgen.TLGen_MessageFwdHeader a = prev.messageOwner.fwd_from;
+        org.telegram.tlgen.TLGen_MessageFwdHeader b = next.messageOwner.fwd_from;
         if (Math.abs(a.date - b.date) > 5 * 60) {
             return false;
         }

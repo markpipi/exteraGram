@@ -260,7 +260,7 @@ public class JsonWriter extends AbstractWriter {
         block.append(pushNesting(JsonContext.OBJECT));
         block.append(prepareObjectItemStart("about")).append(JsonContext.serializeString(ExportEnvironment.ABOUT_SESSIONS));
         block.append(prepareObjectItemStart("list")).append(pushNesting(JsonContext.ARRAY));
-        for (TLRPC.TL_authorization session : data.list) {
+        for (org.telegram.tlgen.TLGen_Authorization session : data.list) {
             block.append(prepareArrayItemStart()).append(context.serializeObject(
                     new JsonContext.Item("last_active", JsonContext.serializeDate(session.date_active)),
                     new JsonContext.Item("last_active_unixtime", JsonContext.serializeDateRaw(session.date_active)),

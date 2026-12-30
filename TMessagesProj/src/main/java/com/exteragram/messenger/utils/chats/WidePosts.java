@@ -77,7 +77,7 @@ public final class WidePosts {
             return;
         }
         TLRPC.Message message = messageObject.messageOwner;
-        TLRPC.MessageFwdHeader fwdFrom = message.fwd_from;
+        org.telegram.tlgen.TLGen_MessageFwdHeader fwdFrom = message.fwd_from;
         long senderChannelId = message.from_id != null ? message.from_id.channel_id : 0;
         long destinationChannelId = message.peer_id != null ? message.peer_id.channel_id : 0;
         long savedFromChannelId = fwdFrom != null && fwdFrom.saved_from_peer != null
@@ -632,7 +632,7 @@ public final class WidePosts {
         }
 
         public int load(int messageId, BooleanSupplier cancelled) {
-            TLRPC.TL_channels_getMessages req = new TLRPC.TL_channels_getMessages();
+            org.telegram.tlgen.TLMethod_channels_getMessages req = new org.telegram.tlgen.TLMethod_channels_getMessages();
             req.channel = MessagesController.getInputChannel(channel);
             req.id.add(messageId);
             return ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) ->
@@ -640,8 +640,8 @@ public final class WidePosts {
                         if (cancelled != null && cancelled.getAsBoolean()) {
                             return;
                         }
-                        if (response instanceof TLRPC.messages_Messages) {
-                            TLRPC.messages_Messages res = (TLRPC.messages_Messages) response;
+                        if (response instanceof org.telegram.tlgen.TLGen_messages_Messages) {
+                            org.telegram.tlgen.TLGen_messages_Messages res = (org.telegram.tlgen.TLGen_messages_Messages) response;
                             MessagesController.getInstance(currentAccount).putUsers(res.users, false);
                             MessagesController.getInstance(currentAccount).putChats(res.chats, false);
                             for (int a = 0, N = res.messages.size(); a < N; a++) {

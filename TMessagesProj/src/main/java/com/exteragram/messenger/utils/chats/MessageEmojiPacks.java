@@ -26,12 +26,12 @@ public final class MessageEmojiPacks {
     private MessageEmojiPacks() {
     }
 
-    public static ArrayList<TLRPC.InputStickerSet> collect(int currentAccount, MessageObject message) {
-        final ArrayList<TLRPC.InputStickerSet> sets = new ArrayList<>();
+    public static ArrayList<org.telegram.tlgen.TLGen_InputStickerSet> collect(int currentAccount, MessageObject message) {
+        final ArrayList<org.telegram.tlgen.TLGen_InputStickerSet> sets = new ArrayList<>();
         if (message == null || message.messageOwner == null) {
             return sets;
         }
-        final TLRPC.TL_messageReactions reactions = message.messageOwner.reactions;
+        final org.telegram.tlgen.TLGen_MessageReactions_messageReactions reactions = message.messageOwner.reactions;
         if (reactions != null) {
             for (TLRPC.ReactionCount count : reactions.results) {
                 if (count.reaction instanceof TLRPC.TL_reactionCustomEmoji) {
@@ -51,17 +51,17 @@ public final class MessageEmojiPacks {
         return sets;
     }
 
-    public static void addAll(ArrayList<TLRPC.InputStickerSet> target, ArrayList<TLRPC.InputStickerSet> sets) {
-        for (TLRPC.InputStickerSet set : sets) {
+    public static void addAll(ArrayList<org.telegram.tlgen.TLGen_InputStickerSet> target, ArrayList<org.telegram.tlgen.TLGen_InputStickerSet> sets) {
+        for (org.telegram.tlgen.TLGen_InputStickerSet set : sets) {
             add(target, set);
         }
     }
 
-    private static void add(ArrayList<TLRPC.InputStickerSet> target, TLRPC.InputStickerSet set) {
+    private static void add(ArrayList<org.telegram.tlgen.TLGen_InputStickerSet> target, org.telegram.tlgen.TLGen_InputStickerSet set) {
         if (set == null) {
             return;
         }
-        for (TLRPC.InputStickerSet existing : target) {
+        for (org.telegram.tlgen.TLGen_InputStickerSet existing : target) {
             if (existing.id == set.id) {
                 return;
             }

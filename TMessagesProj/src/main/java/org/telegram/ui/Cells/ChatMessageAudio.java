@@ -282,10 +282,7 @@ class ChatMessageAudio {
         }
     }
 
-    void drawTranscribeButton(Canvas canvas, float transcribeAlpha, float playingRoundAlpha, int seekBarX) {
-        canvas.save();
-        int backgroundWidth = Math.min(cell.getVoiceRowBackgroundWidth(seekBarX), cell.getCurrentBackgroundRight() - cell.getCurrentBackgroundLeft() + dp(cell.pinnedBottom ? 6 : 0));
-        int seekBarWidth = backgroundWidth - dp(92 + (cell.hasLinkPreview ? 10 : 0) + 36);
+    TranscribeButton ensureTranscribeButton() {
         if (cell.transcribeButton == null) {
             cell.transcribeButton = new TranscribeButton(cell, cell.seekBarWaveform) {
                 @Override

@@ -56,10 +56,10 @@ final class ProfileColorDebugMedia {
         message.date = (int) (System.currentTimeMillis() / 1000) - index * 86400 * 4 - 3600;
         message.dialog_id = dialogId;
         if (dialogId > 0) {
-            message.peer_id = new TLRPC.TL_peerUser();
+            message.peer_id = new org.telegram.tlgen.TLGen_Peer_peerUser();
             message.peer_id.user_id = dialogId;
         } else {
-            message.peer_id = new TLRPC.TL_peerChannel();
+            message.peer_id = new org.telegram.tlgen.TLGen_Peer_peerChannel();
             message.peer_id.channel_id = -dialogId;
         }
         message.from_id = message.peer_id;
@@ -92,7 +92,7 @@ final class ProfileColorDebugMedia {
                 entity.offset = "Worth reading: ".length();
                 entity.length = url.length();
                 message.entities.add(entity);
-                final TLRPC.TL_webPage page = new TLRPC.TL_webPage();
+                final org.telegram.tlgen.TLGen_WebPage_webPage page = new org.telegram.tlgen.TLGen_WebPage_webPage();
                 page.id = message.id;
                 page.url = url;
                 page.display_url = url.replace("https://", "");

@@ -234,12 +234,12 @@ public final class FeedMessageUtils {
         if (!ChatObject.isChannel(channel)) {
             return;
         }
-        TLRPC.TL_channels_exportMessageLink req = new TLRPC.TL_channels_exportMessageLink();
+        org.telegram.tlgen.TLMethod_channels_exportMessageLink req = new org.telegram.tlgen.TLMethod_channels_exportMessageLink();
         req.id = messageObject.getRealId();
         req.channel = MessagesController.getInputChannel(channel);
         fragment.getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (response instanceof TLRPC.TL_exportedMessageLink) {
-                String link = ((TLRPC.TL_exportedMessageLink) response).link;
+            if (response instanceof org.telegram.tlgen.TLGen_ExportedMessageLink) {
+                String link = ((org.telegram.tlgen.TLGen_ExportedMessageLink) response).link;
                 if (AndroidUtilities.addToClipboard(link) && BulletinFactory.canShowBulletin(fragment)) {
                     BulletinFactory.of(fragment).createCopyLinkBulletin(link.contains("/c/")).show();
                 }

@@ -8946,12 +8946,12 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         });
     }
 
-    private TLRPC.Dialog getDialogForMultiselect(int position, DialogsAdapter adapter) {
+    private org.telegram.tlgen.TLGen_Dialog getDialogForMultiselect(int position, DialogsAdapter adapter) {
         Object item = adapter.getItem(position);
-        if (!(item instanceof TLRPC.Dialog) || item instanceof TLRPC.TL_dialogFolder) {
+        if (!(item instanceof org.telegram.tlgen.TLGen_Dialog) || item instanceof TLRPC.TL_dialogFolder) {
             return null;
         }
-        return (TLRPC.Dialog) item;
+        return (org.telegram.tlgen.TLGen_Dialog) item;
     }
 
     private void onArchiveLongPress(View view) {
@@ -15053,71 +15053,6 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         btn.addView(textView, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f, Gravity.CENTER_VERTICAL, 13, 0, 14, 0));
 
         return btn;
-    }
-
-    private boolean openAccountSelector(View view) {
-        final ArrayList<Integer> accountNumbers = new ArrayList<>();
-
-        accountNumbers.clear();
-        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-            if (UserConfig.getInstance(a).isClientActivated()) {
-                accountNumbers.add(a);
-            }
-        }
-        Collections.sort(accountNumbers, (o1, o2) -> {
-            long l1 = UserConfig.getInstance(o1).loginTime;
-            long l2 = UserConfig.getInstance(o2).loginTime;
-            if (l1 > l2) {
-                return 1;
-            } else if (l1 < l2) {
-                return -1;
-            }
-            return 0;
-        });
-
-        ItemOptions o = ItemOptions.makeOptions(this, view);
-        if (accountNumbers.size() > 0) {
-            if (o.getItemsCount() > 0) o.addGap();
-            for (int acc : accountNumbers) {
-                final int account = acc;
-                final View btn = accountView(acc, currentAccount == acc);
-                btn.setOnClickListener(v -> {
-                    if (currentAccount == account) return;
-                    o.dismiss();
-
-                    if (getParentActivity() == null) return;
-                    final DialogsActivityDelegate oldDelegate = delegate;
-                    final LaunchActivity launchActivity = (LaunchActivity) getParentActivity();
-                    final ArrayList<MediaController.PhotoEntry> carryEntries = sharedMediaEntries;
-                    final String carryLink = sharedLink;
-                    final CharSequence carrySeed = sharedTextSeed;
-                    final CharSequence carryCaption = commentView != null ? commentView.getFieldText() : null;
-                    launchActivity.switchToAccount(account, true);
-
-                    final DialogsActivity dialogsActivity = new DialogsActivity(arguments);
-                    dialogsActivity.setDelegate(oldDelegate);
-                    if (carryEntries != null && !carryEntries.isEmpty()) {
-                        dialogsActivity.setSharedMedia(carryEntries, carryCaption);
-                    } else if (carryLink != null) {
-                        dialogsActivity.setSharedLink(carryLink, carryCaption);
-                    } else if (carrySeed != null) {
-                        dialogsActivity.setSharedText(carrySeed, carryCaption);
-                    }
-                    launchActivity.presentFragment(dialogsActivity, false, true);
-                });
-                o.addView(btn, LayoutHelper.createLinear(230, 48));
-            }
-        }
-
-        final ShapeDrawable bg = Theme.createRoundRectDrawable(dp(24), getThemedColor(Theme.key_windowBackgroundWhite));
-        bg.getPaint().setShadowLayer(dp(6), 0, dp(1), Theme.multAlpha(0xFF000000, 0.15f));
-        o.setViewAdditionalOffsets(-dp(4), -dp(4), -dp(4), -dp(4));
-        o.setScrimViewBackground(bg);
-        o.translate(0, -dp(4));
-        o.setGravity(Gravity.RIGHT);
-        o.show();
-
-        return true;
     }
 
 

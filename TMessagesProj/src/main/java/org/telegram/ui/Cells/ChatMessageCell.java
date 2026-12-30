@@ -1560,7 +1560,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     boolean widePostsEmbeddedProfileAvatar;
     private boolean widePostsEmbeddedProfileResolved;
     private boolean widePostsExternalAvatarSuppressed;
-    TLRPC.Chat feedDisplayChannel;
+    org.telegram.tlgen.TLGen_Chat feedDisplayChannel;
     private MessageObject messageObjectToSet;
     private MessageObject.GroupedMessages groupedMessagesToSet;
     private boolean topNearToSet;
@@ -2449,7 +2449,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         return false;
     }
 
-    TLRPC.User getWidePostsProfileUser() {
+    org.telegram.tlgen.TLGen_User getWidePostsProfileUser() {
         long dialogId = getWidePostsProfileDialogId();
         if (dialogId > 0) {
             return MessagesController.getInstance(currentAccount).getUser(dialogId);
@@ -2457,7 +2457,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         return dialogId == 0 && widePostsEmbeddedProfileAvatar ? currentUser : null;
     }
 
-    TLRPC.Chat getWidePostsProfileChat() {
+    org.telegram.tlgen.TLGen_Chat getWidePostsProfileChat() {
         long dialogId = getWidePostsProfileDialogId();
         if (dialogId < 0) {
             return MessagesController.getInstance(currentAccount).getChat(-dialogId);
@@ -19545,19 +19545,19 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         return forwardedName == null ? null : AndroidUtilities.removeDiacritics(forwardedName);
     }
 
-    private CharSequence getReplyForwardedPeerName(TLRPC.Peer peer) {
-        if (peer instanceof TLRPC.TL_peerUser) {
-            TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(peer.user_id);
+    private CharSequence getReplyForwardedPeerName(org.telegram.tlgen.TLGen_Peer peer) {
+        if (peer instanceof org.telegram.tlgen.TLGen_Peer_peerUser) {
+            org.telegram.tlgen.TLGen_User user = MessagesController.getInstance(currentAccount).getUser(peer.user_id);
             if (user != null) {
                 return AndroidUtilities.removeDiacritics(UserObject.getUserName(user));
             }
-        } else if (peer instanceof TLRPC.TL_peerChannel) {
-            TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(peer.channel_id);
+        } else if (peer instanceof org.telegram.tlgen.TLGen_Peer_peerChannel) {
+            org.telegram.tlgen.TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(peer.channel_id);
             if (chat != null) {
                 return AndroidUtilities.removeDiacritics(chat.title);
             }
-        } else if (peer instanceof TLRPC.TL_peerChat) {
-            TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(peer.chat_id);
+        } else if (peer instanceof org.telegram.tlgen.TLGen_Peer_peerChat) {
+            org.telegram.tlgen.TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(peer.chat_id);
             if (chat != null) {
                 return AndroidUtilities.removeDiacritics(chat.title);
             }
@@ -19711,9 +19711,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         }
     }
 
-    private TLRPC.User getOnlineStatusUser() {
+    private org.telegram.tlgen.TLGen_User getOnlineStatusUser() {
         if (widePostsEmbeddedProfileAvatar) {
-            TLRPC.User profileUser = getWidePostsProfileUser();
+            org.telegram.tlgen.TLGen_User profileUser = getWidePostsProfileUser();
             return profileUser != null || hasWidePostsProfilePeer() ? profileUser : currentUser;
         }
         if (feedDisplayChannel != null) {
@@ -19731,7 +19731,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         return null;
     }
 
-    protected boolean isUserOnline(TLRPC.User user) {
+    protected boolean isUserOnline(org.telegram.tlgen.TLGen_User user) {
         if (user == null || user.self || user.bot || MessagesController.isSupportUser(user)) {
             return false;
         }

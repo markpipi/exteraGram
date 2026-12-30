@@ -110,13 +110,13 @@ public class ChatUtils {
         return channelIcon;
     }
 
-    public static boolean hasRestrictionReason(ArrayList<TLRPC.RestrictionReason> reasons, String reasonKey) {
+    public static boolean hasRestrictionReason(ArrayList<org.telegram.tlgen.TLGen_RestrictionReason> reasons, String reasonKey) {
         if (reasons == null || TextUtils.isEmpty(reasonKey)) {
             return false;
         }
 
         for (int i = 0; i < reasons.size(); ++i) {
-            TLRPC.RestrictionReason reason = reasons.get(i);
+            org.telegram.tlgen.TLGen_RestrictionReason reason = reasons.get(i);
             if (reason != null && reasonKey.equals(reason.reason)) {
                 return true;
             }
@@ -164,7 +164,7 @@ public class ChatUtils {
         return changed;
     }
 
-    private static boolean reactionsChanged(TLRPC.MessageReactions oldReactions, TLRPC.MessageReactions newReactions) {
+    private static boolean reactionsChanged(org.telegram.tlgen.TLGen_MessageReactions oldReactions, org.telegram.tlgen.TLGen_MessageReactions newReactions) {
         if (oldReactions == newReactions) {
             return false;
         }
@@ -298,7 +298,7 @@ public class ChatUtils {
             messageTextToTranslate = getMessageCaption(selectedObject, selectedObjectGroup);
             if (messageTextToTranslate == null && selectedObject.isPoll()) {
                 try {
-                    TLRPC.Poll poll = ((TLRPC.TL_messageMediaPoll) selectedObject.messageOwner.media).poll;
+                    org.telegram.tlgen.TLGen_Poll poll = ((TLRPC.TL_messageMediaPoll) selectedObject.messageOwner.media).poll;
                     StringBuilder pollText;
                     pollText = new StringBuilder(poll.question.text).append("\n");
                     for (TLRPC.PollAnswer answer : poll.answers)
@@ -444,15 +444,15 @@ public class ChatUtils {
         return 0;
     }
 
-    public TLRPC.InputStickerSet getSetFrom(MessageObject messageObject, org.telegram.tlgen.TLGen_User currentUser) {
+    public org.telegram.tlgen.TLGen_InputStickerSet getSetFrom(MessageObject messageObject, org.telegram.tlgen.TLGen_User currentUser) {
         return AnimatedEmojiDrawable.findStickerSet(selectedAccount, getEmojiIdFrom(messageObject, currentUser));
     }
 
-    public TLRPC.InputStickerSet getSetFrom(org.telegram.tlgen.TLGen_User user) {
+    public org.telegram.tlgen.TLGen_InputStickerSet getSetFrom(org.telegram.tlgen.TLGen_User user) {
         return AnimatedEmojiDrawable.findStickerSet(selectedAccount, UserObject.getProfileEmojiId(user));
     }
 
-    public TLRPC.InputStickerSet getSetFrom(org.telegram.tlgen.TLGen_Chat chat) {
+    public org.telegram.tlgen.TLGen_InputStickerSet getSetFrom(org.telegram.tlgen.TLGen_Chat chat) {
         return AnimatedEmojiDrawable.findStickerSet(selectedAccount, ChatObject.getProfileEmojiId(chat));
     }
 
@@ -536,7 +536,7 @@ public class ChatUtils {
     }
 
     public void refreshStickerSet(TLRPC.StickerSet set, Utilities.Callback<TLRPC.TL_messages_stickerSet> callback) {
-        final TLRPC.TL_messages_getStickerSet req = new TLRPC.TL_messages_getStickerSet();
+        final org.telegram.tlgen.TLMethod_messages_getStickerSet req = new org.telegram.tlgen.TLMethod_messages_getStickerSet();
         req.stickerset = MediaDataController.getInputStickerSet(set);
         getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
             if (response instanceof TLRPC.TL_messages_stickerSet stickerSet) {
@@ -567,9 +567,9 @@ public class ChatUtils {
         }
     }
 
-    private void processBotResponse(TLRPC.messages_BotResults res, Utilities.Callback<String> callback) {
+    private void processBotResponse(org.telegram.tlgen.TLGen_messages_BotResults res, Utilities.Callback<String> callback) {
         if (res != null && !res.results.isEmpty()) {
-            TLRPC.BotInlineResult result = res.results.get(0);
+            org.telegram.tlgen.TLGen_BotInlineResult result = res.results.get(0);
             if (result.send_message != null && result.send_message.message != null) {
                 callback.run(result.send_message.message);
                 return;
@@ -578,11 +578,11 @@ public class ChatUtils {
         callback.run(null);
     }
 
-    public Runnable sendInlineBotRequest(org.telegram.tlgen.TLGen_User bot, String query, boolean cache, Utilities.Callback<TLRPC.messages_BotResults> callback) {
+    public Runnable sendInlineBotRequest(org.telegram.tlgen.TLGen_User bot, String query, boolean cache, Utilities.Callback<org.telegram.tlgen.TLGen_messages_BotResults> callback) {
         return sendInlineBotRequest(bot, query, cache, callback, null);
     }
 
-    public Runnable sendInlineBotRequest(org.telegram.tlgen.TLGen_User bot, String query, boolean cache, Utilities.Callback<TLRPC.messages_BotResults> callback, Utilities.Callback<Runnable> setCancelRequest) {
+    public Runnable sendInlineBotRequest(org.telegram.tlgen.TLGen_User bot, String query, boolean cache, Utilities.Callback<org.telegram.tlgen.TLGen_messages_BotResults> callback, Utilities.Callback<Runnable> setCancelRequest) {
         if (bot == null) {
             callback.run(null);
             return null;
@@ -590,7 +590,7 @@ public class ChatUtils {
 
         String key = "bot_inline_query_" + bot.id + "_" + query;
         RequestDelegate requestDelegate = (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (cache && (!(response instanceof TLRPC.messages_BotResults) || ((TLRPC.messages_BotResults) response).results.isEmpty())) {
+            if (cache && (!(response instanceof org.telegram.tlgen.TLGen_messages_BotResults) || ((org.telegram.tlgen.TLGen_messages_BotResults) response).results.isEmpty())) {
                 Runnable cancelRequest = sendInlineBotRequest(bot, query, false, callback);
                 if (setCancelRequest != null) {
                     setCancelRequest.run(cancelRequest);
@@ -598,7 +598,7 @@ public class ChatUtils {
                 return;
             }
 
-            if (response instanceof TLRPC.messages_BotResults res) {
+            if (response instanceof org.telegram.tlgen.TLGen_messages_BotResults res) {
                 if (!cache && res.cache_time != 0) {
                     getMessageStorage().saveBotCache(key, res);
                 }
@@ -612,11 +612,11 @@ public class ChatUtils {
             getMessageStorage().getBotCache(key, requestDelegate);
             return null;
         } else {
-            TLRPC.TL_messages_getInlineBotResults req = new TLRPC.TL_messages_getInlineBotResults();
+            org.telegram.tlgen.TLMethod_messages_getInlineBotResults req = new org.telegram.tlgen.TLMethod_messages_getInlineBotResults();
             req.query = query;
             req.bot = getMessagesController().getInputUser(bot);
             req.offset = "";
-            req.peer = new TLRPC.TL_inputPeerEmpty();
+            req.peer = new org.telegram.tlgen.TLGen_InputPeer_inputPeerEmpty();
             int requestId = getConnectionsManager().sendRequest(req, requestDelegate, ConnectionsManager.RequestFlagFailOnServerErrors);
             return () -> getConnectionsManager().cancelRequest(requestId, false);
         }
@@ -661,7 +661,7 @@ public class ChatUtils {
                 callback.run(null);
                 return;
             }
-            TLRPC.BotInlineResult result = res.results.get(0);
+            org.telegram.tlgen.TLGen_BotInlineResult result = res.results.get(0);
             if (result.send_message == null || TextUtils.isEmpty(result.send_message.message)) {
                 callback.run(null);
                 return;
@@ -671,7 +671,7 @@ public class ChatUtils {
                 callback.run(null);
                 return;
             }
-            var user1 = new TLRPC.TL_user();
+            var user1 = new org.telegram.tlgen.TLGen_User_user();
             for (String line : lines) {
                 line = line.replaceAll("\\p{C}", "").trim();
                 if (line.startsWith("\uD83C\uDD94")) {
@@ -747,7 +747,7 @@ public class ChatUtils {
                 callback.run(null);
                 return;
             }
-            TLRPC.BotInlineResult result = res.results.get(0);
+            org.telegram.tlgen.TLGen_BotInlineResult result = res.results.get(0);
             if (result.send_message == null || TextUtils.isEmpty(result.send_message.message)) {
                 callback.run(null);
                 return;
@@ -757,7 +757,7 @@ public class ChatUtils {
                 callback.run(null);
                 return;
             }
-            var chat1 = new TLRPC.TL_channel();
+            var chat1 = new org.telegram.tlgen.TLGen_Chat_channel();
             for (String line : lines) {
                 line = line.replaceAll("\\p{C}", "").trim();
                 if (line.startsWith("\uD83C\uDD94")) {
@@ -913,11 +913,11 @@ public class ChatUtils {
         saveGifToGallery(activity, document, null, callback);
     }
 
-    public void saveGifToGallery(Activity activity, TLRPC.BotInlineResult inlineResult, Utilities.Callback<Uri> callback) {
+    public void saveGifToGallery(Activity activity, org.telegram.tlgen.TLGen_BotInlineResult inlineResult, Utilities.Callback<Uri> callback) {
         saveGifToGallery(activity, null, inlineResult, callback);
     }
 
-    public void saveGifToGallery(Activity activity, TLRPC.Document document, TLRPC.BotInlineResult inlineResult, Utilities.Callback<Uri> callback) {
+    public void saveGifToGallery(Activity activity, TLRPC.Document document, org.telegram.tlgen.TLGen_BotInlineResult inlineResult, Utilities.Callback<Uri> callback) {
         String path = getGifPath(document, inlineResult);
         if (TextUtils.isEmpty(path)) {
             return;
@@ -925,7 +925,7 @@ public class ChatUtils {
         utilsQueue.postRunnable(() -> AndroidUtilities.runOnUIThread(() -> MediaController.saveFile(path, activity, 1, null, null, callback)));
     }
 
-    private String getGifPath(TLRPC.Document document, TLRPC.BotInlineResult inlineResult) {
+    private String getGifPath(TLRPC.Document document, org.telegram.tlgen.TLGen_BotInlineResult inlineResult) {
         if (document != null) {
             String path = getExistingPath(getFileLoader().getPathToAttach(document, false));
             if (path != null) {
@@ -971,10 +971,10 @@ public class ChatUtils {
     }
 
     public boolean hasBotsInSideMenu() {
-        TLRPC.TL_attachMenuBots menuBots = MediaDataController.getInstance(selectedAccount).getAttachMenuBots();
+        org.telegram.tlgen.TLGen_AttachMenuBots_attachMenuBots menuBots = MediaDataController.getInstance(selectedAccount).getAttachMenuBots();
         if (menuBots != null && menuBots.bots != null) {
             for (int i = 0; i < menuBots.bots.size(); i++) {
-                TLRPC.TL_attachMenuBot bot = menuBots.bots.get(i);
+                org.telegram.tlgen.TLGen_AttachMenuBot_attachMenuBot bot = menuBots.bots.get(i);
                 if (bot.show_in_side_menu) {
                     return true;
                 }
