@@ -66,14 +66,13 @@ ConnectionsManager::ConnectionsManager(int32_t instance) {
     eventFd = eventfd(0, EFD_NONBLOCK);
     if (eventFd != -1) {
         struct epoll_event event = {0};
-        wakeupEventObject = new EventObject(&eventFd, EventObjectTypeEvent);
+        EventObject *wakeupEventObject = new EventObject(&eventFd, EventObjectTypeEvent);
         event.data.ptr = wakeupEventObject;
         event.events = EPOLLIN | EPOLLET;
         if (epoll_ctl(epolFd, EPOLL_CTL_ADD, eventFd, &event) == -1) {
             close(eventFd);
             eventFd = -1;
             delete wakeupEventObject;
-            wakeupEventObject = nullptr;
             FileLog::e("unable to add eventfd");
         }
     }
@@ -104,7 +103,7 @@ ConnectionsManager::ConnectionsManager(int32_t instance) {
             exit(1);
         }
 
-        pipeEventObject = new EventObject(pipeFd, EventObjectTypePipe);
+        EventObject *pipeEventObject = new EventObject(pipeFd, EventObjectTypePipe);
 
         epoll_event eventMask = {};
         eventMask.events = EPOLLIN;
