@@ -296,7 +296,7 @@ class OtherPreferencesActivity : BasePreferencesActivity(), NotificationCenter.N
                             FileLog.e(e)
                         }
 
-                        if (response is TLRPC.TL_boolTrue) {
+                        if (org.telegram.tlgen.TLGen_Bool.boolTrue.`is`(response)) {
                             messagesController.performLogout(0)
                             return@runOnUIThread
                         }

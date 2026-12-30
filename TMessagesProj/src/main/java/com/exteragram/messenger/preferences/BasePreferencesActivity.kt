@@ -311,7 +311,7 @@ abstract class BasePreferencesActivity : BaseFragment() {
         @StringRes chatsRes: Int = R.string.SettingLinkToChats,
     ) {
         showDialog(object : ShareAlert(context, null, link, false, link, false, resourceProvider) {
-            override fun onSend(dialogIds: LongSparseArray<TLRPC.Dialog>?, count: Int, topic: TLRPC.TL_forumTopic?, showToast: Boolean) {
+            override fun onSend(dialogIds: LongSparseArray<org.telegram.tlgen.TLGen_Dialog>?, count: Int, topic: TLRPC.TL_forumTopic?, showToast: Boolean) {
                 if (!showToast) return
 
                 val messageText: CharSequence = when {

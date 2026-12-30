@@ -130,7 +130,7 @@ class ReactionsEditActivity(
 
         isChannel = ChatObject.isChannelAndNotMegaGroup(chat)
         allAvailableReactions += mediaDataController.enabledReactionsList
-        maxReactionsCount = if (isChannel) messagesController.boostsChannelLevelMax else allAvailableReactions.size
+        maxReactionsCount = if (isChannel) messagesController.config.boostsChannelLevelMax.get() else allAvailableReactions.size
 
         if (isChannel) {
             messagesController.boostsController.getBoostsStats(-chatId) { status ->
@@ -301,12 +301,12 @@ class ReactionsEditActivity(
 
         switchLayout.addView(HeaderCell(context, resourceProvider).apply { setText(getString(R.string.MaximumReactionsHeader)) }, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT))
 
-        val hasReactionsLimit = if (info is TLRPC.TL_chatFull) (info.flags and 1048576) != 0 else (info.flags2 and 8192) != 0
-        reactionsCount = if (hasReactionsLimit) info.reactions_limit else messagesController.reactionsUniqMax
+        val hasReactionsLimit = if (info is org.telegram.tlgen.TLGen_ChatFull_chatFull) (info.flags and 1048576) != 0 else (info.flags2 and 8192) != 0
+        reactionsCount = if (hasReactionsLimit) info.reactions_limit else messagesController.config.reactionsUniqMax.get()
         initialReactionsCount = reactionsCount
 
         val slideView = SlideIntChooseView(context, resourceProvider).apply {
-            set(reactionsCount, SlideIntChooseView.Options.make(0, if (isChannel) "MaximumReactionsValue" else "MaximumReactionsGroupValue", 1, messagesController.reactionsUniqMax)) {
+            set(reactionsCount, SlideIntChooseView.Options.make(0, if (isChannel) "MaximumReactionsValue" else "MaximumReactionsGroupValue", 1, messagesController.config.reactionsUniqMax.get())) {
                 reactionsCount = it
                 updateActionButton()
             }
@@ -374,17 +374,17 @@ class ReactionsEditActivity(
 
     private fun fillInitialReactions() {
         when (val reactions = info.available_reactions) {
-            is TLRPC.TL_chatReactionsAll -> {
+            is org.telegram.tlgen.TLGen_ChatReactions_chatReactionsAll -> {
                 initialType = SELECT_TYPE_ALL
                 appendDefaultReactions()
             }
 
-            is TLRPC.TL_chatReactionsSome -> {
+            is org.telegram.tlgen.TLGen_ChatReactions_chatReactionsSome -> {
                 initialType = SELECT_TYPE_SOME
                 appendChatReactions(reactions.reactions)
             }
 
-            is TLRPC.TL_chatReactionsNone -> {
+            is org.telegram.tlgen.TLGen_ChatReactions_chatReactionsNone -> {
                 initialType = SELECT_TYPE_NONE
                 val paidOnly = isChannel && info.paid_media_allowed && info.paid_reactions_available
                 if (!restoreReactionsBackup() && !paidOnly) appendDefaultReactions()

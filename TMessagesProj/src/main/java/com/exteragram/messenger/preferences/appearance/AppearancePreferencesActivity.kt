@@ -436,9 +436,10 @@ class AppearancePreferencesActivity : BasePreferencesActivity() {
         BulletinFactory.of(this).createSimpleBulletin(
             R.raw.info,
             getString(R.string.GlassMessageMenuBlurOff),
-            getString(R.string.Enable),
-            SharedConfig::toggleChatBlur
-        ).show()
+            getString(R.string.Enable)
+        ) {
+            org.telegram.messenger.LiteMode.toggleFlag(org.telegram.messenger.LiteMode.FLAG_CHAT_BLUR)
+        }.show()
     }
 
     private fun handleUseSystemEmojiClick(item: UItem) {

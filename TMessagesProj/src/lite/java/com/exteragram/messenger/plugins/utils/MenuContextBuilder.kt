@@ -35,7 +35,7 @@ class MenuContextBuilder {
 
     fun withUserFull(userFull: org.telegram.tlgen.TLGen_UserFull?): MenuContextBuilder = this
 
-    fun withBotInfo(botInfo: org.telegram.tgnet.tl.TL_bots.BotInfo?): MenuContextBuilder = this
+    fun withBotInfo(botInfo: org.telegram.tlgen.TLGen_BotInfo?): MenuContextBuilder = this
 
     fun withEncryptedChat(encryptedChat: TLRPC.EncryptedChat?): MenuContextBuilder = this
 
