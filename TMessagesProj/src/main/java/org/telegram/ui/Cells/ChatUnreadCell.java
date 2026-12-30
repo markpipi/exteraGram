@@ -12,6 +12,13 @@ import android.annotation.SuppressLint;
 
 import org.telegram.messenger.FileLog;
 import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.util.TypedValue;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.R;
+import org.telegram.ui.ActionBar.ThemeBind;
 import android.text.Layout;
 import android.view.Gravity;
 import android.widget.FrameLayout;
@@ -25,7 +32,9 @@ import org.telegram.ui.ActionBar.SimpleTextView;
 @SuppressLint("ViewConstructor")
 public class ChatUnreadCell extends FrameLayout implements Theme.Colorable {
 
-    private final SimpleTextView textView;
+    private final FrameLayout backgroundLayout;
+    private final ImageView imageView;
+    private final TextView textView;
     private final Theme.ResourcesProvider resourcesProvider;
 
     public ChatUnreadCell(Context context, Theme.ResourcesProvider resourcesProvider) {
@@ -61,7 +70,7 @@ public class ChatUnreadCell extends FrameLayout implements Theme.Colorable {
         textView.setText(text);
     }
 
-    public SimpleTextView getTextView() {
+    public TextView getTextView() {
         return textView;
     }
 

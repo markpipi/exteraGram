@@ -298,14 +298,14 @@ public class ExportApi {
     private int mainRequest(TLObject request, ResponseCallback done, FailCallback fail) {
         TakeoutRequests.TL_invokeWithTakeout wrapper = new TakeoutRequests.TL_invokeWithTakeout();
         wrapper.takeout_id = takeoutId != null ? takeoutId : 0;
-        wrapper.query = request;
+        wrapper.query = (org.telegram.tgnet.TLMethod<?>) request;
         return send(wrapper, ConnectionsManager.DEFAULT_DATACENTER_ID, ConnectionsManager.ConnectionTypeGeneric, 0, done, fail);
     }
 
     private int splitRequest(int index, TLObject request, ResponseCallback done, FailCallback fail) {
         TakeoutRequests.TL_invokeWithMessagesRange wrapper = new TakeoutRequests.TL_invokeWithMessagesRange();
         wrapper.range = splits.get(index);
-        wrapper.query = request;
+        wrapper.query = (org.telegram.tgnet.TLMethod<?>) request;
         return mainRequest(wrapper, done, fail);
     }
 
@@ -316,7 +316,7 @@ public class ExportApi {
         request.limit = FILE_CHUNK_SIZE;
         TakeoutRequests.TL_invokeWithTakeout wrapper = new TakeoutRequests.TL_invokeWithTakeout();
         wrapper.takeout_id = takeoutId != null ? takeoutId : 0;
-        wrapper.query = request;
+        wrapper.query = (org.telegram.tgnet.TLMethod<?>) request;
         int datacenterId = location.dcId != 0 ? location.dcId : ConnectionsManager.DEFAULT_DATACENTER_ID;
         return send(wrapper, datacenterId, ConnectionsManager.ConnectionTypeDownload, ConnectionsManager.RequestFlagForceDownload, response -> {
             fileProcess.requestId = 0;
@@ -1826,7 +1826,7 @@ public class ExportApi {
             TakeoutRequests.TL_account_finishTakeoutSession request = new TakeoutRequests.TL_account_finishTakeoutSession();
             TakeoutRequests.TL_invokeWithTakeout wrapper = new TakeoutRequests.TL_invokeWithTakeout();
             wrapper.takeout_id = takeoutId;
-            wrapper.query = request;
+            wrapper.query = (org.telegram.tgnet.TLMethod<?>) request;
             connectionsManager.sendRequest(wrapper, (response, error) -> {
             });
             takeoutId = null;

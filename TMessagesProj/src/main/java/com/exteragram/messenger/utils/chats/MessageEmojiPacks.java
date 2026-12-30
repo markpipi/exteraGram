@@ -31,8 +31,7 @@ public final class MessageEmojiPacks {
         if (message == null || message.messageOwner == null) {
             return sets;
         }
-        final org.telegram.tlgen.TLGen_MessageReactions_messageReactions reactions = message.messageOwner.reactions;
-        if (reactions != null) {
+        if (message.messageOwner.reactions instanceof org.telegram.tlgen.TLGen_MessageReactions_messageReactions reactions) {
             for (TLRPC.ReactionCount count : reactions.results) {
                 if (count.reaction instanceof TLRPC.TL_reactionCustomEmoji) {
                     add(sets, AnimatedEmojiDrawable.findStickerSet(currentAccount, ((TLRPC.TL_reactionCustomEmoji) count.reaction).document_id));

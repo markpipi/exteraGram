@@ -1642,22 +1642,6 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             });
             previousSelectionsLimit--;
         }
-        for (final TranslateController.Language lng : suggestedLanguages) {
-            if (!TextUtils.equals(lng.code, to_lang)) {
-                addChecked(o, list, false, lng.displayName, () -> {
-                    cancelRequest();
-                    to_lang = lng.code;
-                    request();
-                });
-            }
-            addChecked(o, list, false, TranslateAlert2.capitalFirst(TranslateAlert2.languageName(languageCode)), () -> {
-                cancelRequest();
-                TranslatorUtils.setSendTargetLanguage(languageCode);
-                to_lang = TranslatorUtils.getResolvedSendTargetLanguageCode();
-                request();
-            });
-            --previousSelectionsLimit;
-        }
         addChecked(o, list, followsAppLanguage, getString(R.string.TranslationTargetApp), followsAppLanguage ? null : () -> {
             cancelRequest();
             TranslatorUtils.setSendTargetLanguage(TranslatorUtils.TARGET_LANG_FOLLOW_APP);
@@ -1881,7 +1865,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             fixedText = loadingText;
         }
 
-        final Utilities.Callback2<org.telegram.tlgen.TLGen_messages_ComposedMessageWithAI_composedMessageWithAI, TLRPC.TL_error> onResult = (res, err) -> {
+        final Utilities.Callback2<org.telegram.tlgen.TLGen_messages_ComposedMessageWithAI, TLRPC.TL_error> onResult = (res, err) -> {
             requestId = -1;
             aiFallbackCancel = null;
 

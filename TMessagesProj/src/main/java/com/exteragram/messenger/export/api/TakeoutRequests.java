@@ -26,7 +26,7 @@ public final class TakeoutRequests {
     private TakeoutRequests() {
     }
 
-    public static class TL_account_takeout extends org.telegram.tgnet.TLMethod<TLObject> {
+    public static class TL_account_takeout extends TLObject {
         public static final int constructor = 0x4dba4501;
 
         public long id;
@@ -54,6 +54,7 @@ public final class TakeoutRequests {
     }
 
     public static class TL_account_initTakeoutSession extends org.telegram.tgnet.TLMethod<TLObject> {
+        @Override public String getName() { return "account.initTakeoutSession"; }
         public static final int constructor = 0x8ef3eab0;
 
         public int flags;
@@ -87,6 +88,7 @@ public final class TakeoutRequests {
     }
 
     public static class TL_account_finishTakeoutSession extends org.telegram.tgnet.TLMethod<TLObject> {
+        @Override public String getName() { return "account.finishTakeoutSession"; }
         public static final int constructor = 0x1d2652ee;
 
         public int flags;
@@ -106,6 +108,7 @@ public final class TakeoutRequests {
     }
 
     public static class TL_invokeWithTakeout extends org.telegram.tgnet.TLMethod<TLObject> {
+        @Override public String getName() { return "invokeWithTakeout"; }
         public static final int constructor = 0xaca9fd2e;
 
         public long takeout_id;
@@ -125,6 +128,7 @@ public final class TakeoutRequests {
     }
 
     public static class TL_invokeWithMessagesRange extends org.telegram.tgnet.TLMethod<TLObject> {
+        @Override public String getName() { return "invokeWithMessagesRange"; }
         public static final int constructor = 0x365275f2;
 
         public org.telegram.tlgen.TLGen_MessageRange range;
@@ -144,6 +148,7 @@ public final class TakeoutRequests {
     }
 
     public static class TL_messages_getSplitRanges extends org.telegram.tgnet.TLMethod<TLObject> {
+        @Override public String getName() { return "messages.getSplitRanges"; }
         public static final int constructor = 0x1cff7e08;
 
         @Override
@@ -158,6 +163,7 @@ public final class TakeoutRequests {
     }
 
     public static class TL_channels_getLeftChannels extends org.telegram.tgnet.TLMethod<TLObject> {
+        @Override public String getName() { return "channels.getLeftChannels"; }
         public static final int constructor = 0x8341ecc0;
 
         public int offset;
@@ -175,6 +181,7 @@ public final class TakeoutRequests {
     }
 
     public static class TL_contacts_getSaved extends org.telegram.tgnet.TLMethod<TLObject> {
+        @Override public String getName() { return "contacts.getSaved"; }
         public static final int constructor = 0x82f1e39f;
 
         @Override
@@ -188,7 +195,7 @@ public final class TakeoutRequests {
         }
     }
 
-    public static class TL_savedPhoneContact extends org.telegram.tgnet.TLMethod<TLObject> {
+    public static class TL_savedPhoneContact extends TLObject {
         public static final int constructor = 0x1142bd56;
 
         public String phone;

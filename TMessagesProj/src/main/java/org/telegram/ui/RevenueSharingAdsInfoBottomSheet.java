@@ -106,7 +106,7 @@ public class RevenueSharingAdsInfoBottomSheet extends BottomSheetWithRecyclerLis
                 }
                 canvas.drawCircle(w / 2f, h / 2f, Math.min(w, h) / 2f, p);
                 final int s = (int) (Math.min(w, h) * .68f); // [ADS-SHEET-COMPACT] +10%
-                icon.setColorFilter(new PorterDuffColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN));
+                icon.setColorFilter(new android.graphics.PorterDuffColorFilter(Color.WHITE, android.graphics.PorterDuff.Mode.SRC_IN));
                 icon.setBounds((int) (w - s) / 2, (int) (h - s) / 2, (int) (w + s) / 2, (int) (h + s) / 2);
                 icon.draw(canvas);
             }

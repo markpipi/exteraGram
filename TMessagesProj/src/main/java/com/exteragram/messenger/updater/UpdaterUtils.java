@@ -144,15 +144,13 @@ public class UpdaterUtils {
                 continue;
             }
             if (msg.media != null) {
-                TLRPC.Document document = msg.media.getDocument();
+                TLRPC.Document document = MessageObject.getDocument(msg);
                 if (msg.id == documentId && !document.attributes.isEmpty() && document.attributes.get(0).file_name.endsWith(".apk")) {
                     update.document = document;
-                    update.flags |= 2;
                     continue;
                 }
                 if (msg.id == stickerId && MessageObject.isStickerDocument(document)) {
                     update.sticker = document;
-                    update.flags |= 8;
                 }
             }
         }

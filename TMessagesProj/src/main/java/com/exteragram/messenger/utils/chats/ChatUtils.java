@@ -974,7 +974,7 @@ public class ChatUtils {
         org.telegram.tlgen.TLGen_AttachMenuBots_attachMenuBots menuBots = MediaDataController.getInstance(selectedAccount).getAttachMenuBots();
         if (menuBots != null && menuBots.bots != null) {
             for (int i = 0; i < menuBots.bots.size(); i++) {
-                org.telegram.tlgen.TLGen_AttachMenuBot_attachMenuBot bot = menuBots.bots.get(i);
+                if (!(menuBots.bots.get(i) instanceof org.telegram.tlgen.TLGen_AttachMenuBot_attachMenuBot bot)) continue;
                 if (bot.show_in_side_menu) {
                     return true;
                 }

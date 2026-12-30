@@ -129,7 +129,7 @@ class ChatMessageAccessibilityNodeProvider extends AccessibilityNodeProvider {
         if (!cell.widePostsEmbeddedProfileAvatar) {
             return null;
         }
-        TLRPC.Chat profileChat = cell.getWidePostsProfileChat();
+        org.telegram.tlgen.TLGen_Chat profileChat = cell.getWidePostsProfileChat();
         return profileChat != null || cell.hasWidePostsProfilePeer() ? profileChat : cell.currentChat;
     }
 
@@ -170,8 +170,8 @@ class ChatMessageAccessibilityNodeProvider extends AccessibilityNodeProvider {
             final long fileSize = cell.currentMessageObject != null ? cell.currentMessageObject.loadedFileSize : 0;
             if (cell.accessibilityText == null || cell.accessibilityTextUnread != unread || cell.accessibilityTextContentUnread != contentUnread || cell.accessibilityTextFileSize != fileSize) {
                 SpannableStringBuilder sb = new SpannableStringBuilder();
-                TLRPC.User profileUser = getProfileUser();
-                TLRPC.Chat profileChat = getProfileChat();
+                org.telegram.tlgen.TLGen_User profileUser = getProfileUser();
+                org.telegram.tlgen.TLGen_Chat profileChat = getProfileChat();
                 if (cell.isChat
                         && (profileUser != null || profileChat != null)
                         && (!cell.currentMessageObject.isOut() || cell.feedDisplayChannel != null)) {
@@ -580,8 +580,8 @@ class ChatMessageAccessibilityNodeProvider extends AccessibilityNodeProvider {
             info.setParent(cell);
             info.setPackageName(cell.getContext().getPackageName());
             if (virtualViewId == PROFILE) {
-                TLRPC.User profileUser = getProfileUser();
-                TLRPC.Chat profileChat = getProfileChat();
+                org.telegram.tlgen.TLGen_User profileUser = getProfileUser();
+                org.telegram.tlgen.TLGen_Chat profileChat = getProfileChat();
                 if (profileUser == null && profileChat == null) {
                     return null;
                 }
@@ -990,8 +990,8 @@ class ChatMessageAccessibilityNodeProvider extends AccessibilityNodeProvider {
             } else if (action == AccessibilityNodeInfo.ACTION_CLICK) {
                 if (virtualViewId == PROFILE) {
                     if (cell.delegate != null) {
-                        TLRPC.User profileUser = getProfileUser();
-                        TLRPC.Chat profileChat = getProfileChat();
+                        org.telegram.tlgen.TLGen_User profileUser = getProfileUser();
+                        org.telegram.tlgen.TLGen_Chat profileChat = getProfileChat();
                         if (profileUser != null) {
                             cell.delegate.didPressUserAvatar(cell, profileUser, 0, 0, false);
                         } else if (profileChat != null) {

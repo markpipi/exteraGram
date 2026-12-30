@@ -7,6 +7,8 @@
  */
 
 package org.telegram.messenger;
+import com.android.billingclient.api.ProductDetails;
+import java.util.Objects;
 
 import android.os.Build;
 

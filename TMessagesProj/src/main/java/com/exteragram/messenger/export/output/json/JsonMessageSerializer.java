@@ -233,10 +233,10 @@ final class JsonMessageSerializer {
             pushActor();
             pushAction("remove_members");
             pushUserNames(List.of(action.user_id), "members");
-        } else if (action instanceof org.telegram.tlgen.TLGen_MessageAction_messageActionChatJoinedByLink) {
+        } else if (action instanceof org.telegram.tlgen.TLGen_MessageAction_messageActionChatJoinedByLink joined) {
             pushActor();
             pushAction("join_group_by_link");
-            pushBare("inviter", wrapUserName(action.inviter_id));
+            pushBare("inviter", wrapUserName(joined.inviter_id));
         } else if (action instanceof org.telegram.tlgen.TLGen_MessageAction_messageActionChannelCreate) {
             pushActor();
             pushAction("create_channel");
@@ -260,14 +260,14 @@ final class JsonMessageSerializer {
             pushAction("score_in_game");
             pushReplyToMsgId("game_message_id");
             push("score", action.score);
-        } else if (action instanceof org.telegram.tlgen.TLGen_MessageAction_messageActionPaymentSent) {
+        } else if (action instanceof org.telegram.tlgen.TLGen_MessageAction_messageActionPaymentSent sent) {
             pushAction("send_payment");
-            push("amount", action.total_amount);
-            push("currency", action.currency);
+            push("amount", sent.total_amount);
+            push("currency", sent.currency);
             pushReplyToMsgId("invoice_message_id");
-            if (action.recurring_used) {
+            if (sent.recurring_used) {
                 push("recurring", "used");
-            } else if (action.recurring_init) {
+            } else if (sent.recurring_init) {
                 push("recurring", "init");
             }
         } else if (action instanceof org.telegram.tlgen.TLGen_MessageAction_messageActionPhoneCall) {
@@ -288,9 +288,9 @@ final class JsonMessageSerializer {
         } else if (action instanceof org.telegram.tlgen.TLGen_MessageAction_messageActionScreenshotTaken) {
             pushActor();
             pushAction("take_screenshot");
-        } else if (action instanceof org.telegram.tlgen.TLGen_MessageAction_messageActionCustomAction) {
+        } else if (action instanceof org.telegram.tlgen.TLGen_MessageAction_messageActionCustomAction custom) {
             pushActor();
-            push("information_text", action.message);
+            push("information_text", custom.message);
         } else if (action instanceof org.telegram.tlgen.TLGen_MessageAction_messageActionBotAllowed allowed) {
             if (allowed.attach_menu) {
                 pushAction("attach_menu_bot_allowed");
@@ -365,8 +365,6 @@ final class JsonMessageSerializer {
             }
             if (action.days != 0) {
                 push("days", action.days);
-            } else if (action.months != 0) {
-                push("months", action.months);
             }
         } else if (action instanceof org.telegram.tlgen.TLGen_MessageAction_messageActionTopicCreate) {
             pushActor();
