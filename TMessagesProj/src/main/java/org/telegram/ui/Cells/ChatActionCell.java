@@ -43,6 +43,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.graphics.ColorUtils;
 
+import com.exteragram.messenger.utils.chats.ChatUtils;
+
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BuildVars;
@@ -735,7 +737,7 @@ public class ChatActionCell extends BaseCell implements NotificationCenter.Notif
                     } else if (event.getAction() == MotionEvent.ACTION_CANCEL) {
                         actionPressed = false;
                     } else if (event.getAction() == MotionEvent.ACTION_MOVE) {
-                        if (!(x >= backgroundLeft && x <= backgroundRight)) {
+                        if (!(x >= serviceText.getPillLeft() && x <= serviceText.getPillRight())) {
                             actionPressed = false;
                             result = false;
                             cancelCheckLongPress();
@@ -841,6 +843,15 @@ public class ChatActionCell extends BaseCell implements NotificationCenter.Notif
     private OnClickListener onActionClick;
     public void setOnActionClickListener(@Nullable OnClickListener l) {
         this.onActionClick = l;
+    }
+
+    private OnLongClickListener onActionLongClick;
+    public void setOnActionLongClickListener(@Nullable OnLongClickListener l) {
+        this.onActionLongClick = l;
+    }
+
+    public float getWalletActionRight() {
+        return serviceText != null ? serviceText.getPillRight() : getMeasuredWidth();
     }
 
     private void openLink(CharacterStyle link) {

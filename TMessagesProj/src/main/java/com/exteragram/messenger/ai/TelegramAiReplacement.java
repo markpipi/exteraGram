@@ -25,8 +25,8 @@ import com.exteragram.messenger.ai.network.GenerationCallback;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLGen_AiComposeTone;
-import org.telegram.tlgen.TLGen_TextWithEntities_textWithEntities;
-import org.telegram.tlgen.TLGen_messages_ComposedMessageWithAI_composedMessageWithAI;
+import org.telegram.tlgen.TLGen_TextWithEntities;
+import org.telegram.tlgen.TLGen_messages_ComposedMessageWithAI;
 import org.telegram.tlgen.TLMethod_messages_composeMessageWithAI;
 
 import java.util.Locale;
@@ -60,12 +60,12 @@ public final class TelegramAiReplacement {
             TLMethod_messages_composeMessageWithAI req,
             @Nullable TLGen_AiComposeTone selectedTone,
             @Nullable String fromLang,
-            Utilities.Callback<TLGen_messages_ComposedMessageWithAI_composedMessageWithAI> onResult,
+            Utilities.Callback<TLGen_messages_ComposedMessageWithAI> onResult,
             Utilities.Callback2<Integer, String> onError
     ) {
         return run(buildComposeTask(req, selectedTone, fromLang), req.text.text, text -> {
-            TLGen_messages_ComposedMessageWithAI_composedMessageWithAI res = new TLGen_messages_ComposedMessageWithAI_composedMessageWithAI();
-            res.result_text = new TLGen_TextWithEntities_textWithEntities();
+            TLGen_messages_ComposedMessageWithAI res = new TLGen_messages_ComposedMessageWithAI();
+            res.result_text = new TLGen_TextWithEntities();
             res.result_text.text = text;
             onResult.run(res);
         }, onError);

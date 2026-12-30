@@ -88,7 +88,7 @@ class ChatMessageAccessibilityNodeProvider extends AccessibilityNodeProvider {
             this.chat = null;
         }
 
-        public ProfileSpan(TLRPC.Chat chat) {
+        public ProfileSpan(TLGen_Chat chat) {
             this.user = null;
             this.chat = chat;
         }
@@ -105,7 +105,7 @@ class ChatMessageAccessibilityNodeProvider extends AccessibilityNodeProvider {
         }
     }
 
-    private TLRPC.User getProfileUser() {
+    private TLGen_User getProfileUser() {
         if (!cell.isWidePostsProfileHeaderCell()) {
             return null;
         }
@@ -115,11 +115,11 @@ class ChatMessageAccessibilityNodeProvider extends AccessibilityNodeProvider {
         if (!cell.widePostsEmbeddedProfileAvatar) {
             return cell.currentUser;
         }
-        TLRPC.User profileUser = cell.getWidePostsProfileUser();
+        TLGen_User profileUser = cell.getWidePostsProfileUser();
         return profileUser != null || cell.hasWidePostsProfilePeer() ? profileUser : cell.currentUser;
     }
 
-    private TLRPC.Chat getProfileChat() {
+    private TLGen_Chat getProfileChat() {
         if (!cell.isWidePostsProfileHeaderCell()) {
             return null;
         }

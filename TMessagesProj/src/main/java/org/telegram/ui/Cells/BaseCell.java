@@ -130,7 +130,6 @@ public abstract class BaseCell extends ViewGroup {
     }
 
     protected Runnable invalidateCallback;
-    @Override
     public void listenInvalidate(Runnable callback) {
         invalidateCallback = callback;
     }

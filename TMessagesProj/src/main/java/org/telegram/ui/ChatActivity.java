@@ -50,6 +50,7 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.Region;
 import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
@@ -59,6 +60,7 @@ import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.provider.ContactsContract;
 import android.provider.MediaStore;
@@ -119,6 +121,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.dynamicanimation.animation.FloatValueHolder;
+import androidx.dynamicanimation.animation.SpringAnimation;
+import androidx.dynamicanimation.animation.SpringForce;
 
 import org.telegram.ui.Components.blur3.capture.IBlur3Capture;
 
@@ -2289,7 +2294,7 @@ public class ChatActivity extends BaseFragment implements
                     }
                     selectReaction(view, messageObject, null, null, x, y, ReactionsLayoutInBubble.VisibleReaction.fromEmojicon(reactionString), true, false, false, false);
                 } else {
-                    TLRPC.TL_availableReaction reaction = getMediaDataController().getReactionsMap().get(reactionString);
+                    org.telegram.tlgen.TLGen_AvailableReaction reaction = getMediaDataController().getReactionsMap().get(reactionString);
                     if (reaction == null || messageObject.isSponsored()) {
                         return;
                     }
@@ -2314,7 +2319,7 @@ public class ChatActivity extends BaseFragment implements
         boolean protectedContent = isSecretChat() || messageObject.isSecretMedia() || messageObject.isExpiredStory() || messageObject.type == MessageObject.TYPE_JOINED_CHANNEL;
         boolean allowChatActions = !messageObject.isExpiredStory() && chatMode != MODE_SCHEDULED && (threadMessageObjects == null || !threadMessageObjects.contains(messageObject)) &&
                 !messageObject.isSponsored() && (getMessageType(messageObject) != 1 || messageObject.getDialogId() != mergeDialogId) &&
-                !(messageObject.messageOwner.action instanceof TLRPC.TL_messageActionSecureValuesSent) &&
+                !(messageObject.messageOwner.action instanceof org.telegram.tlgen.TLGen_MessageAction_messageActionSecureValuesSent) &&
                 (currentEncryptedChat != null || messageObject.getId() >= 0) &&
                 (bottomChannelButtonsLayout == null || bottomChannelButtonsLayout.getVisibility() != View.VISIBLE || bottomOverlayChatWaitsReply && (MessageObject.getTopicId(currentAccount, messageObject.messageOwner, ChatObject.isForum(currentChat)) != 0 || messageObject.wasJustSent)) &&
                 (currentChat == null || ((!ChatObject.isNotInChat(currentChat) || isThreadChat()) && (!ChatObject.isChannel(currentChat) || ChatObject.canPost(currentChat) || currentChat.megagroup) && ChatObject.canSendMessages(currentChat)));
@@ -2363,7 +2368,7 @@ public class ChatActivity extends BaseFragment implements
         if (allowRepeat) {
             actions |= 1L << DoubleTapUtils.ACTION_REPEAT;
         }
-        if (messageObject.canDeleteMessage(chatMode == MODE_SCHEDULED, currentChat) && (threadMessageObjects == null || !threadMessageObjects.contains(messageObject)) && !(messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionTopicCreate)) {
+        if (messageObject.canDeleteMessage(chatMode == MODE_SCHEDULED, currentChat) && (threadMessageObjects == null || !threadMessageObjects.contains(messageObject)) && !(messageObject.messageOwner != null && messageObject.messageOwner.action instanceof org.telegram.tlgen.TLGen_MessageAction_messageActionTopicCreate)) {
             actions |= 1L << DoubleTapUtils.ACTION_DELETE;
         }
         if (!protectedContent && !messageObject.isAnimatedEmoji() && !messageObject.isDice() && ChatUtils.getInstance().getMessageText(messageObject, messageGroup) != null) {
@@ -2385,7 +2390,7 @@ public class ChatActivity extends BaseFragment implements
             case DoubleTapUtils.ACTION_REPEAT -> processSelectedOption(OPTION_REPEAT);
             case DoubleTapUtils.ACTION_DELETE -> processSelectedOption(OPTION_DELETE);
             case DoubleTapUtils.ACTION_TRANSLATE -> {
-                TLRPC.InputPeer inputPeer = selectedObject != null && (selectedObject.isPoll() || selectedObject.isVoiceTranscriptionOpen() || selectedObject.isSponsored() || selectedObject.scheduled || chatMode == MODE_QUICK_REPLIES) ? null : getInputPeerForMessageRequest(selectedObject);
+                org.telegram.tlgen.TLGen_InputPeer inputPeer = selectedObject != null && (selectedObject.isPoll() || selectedObject.isVoiceTranscriptionOpen() || selectedObject.isSponsored() || selectedObject.scheduled || chatMode == MODE_QUICK_REPLIES) ? null : getInputPeerForMessageRequest(selectedObject);
                 TranslatorUtils.translateWithAlert(selectedObject, selectedObjectGroup, inputPeer, selectedObject != null ? selectedObject.getId() : 0, ChatActivity.this);
             }
         }
@@ -3548,7 +3553,6 @@ public class ChatActivity extends BaseFragment implements
         }
 
 
-        agentBotChat = dialog_id > 0 && getMessagesController().config.agentBotIds.contains(dialog_id);
         messageStyleCompact = isCompactMode();
         themeDelegate = parentThemeDelegate != null ? parentThemeDelegate : new ThemeDelegate(this);
         if (themeDelegate.isThemeChangeAvailable(false)) {
@@ -6121,9 +6125,6 @@ public class ChatActivity extends BaseFragment implements
                                 skeletonBackgroundDrawable.drawCached(canvas, skeletonBackgroundCacheParams, skeletonServicePaint, widePosts);
                             }
                             skeletonBackgroundDrawable.drawCached(canvas, skeletonBackgroundCacheParams, skeletonPaint, widePosts);
-                            if (darkOverlay) {
-                                skeletonBackgroundDrawable.drawCached(canvas, skeletonBackgroundCacheParams, Theme.chat_actionBackgroundGradientDarkenPaint, widePosts);
-                            }
                             skeletonBackgroundDrawable.drawCached(canvas, skeletonBackgroundCacheParams, skeletonOutlinePaint, widePosts);
 
                             if (!noAvatar) {
@@ -8213,8 +8214,8 @@ public class ChatActivity extends BaseFragment implements
                     showDialog(builder.create());
                     return true;
                 }
-            } else if (object instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) object;
+            } else if (object instanceof org.telegram.tlgen.TLGen_User) {
+                org.telegram.tlgen.TLGen_User user = (org.telegram.tlgen.TLGen_User) object;
                 if (!(searchingForUser && searchContainer.getVisibility() == View.VISIBLE)) {
                     String name = UserObject.getFirstName(user, false);
                     Spannable spannable = new SpannableString(name + (!user.bot && ExteraConfig.getAddCommaAfterMention() ? ", " : " "));

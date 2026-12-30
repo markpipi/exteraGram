@@ -87,6 +87,7 @@ import org.telegram.messenger.Bitmaps;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLoader;
 import org.telegram.messenger.FileLog;
+import org.telegram.messenger.ImageLocation;
 import org.telegram.messenger.LiteMode;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.MediaDataController;
@@ -109,6 +110,7 @@ import org.telegram.utils.wallpaper.WallpaperMaskStore;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 import org.telegram.tlgen.*;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.AudioVisualizerDrawable;
@@ -1068,6 +1070,13 @@ public class Theme {
             return Color.argb(255, r / c, g / c, b / c);
         }
 
+        public File getPathToWallpaper() {
+            if (parentTheme == null) {
+                return null;
+            }
+            return WallpaperFiles.themePicture(parentTheme.getKey() + "_" + id);
+        }
+
         public File saveToFile() {
             File dir = AndroidUtilities.getSharingDirectory();
             dir.mkdirs();
@@ -1983,6 +1992,7 @@ public class Theme {
         }
 
         public ThemeAccent createNewAccent(long themeId, TLGen_ThemeSettings settings, TLRPC.TL_theme info, int account, boolean ignoreThemeInfoId) {
+            ThemeAccent themeAccent;
             if (ignoreThemeInfoId) {
                 themeAccent = chatAccentsByThemeId.get(themeId);
                 if (themeAccent != null) {
@@ -5079,7 +5089,7 @@ public class Theme {
             new int[][]{ StateSet.WILD_CARD },
             new int[]{ color }
         );
-        RippleDrawable rippleDrawable = new BaseCell.RippleDrawableSafe(colorStateList, null, maskDrawable);
+        RippleDrawable rippleDrawable = new RippleDrawableSafe(colorStateList, null, maskDrawable);
         if (Build.VERSION.SDK_INT >= 23) {
             if (maskType == RIPPLE_MASK_CIRCLE_20DP) {
                 rippleDrawable.setRadius(radius <= 0 ? dp(20) : radius);
@@ -5571,7 +5581,7 @@ public class Theme {
                 new int[][]{StateSet.WILD_CARD},
                 new int[]{color}
         );
-        return new BaseCell.RippleDrawableSafe(colorStateList, null, maskDrawable);
+        return new RippleDrawableSafe(colorStateList, null, maskDrawable);
     }
 
     public static Drawable createRadSelectorDrawable(int color, int rippleColor, int topRad, int bottomRad) {
@@ -7209,9 +7219,9 @@ public class Theme {
                     if (t.isDefault) {
                         emojiPreviewThemes.add(t);
                     }
-                    if (theme.settings != null && theme.settings.size() > 0) {
-                        for (int i = 0; i < theme.settings.size(); i++) {
-                            TLGen_ThemeSettings settings = theme.settings.get(i);
+                    if (t.settings != null && t.settings.size() > 0) {
+                        for (int i = 0; i < t.settings.size(); i++) {
+                            TLGen_ThemeSettings settings = t.settings.get(i);
                             if (settings != null) {
                                 String key = getBaseThemeKey(settings);
                                 if (key == null) {
@@ -8781,6 +8791,9 @@ public class Theme {
         return resourcesProvider != null ? resourcesProvider.getServiceBackground() : serviceBackground;
     }
 
+    public static void applyServiceShaderMatrix(int w, int h, float translationX, float translationY) {
+    }
+
     /** The service type of a paint key, or null for other keys. */
     public static @Nullable ServiceType getServiceType(String paintKey) {
         if (paintKey == null) {
@@ -10044,9 +10057,6 @@ public class Theme {
             if (rotation == -1) {
                 rotation = 45;
             }
-        if (MonetAccentHelper.isFallbackPattern(accent)) {
-            return;
-        }
             final ThemeAccent accent = currentTheme.getAccent(false);
             final WallpaperBitmapHolder holder = accent != null && !TextUtils.isEmpty(accent.patternSlug) && previousTheme == null ? WallpaperMaskStore.loadLocal(accent.patternSlug) : null;
             if (gradientToColor1 == 0 && holder == null) {

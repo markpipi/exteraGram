@@ -22745,7 +22745,6 @@ public class ChatActivityEnterView extends FrameLayout implements
             final float w = lerp(wn, h, sameWidthFactor) * openProgress;
             final float wOffset = wn - w;
 
-            final float right;
             if (isNewDesignSendButton) {
                 right = backgroundRect.centerX() + w / 2.0f;
             } else if (newCounterPos) {

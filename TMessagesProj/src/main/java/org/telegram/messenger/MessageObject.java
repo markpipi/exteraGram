@@ -12495,7 +12495,7 @@ public class MessageObject {
     }
 
     public org.telegram.tlgen.TLGen_Peer getSignatureProfileAuthorPeer() {
-        final TLRPC.MessageFwdHeader fwd = messageOwner.fwd_from;
+        final org.telegram.tlgen.TLGen_MessageFwdHeader fwd = messageOwner.fwd_from;
         if (!isSaved || fwd == null) {
             return messageOwner.from_id;
         }
