@@ -24,7 +24,15 @@ class TelegramBuildAppPlugin : Plugin<Project> {
 
     private companion object {
         // Last digit of the APK/AAB version code, by the "minApi" flavor.
-        val ABI_VERSION_CODES = mapOf("bundleAfat" to 1, "afat" to 9)
+        val ABI_VERSION_CODES = mapOf(
+            "bundleAfat" to 1,
+            "armv7" to 1,
+            "arm64" to 2,
+            "x86" to 3,
+            "x64" to 4,
+            "beta" to 9,
+            "afat" to 9
+        )
     }
 
     override fun apply(project: Project) {
@@ -34,10 +42,10 @@ class TelegramBuildAppPlugin : Plugin<Project> {
                 ?: error("Apply com.android.application before org.telegram.build-app-plugin")
         val telegramApp = project.extensions.create("telegramApp", TelegramAppExtension::class.java)
 
-        // Only release is built for every flavor; other build types only for afat.
+        // Only release is built for every flavor; other build types only for afat/arm64/beta.
         androidComponents.beforeVariants { variant ->
             val flavors = variant.productFlavors.map { it.second }
-            if (variant.buildType != "release" && "afat" !in flavors) {
+            if (variant.buildType != "release" && "afat" !in flavors && "arm64" !in flavors && "beta" !in flavors) {
                 variant.enable = false
             }
         }
