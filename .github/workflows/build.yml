@@ -37,13 +37,13 @@ jobs:
           MAPS_V2_API=""
           EOF
 
-      - name: Build Lite Arm64 Debug APK
+      - name: Build Full Arm64 Debug APK
         run: |
           chmod +x gradlew
-          ./gradlew :TMessagesProj:assembleLiteArm64Debug --no-daemon --stacktrace
+          ./gradlew :TMessagesProj:assembleFullArm64Debug --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: exteraGram-13.5.0-lite-arm64-debug
+          name: exteraGram-13.5.0-full-arm64-debug
           path: TMessagesProj/build/outputs/apk/**/debug/*.apk
