@@ -1297,7 +1297,7 @@ class InstallPluginBottomSheet(
         val name = plugin.getName()
 
         if (plugin.getPack() != null && plugin.getIndex() >= 0) {
-            val inputStickerSet = TLRPC.TL_inputStickerSetShortName().apply {
+            val inputStickerSet = org.telegram.tlgen.TLGen_InputStickerSet_inputStickerSetShortName().apply {
                 short_name = plugin.getPack()
             }
 

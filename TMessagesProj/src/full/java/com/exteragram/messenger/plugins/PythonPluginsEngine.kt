@@ -1921,13 +1921,13 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
     override fun executeUpdateHook(
         updateName: String,
         account: Int,
-        update: TLRPC.Update?,
+        update: org.telegram.tlgen.TLGen_Update?,
         pluginId: String
-    ): PluginsController.HookResult<TLRPC.Update> {
+    ): PluginsController.HookResult<org.telegram.tlgen.TLGen_Update> {
         return executeHook(
             pluginId,
             update,
-            TLRPC.Update::class.java,
+            org.telegram.tlgen.TLGen_Update::class.java,
             PluginsConstants.UPDATE,
             { instance, value ->
                 instance.callAttr(
@@ -1949,13 +1949,13 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
     override fun executeUpdatesHook(
         containerName: String,
         account: Int,
-        updates: TLRPC.Updates?,
+        updates: org.telegram.tlgen.TLGen_Updates?,
         pluginId: String
-    ): PluginsController.HookResult<TLRPC.Updates> {
+    ): PluginsController.HookResult<org.telegram.tlgen.TLGen_Updates> {
         return executeHook(
             pluginId,
             updates,
-            TLRPC.Updates::class.java,
+            org.telegram.tlgen.TLGen_Updates::class.java,
             PluginsConstants.UPDATES,
             { instance, value ->
                 instance.callAttr(
@@ -2303,7 +2303,7 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
                 }
             }
 
-            class PythonSdkUpdateInfo : TLRPC.TL_help_appUpdate() {
+            class PythonSdkUpdateInfo : org.telegram.tlgen.TLGen_help_AppUpdate_appUpdate() {
                 var message: TLRPC.Message? = null
                 internal var account = UserConfig.selectedAccount
                 var available = false
@@ -2589,7 +2589,7 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
             }
 
             @JvmStatic
-            fun parsePythonSdkUpdateResponse(res: TLRPC.messages_Messages): PythonSdkUpdateInfo? {
+            fun parsePythonSdkUpdateResponse(res: org.telegram.tlgen.TLGen_messages_Messages): PythonSdkUpdateInfo? {
                 val update = PythonSdkUpdateInfo()
                 for (msg in res.messages) {
                     if (msg !is TLRPC.TL_message || TextUtils.isEmpty(msg.message) || msg.media !is TLRPC.TL_messageMediaDocument) {
