@@ -2303,7 +2303,24 @@ class PythonPluginsEngine : PluginsController.PluginsEngine {
                 }
             }
 
-            class PythonSdkUpdateInfo : org.telegram.tlgen.TLGen_help_AppUpdate_appUpdate() {
+            class PythonSdkUpdateInfo {
+                val appUpdate = org.telegram.tlgen.TLGen_help_AppUpdate_appUpdate()
+                var can_not_skip: Boolean
+                    get() = appUpdate.can_not_skip
+                    set(value) { appUpdate.can_not_skip = value }
+                var version: String?
+                    get() = appUpdate.version
+                    set(value) { appUpdate.version = value }
+                var document: TLRPC.Document?
+                    get() = appUpdate.document
+                    set(value) { appUpdate.document = value }
+                var text: String?
+                    get() = appUpdate.text
+                    set(value) { appUpdate.text = value }
+                var entities: ArrayList<TLRPC.MessageEntity>
+                    get() = appUpdate.entities
+                    set(value) { appUpdate.entities = value }
+
                 var message: TLRPC.Message? = null
                 internal var account = UserConfig.selectedAccount
                 var available = false

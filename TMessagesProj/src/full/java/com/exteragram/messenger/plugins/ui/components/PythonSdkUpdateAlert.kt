@@ -30,7 +30,7 @@ import java.io.IOException
 class PythonSdkUpdateAlert(
     fragment: BaseFragment,
     private val update: PythonSdkUpdateInfo,
-) : PluginUpdateAlert(fragment.parentActivity, update, fragment.currentAccount) {
+) : PluginUpdateAlert(fragment.parentActivity, update.appUpdate, fragment.currentAccount) {
 
     internal var preview = false
     private var enableAutoUpdate = false
